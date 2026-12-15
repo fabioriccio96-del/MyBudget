@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MyBudget" />
-  <meta name="theme-color" content="#F2F2F7" id="theme-color-meta" />
+  <meta name="theme-color" content="#F1F5F9" id="theme-color-meta" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -20,55 +20,63 @@
       --sat: env(safe-area-inset-top, 0px);
       --sab: env(safe-area-inset-bottom, 0px);
 
-      --bg: #F2F2F7;
-      --bg-header: rgba(242, 242, 247, 0.88);
+      /* Palette #2: Blu Cobalto & Azzurro */
+      --bg: #F1F5F9;
+      --bg-header: rgba(241, 245, 249, 0.90);
       --card: #FFFFFF;
-      --card-nav: rgba(255, 255, 255, 0.92);
-      --elevated: #F2F2F7;
-      --subtle-bg: #F9FAFB;
-      --border: rgba(0, 0, 0, 0.08);
-      --divider: rgba(0, 0, 0, 0.06);
+      --card-nav: rgba(255, 255, 255, 0.95);
+      --elevated: #F1F5F9;
+      --subtle-bg: #F8FAFC;
+      --border: rgba(30, 64, 175, 0.10);
+      --divider: rgba(15, 23, 42, 0.06);
 
-      --text: #111827;
-      --text-secondary: #6B7280;
-      --text-muted: #9CA3AF;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --date-text: #64748B;
 
-      --blue: #007AFF;
-      --blue-soft: rgba(0, 122, 255, 0.12);
-      --green: #34C759;
+      --primary: #1E40AF;
+      --blue: #3B82F6;
+      --blue-soft: #EFF6FF;
+      --green: #10B981;
       --green-text: #059669;
-      --green-soft: rgba(52, 199, 89, 0.14);
-      --red: #FF3B30;
-      --red-soft: rgba(255, 59, 48, 0.12);
-      --orange: #FF9500;
-      --purple: #AF52DE;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.12);
+      --orange: #F59E0B;
+      --purple: #4F46E5;
       --amber-bg: #FFFBEB;
       --amber-border: rgba(245, 158, 11, 0.45);
       --amber-text: #B45309;
       --amber-badge: #FEF3C7;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
     html.dark {
-      --bg: #000000;
-      --bg-header: rgba(0, 0, 0, 0.85);
-      --card: #1C1C1E;
-      --card-nav: rgba(28, 28, 30, 0.92);
-      --elevated: #2C2C2E;
-      --subtle-bg: #141416;
-      --border: rgba(255, 255, 255, 0.10);
-      --divider: rgba(255, 255, 255, 0.08);
+      --bg: #0B1120;
+      --bg-header: rgba(11, 17, 32, 0.88);
+      --card: #151E32;
+      --card-nav: rgba(21, 30, 50, 0.95);
+      --elevated: #1E293B;
+      --subtle-bg: #0F172A;
+      --border: rgba(148, 163, 184, 0.16);
+      --divider: rgba(148, 163, 184, 0.10);
 
-      --text: #FFFFFF;
-      --text-secondary: #9CA3AF;
-      --text-muted: #6E6E73;
+      --text: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --date-text: #94A3B8;
 
+      --primary: #3B82F6;
+      --blue: #60A5FA;
+      --blue-soft: rgba(59, 130, 246, 0.16);
       --green-text: #34D399;
+      --purple: #818CF8;
       --amber-bg: rgba(120, 53, 15, 0.35);
       --amber-border: rgba(217, 119, 6, 0.5);
       --amber-text: #FCD34D;
       --amber-badge: rgba(180, 83, 9, 0.45);
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     *, *::before, *::after {
@@ -255,7 +263,7 @@
       max-width: 512px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       padding-top: 8px;
     }
     .nav-item {
@@ -269,7 +277,8 @@
       font-size: 11px;
       font-weight: 600;
     }
-    .nav-item.active { color: var(--blue); }
+    .nav-item.active { color: var(--primary); }
+    .nav-item-sep { border-left: 1px solid var(--divider); }
 
     /* Main Content & Cards */
     .main-content {
@@ -379,6 +388,7 @@
     .c-sec { color: var(--text-secondary); }
     .c-muted { color: var(--text-muted); }
     .c-blue { color: var(--blue); }
+    .c-primary { color: var(--primary); }
     .c-green { color: var(--green-text); }
     .c-red { color: var(--red); }
     .c-purple { color: var(--purple); }
@@ -400,7 +410,7 @@
     }
     .btn-sm { padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; }
     .btn-xs { padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
-    .btn-blue { background: var(--blue); color: #FFFFFF; }
+    .btn-blue { background: var(--primary); color: #FFFFFF; }
     .btn-red { background: var(--red); color: #FFFFFF; }
     .btn-green { background: var(--green); color: #FFFFFF; }
     .btn-purple { background: var(--purple); color: #FFFFFF; }
@@ -461,24 +471,30 @@
       font-weight: 600;
       color: var(--text-secondary);
     }
-    .input-date {
+    .input-date-clean {
       display: block;
       flex: 1 1 0%;
       width: 100%;
       min-width: 0 !important;
       max-width: 100% !important;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       min-height: 42px;
       line-height: 1.3;
-      -webkit-appearance: none;
-      appearance: none;
+      color: var(--date-text);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
       background-color: var(--card);
-      overflow: hidden;
+    }
+    .input-date-clean::placeholder {
+      color: var(--text-muted);
+      opacity: 0.65;
     }
 
     /* Badges & Dots */
     .dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; display: inline-block; }
+    .dot-green { background: var(--green); }
     .dot-red { background: var(--red); }
     .dot-purple { background: var(--purple); }
     .dot-gray { background: var(--text-muted); }
@@ -494,15 +510,7 @@
     .badge-gray { background: var(--elevated); color: var(--text-secondary); }
     .badge-green { background: var(--green-soft); color: var(--green-text); }
     .badge-amber { background: var(--amber-badge); color: var(--amber-text); }
-
-    /* Expiry Banner */
-    .expiry-banner {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      border-radius: 20px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
+    .badge-red-soft { background: var(--red-soft); color: var(--red); }
 
     /* Radio destination pills */
     .radio-pill input { display: none; }
@@ -529,20 +537,6 @@
       flex-direction: column;
       justify-content: center;
       padding: 36px 24px;
-    }
-    .logo-box {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 16px auto;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #007AFF, #5856D6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 122, 255, 0.3);
-      color: #FFFFFF;
-      font-size: 32px;
-      font-weight: 800;
     }
     .lang-btn {
       width: 100%;
@@ -616,59 +610,108 @@
     .net-half-bot { width: 100%; height: 64px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
     .net-axis { width: 100%; height: 1px; background: var(--border); }
 
+    /* Bell Icon & Non-overlapping Red Dot */
+    .bell-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 24px;
+    }
+    .bell-dot {
+      position: absolute;
+      top: -2px;
+      right: 0px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--red);
+    }
 
-    /* iOS Toggle Switch */
-    .toggle-row {
+    /* Notifications Dropdown Popover */
+    .notif-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.18);
+    }
+    .notif-popover-anchor {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--sab) + 74px);
+      z-index: 45;
+      pointer-events: none;
+    }
+    .notif-popover-inner {
+      max-width: 512px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .notif-popover {
+      pointer-events: auto;
+      position: relative;
+      width: min(350px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+    }
+    .notif-list {
+      max-height: 52vh;
+      overflow-y: auto;
+    }
+    .notif-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      gap: 10px;
+      padding: 13px 16px;
+      border-top: 1px solid var(--divider);
+      width: 100%;
+      text-align: left;
     }
-    .ios-switch {
-      position: relative;
-      display: inline-block;
-      width: 48px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-    .ios-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-      position: absolute;
-    }
-    .ios-slider {
-      position: absolute;
-      inset: 0;
-      background: #D1D5DB;
-      border-radius: 999px;
-      transition: background-color 0.2s ease;
+    .notif-item.unread {
       cursor: pointer;
     }
-    html.dark .ios-slider {
-      background: #3A3A3C;
+    .notif-item.unread:active {
+      background: var(--blue-soft);
     }
-    .ios-slider::before {
-      content: "";
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      left: 2px;
-      top: 2px;
-      background: #FFFFFF;
-      border-radius: 50%;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease;
+    .notif-item.read {
+      background: transparent;
     }
-    .ios-switch input:checked + .ios-slider {
-      background: var(--green);
+    .notif-unread-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--red);
+      flex-shrink: 0;
     }
-    .ios-switch input:checked + .ios-slider::before {
-      transform: translateX(20px);
+    .notif-trash-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .notif-trash-btn:active {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .notif-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--divider);
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--subtle-bg);
     }
 
     .chevron { transition: transform 0.2s ease; }
@@ -687,15 +730,10 @@
      * 1. SERVICE WORKER REGISTRATION (100% OFFLINE SUPPORT)
      * ============================================================================
      */
-    let swStatus = 'checking';
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(() => { swStatus = 'ready'; })
-          .catch(() => { swStatus = 'unavailable'; });
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
-    } else {
-      swStatus = 'local';
     }
 
     /**
@@ -706,26 +744,42 @@
     const I18N = {
       it: {
         appTitle: 'MyBudget',
-        tabBudget: 'Progetto',
+        tabBudget: 'Budget',
         tabSavings: 'Risparmi',
         tabHistory: 'Storico',
+        tabNotifs: 'Notifiche',
+        notifTitle: 'Notifiche',
+        notifNewSingular: '1 nuova',
+        notifNewPlural: '{n} nuove',
+        notifEmpty: 'Nessuna notifica',
+        notifFooter: 'Le notifiche lette si eliminano dopo 3 giorni',
+        notifExpiredBadge: 'Scaduta',
+        notifSoon2Badge: 'Tra 2 giorni',
+        notifTomorrowBadge: 'Domani',
+        notifTodayBadge: 'Oggi',
+        notifExpiredDesc: 'Scaduta ({date})',
+        notifSoon2Desc: 'Scade tra 2 giorni ({date})',
+        notifTomorrowDesc: 'Scade domani ({date})',
+        notifTodayDesc: 'Scade oggi ({date})',
+        datePlaceholder: 'GG-MM-AAAA',
+        dateInvalid: 'Inserisci una data valida (GG-MM-AAAA)',
         startingAmount: 'Somma di partenza',
-        fixedExpenses: 'Spese fisse',
-        fixedOutflows: 'Da pagare',
-        fixedSavings: 'Da mettere da parte',
+        fixedItemsTitle: 'Voci fisse mensili',
+        fixedInflowsShort: 'Entrate',
+        fixedOutflows: 'Spese',
+        fixedSavings: 'Da parte',
         availableBalance: 'Somma disponibile',
         addExpense: 'Spesa',
         addIncome: 'Entrata',
         movementsTitle: 'Movimenti del mese',
         noMovements: 'Nessun movimento questo mese',
-        noMovementsSub: 'Tocca "- Spesa" o "+ Entrata" per iniziare.',
         daysLeft: 'gg al rinnovo',
         dayLeft: 'g al rinnovo',
         todayReset: 'Rinnovo oggi',
         accumulated: 'Accumulati',
         perMonth: '/mese',
         addFixed: 'Aggiungi',
-        noFixedItems: 'Nessuna spesa fissa impostata',
+        noFixedItems: 'Nessuna voce fissa impostata',
         dateFromOpt: 'Dal (opz.)',
         dateToOpt: 'Al (opz.)',
         dateRangeInvalid: 'La data di fine non può essere precedente a quella di inizio',
@@ -733,29 +787,30 @@
         validUntil: 'Fino al',
         scheduledBadge: 'Programmata',
         completedBadge: 'Completato',
-        expiringBannerTitle: 'In scadenza entro 2 giorni',
         expiresToday: 'Scade oggi',
         expiresTomorrow: 'Scade domani',
         expiresIn2Days: 'Scade tra 2 giorni',
-        expiredRemovedToast: 'Spesa scaduta rimossa: {name}',
-        expiredSavingToast: 'Piano accumulo completato: {name}',
-        dismiss: 'Chiudi',
-        createProject: 'Nuovo Progetto',
-        editProject: 'Modifica Progetto',
-        projectName: 'Nome del progetto',
+        createProject: 'Nuovo Budget',
+        editProject: 'Modifica Budget',
+        projectName: 'Nome del budget',
         projectNamePlaceholder: 'Es. Budget Personale',
         monthlyBudgetLabel: 'Somma di partenza mensile',
+        initialWalletLabel: 'Portafoglio di partenza (opz.)',
+        initialWalletHint: 'Soldi già messi da parte prima di iniziare (lascia vuoto o 0 se parti da zero).',
         resetDayLabel: 'Giorno di rinnovo mensile (1–31)',
         resetDayHint: 'Ogni mese in questo giorno il ciclo si chiude e riparte da capo.',
+        fixedInflowsSection: 'Entrate fisse mensili (aggiunte fisse)',
+        fixedInflowsHint: 'Si aggiungono ogni mese al budget. Le date di validità sono facoltative.',
         fixedOutflowsSection: 'Spese fisse da pagare (mensili)',
         fixedOutflowsHint: 'Si sottraggono ogni mese. Le date di validità sono facoltative: scaduta la data finale, la spesa sparisce.',
         fixedSavingsSection: 'Da mettere da parte (accumulo mensile)',
-        fixedSavingsHint: 'Si accumulano ogni mese. Con data finale, l\'addebito si ferma alla scadenza mantenendo i soldi accumulati.',
+        fixedSavingsHint: 'Si accumulano ogni mese in una voce dedicata nei Risparmi. Con data finale, l\'addebito si ferma alla scadenza.',
+        inflowNamePlaceholder: 'Descrizione (es. Borsa, Rimborso)',
         itemNamePlaceholder: 'Descrizione (es. Affitto)',
         potNamePlaceholder: 'Obiettivo (es. Palestra)',
         amountPlaceholder: 'Importo',
-        saveProject: 'Salva Progetto',
-        createProjectBtn: 'Crea Progetto',
+        saveProject: 'Salva Budget',
+        createProjectBtn: 'Crea Budget',
         cancel: 'Annulla',
         save: 'Salva',
         delete: 'Elimina',
@@ -770,21 +825,18 @@
         notePlaceholderIncome: 'Es. Rimborso, Bonus...',
         destinationLabel: 'Dove vuoi aggiungere questi soldi?',
         destBudget: 'Budget del mese',
-        destFreeSavings: 'Risparmi liberi',
-        monthlySavingsTitle: 'Risparmi del mese',
-        monthlySavingsSub: 'Aggiornati in automatico alla chiusura di ogni mese (+ avanzo o - debito).',
-        autoBadge: 'Automatico',
-        freeSavingsTitle: 'Risparmi liberi',
-        freeSavingsSub: 'Salvadanaio manuale per somme aggiunte o prelevate liberamente.',
+        destWallet: 'Portafoglio',
+        walletTitle: 'Portafoglio',
+        walletSub: 'Parte dal tuo portafoglio iniziale, si aggiorna alla chiusura di ogni mese (+ avanzo o - debito) e puoi aggiungere o prelevare liberamente.',
+        walletInitialTag: 'Portafoglio di partenza',
+        walletLogTitle: 'Movimenti portafoglio',
+        noWalletLog: 'Nessun movimento nel portafoglio',
+        autoCycleCloseLabel: 'Chiusura mese',
+        savingsForPrefix: 'Risparmi per {name}',
         addMoney: 'Aggiungi',
         withdrawMoney: 'Preleva',
-        freeSavingsLog: 'Movimenti risparmi liberi',
-        noFreeSavingsLog: 'Nessun movimento nei risparmi liberi',
-        fixedPotsTitle: 'Accantonamenti fissi',
-        fixedPotsSub: 'Crescono automaticamente ogni mese alla chiusura del ciclo.',
-        noFixedPots: 'Nessun accantonamento fisso configurato',
-        useWithdraw: 'Preleva / Usa',
-        withdrawPotTitle: 'Preleva da accantonamento',
+        potAddTitle: 'Aggiungi a Risparmi per {name}',
+        potWithdrawTitle: 'Preleva da Risparmi per {name}',
         historyTitle: 'Storico Mesi Chiusi',
         chartTitle: 'Andamento Spese',
         chartMonthly: 'Mensile',
@@ -793,7 +845,6 @@
         metricExpenses: 'Spese totali',
         metricVariable: 'Variabili',
         metricNet: 'Netto (+/-)',
-        currentMonthTag: 'In corso',
         legendFixed: 'Fisse',
         legendVariable: 'Variabili',
         legendSurplus: 'Avanzo',
@@ -801,81 +852,78 @@
         chartNoData: 'Nessun dato da visualizzare per questo filtro.',
         noHistory: 'Nessun mese archiviato',
         noHistorySub: 'Quando un ciclo mensile si chiude, il riepilogo apparirà qui.',
-        netResult: 'Risultato finale',
-        transferredToSavings: 'Trasferito ai Risparmi del mese',
-        deductedFromSavings: 'Sottratto dai Risparmi del mese',
+        transferredToWallet: 'Trasferito al Portafoglio',
+        deductedFromWallet: 'Sottratto dal Portafoglio',
         variableExpenses: 'Spese variabili',
         extraIncome: 'Entrate extra',
+        fixedInflowsLabel: 'Entrate fisse',
         viewTransactions: 'Vedi movimenti',
         hideTransactions: 'Nascondi movimenti',
         settingsTitle: 'Impostazioni',
-        projectsSection: 'Progetti',
-        switchProject: 'Cambia progetto',
-        newProjectAction: 'Crea nuovo progetto',
+        projectsSection: 'Budget',
+        switchProject: 'Cambia budget',
+        newProjectAction: 'Crea nuovo budget',
         closeMonthManual: 'Chiudi mese manualmente',
-        deleteProject: 'Elimina progetto attuale',
+        deleteProject: 'Elimina budget attuale',
         preferencesSection: 'Preferenze',
         languageLabel: 'Lingua',
         currencyLabel: 'Valuta',
         themeLabel: 'Tema',
         themeLight: 'Chiaro',
         themeDark: 'Scuro',
-        notifOnboardTitle: 'Consenti di ricevere le notifiche',
-        notifOnboardBody: 'MyBudget funziona completamente offline e tutti i tuoi dati restano salvati solo sul tuo dispositivo. La connessione internet è necessaria esclusivamente per ricevere eventuali notifiche di scadenza degli eventi che scegli di attivare.',
-        notifOnboardHint: 'Potrai disattivare o riattivare le notifiche in qualsiasi momento dalle Impostazioni.',
-        notifOnboardAllow: 'Consenti notifiche',
-        notifOnboardSkip: 'Non ora',
-        enableNotifItem: 'Attiva notifica (2 gg prima)',
-        notifDisabledToast: 'Notifiche disattivate',
         resetAppBtn: 'Reinizializza MyBudget',
         confirmResetAppTitle: 'Reinizializzare MyBudget?',
-        confirmResetAppBody: 'Tutti i progetti, i movimenti, i risparmi e le preferenze verranno cancellati e l\'app ripartirà da zero.',
-        notifLabel: 'Notifiche scadenze',
-        notifActive: 'Attive ✓',
-        notifEnable: 'Attiva',
-        notifBlocked: 'Bloccate (Impostazioni iPhone)',
-        notifUnsupported: 'Solo da schermata Home',
-        notifEnabledToast: 'Notifiche automatiche attivate',
-        notifDeniedToast: 'Permesso notifiche negato su iPhone',
-        notifBodySingle: '"{name}" ({project}) scade il {date}.',
-        autoAlertActive: 'Avviso automatico 2 gg prima',
-        offlineLabel: 'Modalità offline',
-        offlineReady: 'Attiva ✓',
-        offlineLocal: 'Locale',
+        confirmResetAppBody: 'Tutti i budget, i movimenti, i risparmi e le preferenze verranno cancellati e l\'app ripartirà da zero.',
         confirmCloseMonthTitle: 'Chiudere il mese ora?',
-        confirmCloseMonthBody: 'Il saldo residuo attuale verrà trasferito nei Risparmi del mese, gli accantonamenti fissi attivi aumenteranno e inizierà un nuovo ciclo.',
-        confirmDeleteProjectTitle: 'Eliminare il progetto?',
-        confirmDeleteProjectBody: 'Tutti i dati, risparmi e storico di questo progetto verranno rimossi definitivamente.',
+        confirmCloseMonthBody: 'Il saldo residuo attuale verrà trasferito nel Portafoglio, i risparmi mensili attivi aumenteranno e inizierà un nuovo ciclo.',
+        confirmDeleteProjectTitle: 'Eliminare questo budget?',
+        confirmDeleteProjectBody: 'Tutti i dati, risparmi e storico di questo budget verranno rimossi definitivamente.',
         confirmDeleteTxTitle: 'Eliminare questo movimento?',
         confirmDeleteTxBody: 'Il saldo verrà ricalcolato automaticamente.',
-        toastMonthClosed: 'Mese chiuso: {amount} nei Risparmi del mese',
+        toastMonthClosed: 'Mese chiuso: {amount} nel Portafoglio',
         toastSaved: 'Salvato',
         toastInvalidAmount: 'Inserisci un importo valido maggiore di 0',
-        toastNameRequired: 'Inserisci il nome del progetto',
+        toastNameRequired: 'Inserisci il nome del budget',
         monthsShort: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic']
       },
       en: {
         appTitle: 'MyBudget',
-        tabBudget: 'Project',
+        tabBudget: 'Budget',
         tabSavings: 'Savings',
         tabHistory: 'History',
+        tabNotifs: 'Alerts',
+        notifTitle: 'Notifications',
+        notifNewSingular: '1 new',
+        notifNewPlural: '{n} new',
+        notifEmpty: 'No notifications',
+        notifFooter: 'Read notifications are deleted after 3 days',
+        notifExpiredBadge: 'Expired',
+        notifSoon2Badge: 'In 2 days',
+        notifTomorrowBadge: 'Tomorrow',
+        notifTodayBadge: 'Today',
+        notifExpiredDesc: 'Expired ({date})',
+        notifSoon2Desc: 'Expires in 2 days ({date})',
+        notifTomorrowDesc: 'Expires tomorrow ({date})',
+        notifTodayDesc: 'Expires today ({date})',
+        datePlaceholder: 'DD-MM-YYYY',
+        dateInvalid: 'Enter a valid date (DD-MM-YYYY)',
         startingAmount: 'Starting amount',
-        fixedExpenses: 'Fixed expenses',
-        fixedOutflows: 'To pay',
+        fixedItemsTitle: 'Monthly fixed items',
+        fixedInflowsShort: 'Inflows',
+        fixedOutflows: 'Outflows',
         fixedSavings: 'Set aside',
         availableBalance: 'Available balance',
         addExpense: 'Expense',
         addIncome: 'Income',
         movementsTitle: 'Monthly movements',
         noMovements: 'No movements this month',
-        noMovementsSub: 'Tap "- Expense" or "+ Income" to get started.',
         daysLeft: 'days left',
         dayLeft: 'day left',
         todayReset: 'Resets today',
         accumulated: 'Saved',
         perMonth: '/mo',
         addFixed: 'Add',
-        noFixedItems: 'No fixed expenses set',
+        noFixedItems: 'No fixed items set',
         dateFromOpt: 'From (opt.)',
         dateToOpt: 'Until (opt.)',
         dateRangeInvalid: 'End date cannot be earlier than start date',
@@ -883,29 +931,30 @@
         validUntil: 'Until',
         scheduledBadge: 'Scheduled',
         completedBadge: 'Completed',
-        expiringBannerTitle: 'Expiring within 2 days',
         expiresToday: 'Expires today',
         expiresTomorrow: 'Expires tomorrow',
         expiresIn2Days: 'Expires in 2 days',
-        expiredRemovedToast: 'Expired expense removed: {name}',
-        expiredSavingToast: 'Savings plan completed: {name}',
-        dismiss: 'Dismiss',
-        createProject: 'New Project',
-        editProject: 'Edit Project',
-        projectName: 'Project name',
+        createProject: 'New Budget',
+        editProject: 'Edit Budget',
+        projectName: 'Budget name',
         projectNamePlaceholder: 'e.g. Personal Budget',
         monthlyBudgetLabel: 'Monthly starting amount',
+        initialWalletLabel: 'Starting wallet (opt.)',
+        initialWalletHint: 'Money you already have set aside (leave empty or 0 if starting from zero).',
         resetDayLabel: 'Monthly reset day (1–31)',
         resetDayHint: 'Every month on this day the cycle closes and starts fresh.',
+        fixedInflowsSection: 'Fixed monthly inflows',
+        fixedInflowsHint: 'Added every month to your budget. Validity dates are optional.',
         fixedOutflowsSection: 'Fixed outflows (monthly)',
         fixedOutflowsHint: 'Subtracted each month. Validity dates are optional: once expired, the item is removed automatically.',
-        fixedSavingsSection: 'Fixed savings pots (monthly)',
-        fixedSavingsHint: 'Accumulated monthly. With an end date, deductions stop while keeping accumulated savings.',
+        fixedSavingsSection: 'Set aside (monthly savings)',
+        fixedSavingsHint: 'Accumulated monthly in its own card under Savings. With an end date, deductions stop while keeping saved funds.',
+        inflowNamePlaceholder: 'Name (e.g. Stipend, Refund)',
         itemNamePlaceholder: 'Name (e.g. Rent)',
         potNamePlaceholder: 'Goal (e.g. Gym)',
         amountPlaceholder: 'Amount',
-        saveProject: 'Save Project',
-        createProjectBtn: 'Create Project',
+        saveProject: 'Save Budget',
+        createProjectBtn: 'Create Budget',
         cancel: 'Cancel',
         save: 'Save',
         delete: 'Delete',
@@ -920,21 +969,18 @@
         notePlaceholderIncome: 'e.g. Refund, Bonus...',
         destinationLabel: 'Where should this money go?',
         destBudget: 'Monthly budget',
-        destFreeSavings: 'Free savings',
-        monthlySavingsTitle: 'Monthly Savings',
-        monthlySavingsSub: 'Updated automatically at the end of each cycle (+ leftover or - debt).',
-        autoBadge: 'Automatic',
-        freeSavingsTitle: 'Free Savings',
-        freeSavingsSub: 'Manual pot for money added or withdrawn anytime.',
+        destWallet: 'Wallet',
+        walletTitle: 'Wallet',
+        walletSub: 'Starts from your initial wallet, updates automatically at month close (+ leftover or - debt), and lets you add or withdraw anytime.',
+        walletInitialTag: 'Starting wallet',
+        walletLogTitle: 'Wallet movements',
+        noWalletLog: 'No wallet movements yet',
+        autoCycleCloseLabel: 'Month closed',
+        savingsForPrefix: 'Savings for {name}',
         addMoney: 'Add',
         withdrawMoney: 'Withdraw',
-        freeSavingsLog: 'Free savings log',
-        noFreeSavingsLog: 'No movements in free savings',
-        fixedPotsTitle: 'Fixed Savings Pots',
-        fixedPotsSub: 'Automatically grow every month when the cycle resets.',
-        noFixedPots: 'No fixed savings pots configured',
-        useWithdraw: 'Withdraw / Use',
-        withdrawPotTitle: 'Withdraw from pot',
+        potAddTitle: 'Add to Savings for {name}',
+        potWithdrawTitle: 'Withdraw from Savings for {name}',
         historyTitle: 'Closed Months History',
         chartTitle: 'Spending Trend',
         chartMonthly: 'Monthly',
@@ -943,7 +989,6 @@
         metricExpenses: 'Total spent',
         metricVariable: 'Variable',
         metricNet: 'Net (+/-)',
-        currentMonthTag: 'Current',
         legendFixed: 'Fixed',
         legendVariable: 'Variable',
         legendSurplus: 'Surplus',
@@ -951,81 +996,78 @@
         chartNoData: 'No data to display for this filter.',
         noHistory: 'No archived months yet',
         noHistorySub: 'When a monthly cycle closes, its summary will appear here.',
-        netResult: 'Final result',
-        transferredToSavings: 'Added to Monthly Savings',
-        deductedFromSavings: 'Deducted from Monthly Savings',
+        transferredToWallet: 'Added to Wallet',
+        deductedFromWallet: 'Deducted from Wallet',
         variableExpenses: 'Variable expenses',
         extraIncome: 'Extra income',
+        fixedInflowsLabel: 'Fixed inflows',
         viewTransactions: 'View movements',
         hideTransactions: 'Hide movements',
         settingsTitle: 'Settings',
-        projectsSection: 'Projects',
-        switchProject: 'Switch project',
-        newProjectAction: 'Create new project',
+        projectsSection: 'Budgets',
+        switchProject: 'Switch budget',
+        newProjectAction: 'Create new budget',
         closeMonthManual: 'Close month manually',
-        deleteProject: 'Delete current project',
+        deleteProject: 'Delete current budget',
         preferencesSection: 'Preferences',
         languageLabel: 'Language',
         currencyLabel: 'Currency',
         themeLabel: 'Theme',
         themeLight: 'Light',
         themeDark: 'Dark',
-        notifOnboardTitle: 'Allow notifications',
-        notifOnboardBody: 'MyBudget works completely offline and all your data stays stored only on your device. An internet connection is only needed to receive expiry notifications for the events you choose to enable.',
-        notifOnboardHint: 'You can enable or disable notifications anytime in Settings.',
-        notifOnboardAllow: 'Allow notifications',
-        notifOnboardSkip: 'Not now',
-        enableNotifItem: 'Enable alert (2 days before)',
-        notifDisabledToast: 'Notifications disabled',
         resetAppBtn: 'Reset MyBudget',
         confirmResetAppTitle: 'Reset MyBudget?',
-        confirmResetAppBody: 'All projects, movements, savings, and preferences will be erased and the app will start fresh.',
-        notifLabel: 'Expiry alerts',
-        notifActive: 'Active ✓',
-        notifEnable: 'Enable',
-        notifBlocked: 'Blocked (iPhone Settings)',
-        notifUnsupported: 'Home Screen app only',
-        notifEnabledToast: 'Automatic notifications enabled',
-        notifDeniedToast: 'Notification permission denied',
-        notifBodySingle: '"{name}" ({project}) expires on {date}.',
-        autoAlertActive: 'Auto alert 2 days before',
-        offlineLabel: 'Offline mode',
-        offlineReady: 'Active ✓',
-        offlineLocal: 'Local',
+        confirmResetAppBody: 'All budgets, movements, savings, and preferences will be erased and the app will start fresh.',
         confirmCloseMonthTitle: 'Close month now?',
-        confirmCloseMonthBody: 'Your remaining balance will be transferred to Monthly Savings, active fixed pots will increment, and a new cycle will begin.',
-        confirmDeleteProjectTitle: 'Delete project?',
-        confirmDeleteProjectBody: 'All data, savings, and history for this project will be permanently deleted.',
+        confirmCloseMonthBody: 'Your remaining balance will be transferred to Wallet, active monthly savings will increment, and a new cycle will begin.',
+        confirmDeleteProjectTitle: 'Delete this budget?',
+        confirmDeleteProjectBody: 'All data, savings, and history for this budget will be permanently deleted.',
         confirmDeleteTxTitle: 'Delete this movement?',
         confirmDeleteTxBody: 'Your balance will be recalculated automatically.',
-        toastMonthClosed: 'Month closed: {amount} to Monthly Savings',
+        toastMonthClosed: 'Month closed: {amount} to Wallet',
         toastSaved: 'Saved',
         toastInvalidAmount: 'Enter a valid amount greater than 0',
-        toastNameRequired: 'Enter a project name',
+        toastNameRequired: 'Enter a budget name',
         monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
       },
       es: {
         appTitle: 'MyBudget',
-        tabBudget: 'Proyecto',
+        tabBudget: 'Budget',
         tabSavings: 'Ahorros',
         tabHistory: 'Historial',
+        tabNotifs: 'Avisos',
+        notifTitle: 'Notificaciones',
+        notifNewSingular: '1 nueva',
+        notifNewPlural: '{n} nuevas',
+        notifEmpty: 'Sin notificaciones',
+        notifFooter: 'Las notificaciones leídas se eliminan tras 3 días',
+        notifExpiredBadge: 'Caducada',
+        notifSoon2Badge: 'En 2 días',
+        notifTomorrowBadge: 'Mañana',
+        notifTodayBadge: 'Hoy',
+        notifExpiredDesc: 'Caducada ({date})',
+        notifSoon2Desc: 'Caduca en 2 días ({date})',
+        notifTomorrowDesc: 'Caduca mañana ({date})',
+        notifTodayDesc: 'Caduca hoy ({date})',
+        datePlaceholder: 'DD-MM-AAAA',
+        dateInvalid: 'Introduce una fecha válida (DD-MM-AAAA)',
         startingAmount: 'Importe inicial',
-        fixedExpenses: 'Gastos fijos',
-        fixedOutflows: 'A pagar',
+        fixedItemsTitle: 'Conceptos fijos mensuales',
+        fixedInflowsShort: 'Ingresos',
+        fixedOutflows: 'Gastos',
         fixedSavings: 'Apartar',
         availableBalance: 'Saldo disponible',
         addExpense: 'Gasto',
         addIncome: 'Ingreso',
         movementsTitle: 'Movimientos del mes',
         noMovements: 'Sin movimientos este mes',
-        noMovementsSub: 'Toca "- Gasto" o "+ Ingreso" para empezar.',
         daysLeft: 'días restantes',
         dayLeft: 'día restante',
         todayReset: 'Reinicio hoy',
         accumulated: 'Acumulado',
         perMonth: '/mes',
         addFixed: 'Añadir',
-        noFixedItems: 'Sin gastos fijos',
+        noFixedItems: 'Sin conceptos fijos',
         dateFromOpt: 'Desde (opc.)',
         dateToOpt: 'Hasta (opc.)',
         dateRangeInvalid: 'La fecha final no puede ser anterior a la inicial',
@@ -1033,29 +1075,30 @@
         validUntil: 'Hasta',
         scheduledBadge: 'Programado',
         completedBadge: 'Completado',
-        expiringBannerTitle: 'Caduca en 2 días o menos',
         expiresToday: 'Caduca hoy',
         expiresTomorrow: 'Caduca mañana',
         expiresIn2Days: 'Caduca en 2 días',
-        expiredRemovedToast: 'Gasto caducado eliminado: {name}',
-        expiredSavingToast: 'Plan de ahorro completado: {name}',
-        dismiss: 'Cerrar',
-        createProject: 'Nuevo Proyecto',
-        editProject: 'Editar Proyecto',
-        projectName: 'Nombre del proyecto',
+        createProject: 'Nuevo Budget',
+        editProject: 'Editar Budget',
+        projectName: 'Nombre del budget',
         projectNamePlaceholder: 'Ej. Presupuesto Personal',
         monthlyBudgetLabel: 'Importe inicial mensual',
+        initialWalletLabel: 'Cartera inicial (opc.)',
+        initialWalletHint: 'Dinero que ya tienes apartado (deja vacío o 0 si empiezas de cero).',
         resetDayLabel: 'Día de reinicio mensual (1–31)',
         resetDayHint: 'Cada mes en este día el ciclo se cierra y vuelve a empezar.',
+        fixedInflowsSection: 'Ingresos fijos mensuales',
+        fixedInflowsHint: 'Se suman cada mes al presupuesto. Las fechas son opcionales.',
         fixedOutflowsSection: 'Gastos fijos a pagar (mensuales)',
         fixedOutflowsHint: 'Se restan cada mes. Las fechas son opcionales: al caducar, el gasto desaparece.',
-        fixedSavingsSection: 'Ahorro fijo (acumulación mensual)',
-        fixedSavingsHint: 'Se acumulan cada mes. Con fecha final, se detiene el cargo manteniendo lo ahorrado.',
+        fixedSavingsSection: 'Apartar (ahorro mensual)',
+        fixedSavingsHint: 'Se acumulan cada mes en su propia tarjeta de Ahorros.',
+        inflowNamePlaceholder: 'Nombre (ej. Beca, Reembolso)',
         itemNamePlaceholder: 'Nombre (ej. Alquiler)',
         potNamePlaceholder: 'Objetivo (ej. Gimnasio)',
         amountPlaceholder: 'Importe',
-        saveProject: 'Guardar Proyecto',
-        createProjectBtn: 'Crear Proyecto',
+        saveProject: 'Guardar Budget',
+        createProjectBtn: 'Crear Budget',
         cancel: 'Cancelar',
         save: 'Guardar',
         delete: 'Eliminar',
@@ -1069,22 +1112,19 @@
         notePlaceholderExpense: 'Ej. Café, Comida...',
         notePlaceholderIncome: 'Ej. Reembolso, Bonus...',
         destinationLabel: '¿Dónde añadir este dinero?',
-        destBudget: 'Presupuesto del mes',
-        destFreeSavings: 'Ahorros libres',
-        monthlySavingsTitle: 'Ahorros del mes',
-        monthlySavingsSub: 'Actualizados automáticamente al cerrar cada mes (+ sobrante o - deuda).',
-        autoBadge: 'Automático',
-        freeSavingsTitle: 'Ahorros libres',
-        freeSavingsSub: 'Hucha manual para añadir o retirar dinero en cualquier momento.',
+        destBudget: 'Budget del mes',
+        destWallet: 'Cartera',
+        walletTitle: 'Cartera',
+        walletSub: 'Parte de tu cartera inicial, se actualiza al cerrar cada mes (+ sobrante o - deuda) y puedes añadir o retirar libremente.',
+        walletInitialTag: 'Cartera inicial',
+        walletLogTitle: 'Movimientos cartera',
+        noWalletLog: 'Sin movimientos en la cartera',
+        autoCycleCloseLabel: 'Cierre de mes',
+        savingsForPrefix: 'Ahorros para {name}',
         addMoney: 'Añadir',
         withdrawMoney: 'Retirar',
-        freeSavingsLog: 'Movimientos de ahorros libres',
-        noFreeSavingsLog: 'Sin movimientos en ahorros libres',
-        fixedPotsTitle: 'Huchas fijas',
-        fixedPotsSub: 'Crecen automáticamente cada mes al cerrar el ciclo.',
-        noFixedPots: 'Sin huchas fijas configuradas',
-        useWithdraw: 'Retirar / Usar',
-        withdrawPotTitle: 'Retirar de hucha',
+        potAddTitle: 'Añadir a Ahorros para {name}',
+        potWithdrawTitle: 'Retirar de Ahorros para {name}',
         historyTitle: 'Historial de Meses',
         chartTitle: 'Evolución de Gastos',
         chartMonthly: 'Mensual',
@@ -1093,7 +1133,6 @@
         metricExpenses: 'Gasto total',
         metricVariable: 'Variables',
         metricNet: 'Neto (+/-)',
-        currentMonthTag: 'En curso',
         legendFixed: 'Fijos',
         legendVariable: 'Variables',
         legendSurplus: 'Sobrante',
@@ -1101,81 +1140,78 @@
         chartNoData: 'No hay datos para este filtro.',
         noHistory: 'Sin meses archivados',
         noHistorySub: 'Cuando se cierre un ciclo mensual, el resumen aparecerá aquí.',
-        netResult: 'Resultado final',
-        transferredToSavings: 'Añadido a Ahorros del mes',
-        deductedFromSavings: 'Restado de Ahorros del mes',
+        transferredToWallet: 'Añadido a Cartera',
+        deductedFromWallet: 'Restado de Cartera',
         variableExpenses: 'Gastos variables',
         extraIncome: 'Ingresos extra',
+        fixedInflowsLabel: 'Ingresos fijos',
         viewTransactions: 'Ver movimientos',
         hideTransactions: 'Ocultar movimientos',
         settingsTitle: 'Ajustes',
-        projectsSection: 'Proyectos',
-        switchProject: 'Cambiar proyecto',
-        newProjectAction: 'Crear nuevo proyecto',
+        projectsSection: 'Budgets',
+        switchProject: 'Cambiar budget',
+        newProjectAction: 'Crear nuevo budget',
         closeMonthManual: 'Cerrar mes manualmente',
-        deleteProject: 'Eliminar proyecto actual',
+        deleteProject: 'Eliminar budget actual',
         preferencesSection: 'Preferencias',
         languageLabel: 'Idioma',
         currencyLabel: 'Moneda',
         themeLabel: 'Tema',
         themeLight: 'Claro',
         themeDark: 'Oscuro',
-        notifOnboardTitle: 'Permitir notificaciones',
-        notifOnboardBody: 'MyBudget funciona completamente sin conexión y todos tus datos se guardan solo en tu dispositivo. La conexión a internet solo es necesaria para recibir avisos de caducidad de los eventos que actives.',
-        notifOnboardHint: 'Puedes activar o desactivar las notificaciones en cualquier momento desde Ajustes.',
-        notifOnboardAllow: 'Permitir notificaciones',
-        notifOnboardSkip: 'Ahora no',
-        enableNotifItem: 'Activar aviso (2 días antes)',
-        notifDisabledToast: 'Notificaciones desactivadas',
         resetAppBtn: 'Reinicializar MyBudget',
         confirmResetAppTitle: '¿Reinicializar MyBudget?',
-        confirmResetAppBody: 'Se borrarán todos los proyectos, movimientos, ahorros y preferencias y la app empezará de cero.',
-        notifLabel: 'Avisos de caducidad',
-        notifActive: 'Activos ✓',
-        notifEnable: 'Activar',
-        notifBlocked: 'Bloqueados (Ajustes iPhone)',
-        notifUnsupported: 'Solo desde pantalla de inicio',
-        notifEnabledToast: 'Notificaciones automáticas activadas',
-        notifDeniedToast: 'Permiso de notificaciones denegado',
-        notifBodySingle: '"{name}" ({project}) caduca el {date}.',
-        autoAlertActive: 'Aviso automático 2 días antes',
-        offlineLabel: 'Modo sin conexión',
-        offlineReady: 'Activo ✓',
-        offlineLocal: 'Local',
+        confirmResetAppBody: 'Se borrarán todos los budgets, movimientos, ahorros y preferencias y la app empezará de cero.',
         confirmCloseMonthTitle: '¿Cerrar el mes ahora?',
-        confirmCloseMonthBody: 'El saldo restante se transferirá a Ahorros del mes y comenzará un nuevo ciclo.',
-        confirmDeleteProjectTitle: '¿Eliminar proyecto?',
-        confirmDeleteProjectBody: 'Todos los datos de este proyecto se eliminarán permanentemente.',
+        confirmCloseMonthBody: 'El saldo restante se transferirá a Cartera y comenzará un nuevo ciclo.',
+        confirmDeleteProjectTitle: '¿Eliminar budget?',
+        confirmDeleteProjectBody: 'Todos los datos de este budget se eliminarán permanentemente.',
         confirmDeleteTxTitle: '¿Eliminar este movimiento?',
         confirmDeleteTxBody: 'El saldo se recalculará automáticamente.',
-        toastMonthClosed: 'Mes cerrado: {amount} a Ahorros del mes',
+        toastMonthClosed: 'Mes cerrado: {amount} a Cartera',
         toastSaved: 'Guardado',
         toastInvalidAmount: 'Introduce un importe válido mayor que 0',
-        toastNameRequired: 'Introduce el nombre del proyecto',
+        toastNameRequired: 'Introduce el nombre del budget',
         monthsShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
       },
       fr: {
         appTitle: 'MyBudget',
-        tabBudget: 'Projet',
+        tabBudget: 'Budget',
         tabSavings: 'Épargne',
         tabHistory: 'Historique',
+        tabNotifs: 'Alertes',
+        notifTitle: 'Notifications',
+        notifNewSingular: '1 nouvelle',
+        notifNewPlural: '{n} nouvelles',
+        notifEmpty: 'Aucune notification',
+        notifFooter: 'Les notifications lues sont supprimées après 3 jours',
+        notifExpiredBadge: 'Expirée',
+        notifSoon2Badge: 'Dans 2 jours',
+        notifTomorrowBadge: 'Demain',
+        notifTodayBadge: 'Aujourd\'hui',
+        notifExpiredDesc: 'Expirée ({date})',
+        notifSoon2Desc: 'Expire dans 2 jours ({date})',
+        notifTomorrowDesc: 'Expire demain ({date})',
+        notifTodayDesc: 'Expire aujourd\'hui ({date})',
+        datePlaceholder: 'JJ-MM-AAAA',
+        dateInvalid: 'Entrez une date valide (JJ-MM-AAAA)',
         startingAmount: 'Montant de départ',
-        fixedExpenses: 'Charges fixes',
-        fixedOutflows: 'À payer',
-        fixedSavings: 'À mettre de côté',
+        fixedItemsTitle: 'Éléments fixes mensuels',
+        fixedInflowsShort: 'Revenus',
+        fixedOutflows: 'Charges',
+        fixedSavings: 'De côté',
         availableBalance: 'Solde disponible',
         addExpense: 'Dépense',
         addIncome: 'Revenu',
         movementsTitle: 'Mouvements du mois',
         noMovements: 'Aucun mouvement ce mois-ci',
-        noMovementsSub: 'Appuyez sur "- Dépense" ou "+ Revenu" pour commencer.',
         daysLeft: 'j restants',
         dayLeft: 'j restant',
         todayReset: 'Renouvellement aujourd\'hui',
         accumulated: 'Cumulé',
         perMonth: '/mois',
         addFixed: 'Ajouter',
-        noFixedItems: 'Aucune charge fixe',
+        noFixedItems: 'Aucun élément fixe',
         dateFromOpt: 'Du (opt.)',
         dateToOpt: 'Au (opt.)',
         dateRangeInvalid: 'La date de fin ne peut pas précéder la date de début',
@@ -1183,29 +1219,30 @@
         validUntil: 'Jusqu\'au',
         scheduledBadge: 'Planifié',
         completedBadge: 'Terminé',
-        expiringBannerTitle: 'Expire dans 2 jours ou moins',
         expiresToday: 'Expire aujourd\'hui',
         expiresTomorrow: 'Expire demain',
         expiresIn2Days: 'Expire dans 2 jours',
-        expiredRemovedToast: 'Charge expirée supprimée : {name}',
-        expiredSavingToast: 'Épargne fixe terminée : {name}',
-        dismiss: 'Fermer',
-        createProject: 'Nouveau Projet',
-        editProject: 'Modifier le Projet',
-        projectName: 'Nom du projet',
+        createProject: 'Nouveau Budget',
+        editProject: 'Modifier le Budget',
+        projectName: 'Nom du budget',
         projectNamePlaceholder: 'Ex. Budget Personnel',
         monthlyBudgetLabel: 'Montant mensuel de départ',
+        initialWalletLabel: 'Portefeuille initial (opt.)',
+        initialWalletHint: 'Argent déjà mis de côté (laissez vide ou 0 pour démarrer à zéro).',
         resetDayLabel: 'Jour de renouvellement (1–31)',
         resetDayHint: 'Chaque mois à cette date, le cycle se clôture et redémarre.',
+        fixedInflowsSection: 'Revenus fixes mensuels',
+        fixedInflowsHint: 'Ajoutés chaque mois au budget. Les dates sont facultatives.',
         fixedOutflowsSection: 'Charges fixes à payer (mensuelles)',
         fixedOutflowsHint: 'Déduites chaque mois. Les dates sont facultatives : après échéance, la charge disparaît.',
-        fixedSavingsSection: 'Épargne fixe (cumul mensuel)',
-        fixedSavingsHint: 'Cumulée chaque mois. Avec une date de fin, le prélèvement s\'arrête en gardant le cumul.',
+        fixedSavingsSection: 'À mettre de côté (cumul mensuel)',
+        fixedSavingsHint: 'Cumulé chaque mois dans sa propre carte sous Épargne.',
+        inflowNamePlaceholder: 'Nom (ex. Bourse, Remboursement)',
         itemNamePlaceholder: 'Nom (ex. Loyer)',
         potNamePlaceholder: 'Objectif (ex. Sport)',
         amountPlaceholder: 'Montant',
         saveProject: 'Enregistrer',
-        createProjectBtn: 'Créer le Projet',
+        createProjectBtn: 'Créer le Budget',
         cancel: 'Annuler',
         save: 'Enregistrer',
         delete: 'Supprimer',
@@ -1220,21 +1257,18 @@
         notePlaceholderIncome: 'Ex. Remboursement, Bonus...',
         destinationLabel: 'Où ajouter cet argent ?',
         destBudget: 'Budget du mois',
-        destFreeSavings: 'Épargne libre',
-        monthlySavingsTitle: 'Épargne du mois',
-        monthlySavingsSub: 'Mise à jour automatique à la fin de chaque mois (+ reste ou - dette).',
-        autoBadge: 'Automatique',
-        freeSavingsTitle: 'Épargne libre',
-        freeSavingsSub: 'Cagnotte manuelle pour ajouter ou retirer librement.',
+        destWallet: 'Portefeuille',
+        walletTitle: 'Portefeuille',
+        walletSub: 'Part de votre portefeuille initial, se met à jour en fin de mois (+ reste ou - dette) et permet d\'ajouter ou retirer librement.',
+        walletInitialTag: 'Portefeuille initial',
+        walletLogTitle: 'Mouvements du portefeuille',
+        noWalletLog: 'Aucun mouvement',
+        autoCycleCloseLabel: 'Clôture du mois',
+        savingsForPrefix: 'Épargne pour {name}',
         addMoney: 'Ajouter',
         withdrawMoney: 'Retirer',
-        freeSavingsLog: 'Historique épargne libre',
-        noFreeSavingsLog: 'Aucun mouvement',
-        fixedPotsTitle: 'Cagnottes fixes',
-        fixedPotsSub: 'Augmentent automatiquement chaque mois.',
-        noFixedPots: 'Aucune cagnotte fixe configurée',
-        useWithdraw: 'Retirer / Utiliser',
-        withdrawPotTitle: 'Retirer de la cagnotte',
+        potAddTitle: 'Ajouter à Épargne pour {name}',
+        potWithdrawTitle: 'Retirer de Épargne pour {name}',
         historyTitle: 'Historique des Mois',
         chartTitle: 'Évolution des Dépenses',
         chartMonthly: 'Mensuel',
@@ -1243,7 +1277,6 @@
         metricExpenses: 'Total dépensé',
         metricVariable: 'Variables',
         metricNet: 'Net (+/-)',
-        currentMonthTag: 'En cours',
         legendFixed: 'Fixes',
         legendVariable: 'Variables',
         legendSurplus: 'Excédent',
@@ -1251,81 +1284,78 @@
         chartNoData: 'Aucune donnée pour ce filtre.',
         noHistory: 'Aucun mois archivé',
         noHistorySub: 'À la clôture d\'un cycle, le résumé apparaîtra ici.',
-        netResult: 'Résultat final',
-        transferredToSavings: 'Ajouté à l\'Épargne du mois',
-        deductedFromSavings: 'Déduit de l\'Épargne du mois',
+        transferredToWallet: 'Ajouté au Portefeuille',
+        deductedFromWallet: 'Déduit du Portefeuille',
         variableExpenses: 'Dépenses variables',
         extraIncome: 'Revenus extra',
+        fixedInflowsLabel: 'Revenus fixes',
         viewTransactions: 'Voir mouvements',
         hideTransactions: 'Masquer mouvements',
         settingsTitle: 'Réglages',
-        projectsSection: 'Projets',
-        switchProject: 'Changer de projet',
-        newProjectAction: 'Créer un nouveau projet',
+        projectsSection: 'Budgets',
+        switchProject: 'Changer de budget',
+        newProjectAction: 'Créer un nouveau budget',
         closeMonthManual: 'Clôturer le mois manuellement',
-        deleteProject: 'Supprimer le projet actuel',
+        deleteProject: 'Supprimer le budget actuel',
         preferencesSection: 'Préférences',
         languageLabel: 'Langue',
         currencyLabel: 'Devise',
         themeLabel: 'Thème',
         themeLight: 'Clair',
         themeDark: 'Sombre',
-        notifOnboardTitle: 'Autoriser les notifications',
-        notifOnboardBody: 'MyBudget fonctionne entièrement hors ligne et toutes vos données restent sur votre appareil. Une connexion internet n\'est nécessaire que pour recevoir les alertes d\'échéance des événements que vous activez.',
-        notifOnboardHint: 'Vous pouvez activer ou désactiver les notifications à tout moment dans Réglages.',
-        notifOnboardAllow: 'Autoriser les notifications',
-        notifOnboardSkip: 'Pas maintenant',
-        enableNotifItem: 'Activer l\'alerte (2 j avant)',
-        notifDisabledToast: 'Notifications désactivées',
         resetAppBtn: 'Réinitialiser MyBudget',
         confirmResetAppTitle: 'Réinitialiser MyBudget ?',
-        confirmResetAppBody: 'Tous les projets, mouvements, épargnes et préférences seront effacés.',
-        notifLabel: 'Alertes d\'échéance',
-        notifActive: 'Actives ✓',
-        notifEnable: 'Activer',
-        notifBlocked: 'Bloquées (Réglages iPhone)',
-        notifUnsupported: 'App écran d\'accueil uniquement',
-        notifEnabledToast: 'Notifications automatiques activées',
-        notifDeniedToast: 'Autorisation refusée',
-        notifBodySingle: '"{name}" ({project}) expire le {date}.',
-        autoAlertActive: 'Alerte auto 2 j avant',
-        offlineLabel: 'Mode hors ligne',
-        offlineReady: 'Actif ✓',
-        offlineLocal: 'Local',
+        confirmResetAppBody: 'Tous les budgets, mouvements, épargnes et préférences seront effacés.',
         confirmCloseMonthTitle: 'Clôturer le mois maintenant ?',
-        confirmCloseMonthBody: 'Le solde restant sera transféré vers l\'Épargne du mois et un nouveau cycle commencera.',
-        confirmDeleteProjectTitle: 'Supprimer le projet ?',
-        confirmDeleteProjectBody: 'Toutes les données de ce projet seront supprimées définitivement.',
+        confirmCloseMonthBody: 'Le solde restant sera transféré vers le Portefeuille et un nouveau cycle commencera.',
+        confirmDeleteProjectTitle: 'Supprimer le budget ?',
+        confirmDeleteProjectBody: 'Toutes les données de ce budget seront supprimées définitivement.',
         confirmDeleteTxTitle: 'Supprimer ce mouvement ?',
         confirmDeleteTxBody: 'Le solde sera recalculé automatiquement.',
-        toastMonthClosed: 'Mois clôturé : {amount} vers Épargne du mois',
+        toastMonthClosed: 'Mois clôturé : {amount} vers Portefeuille',
         toastSaved: 'Enregistré',
         toastInvalidAmount: 'Entrez un montant valide supérieur à 0',
-        toastNameRequired: 'Entrez un nom de projet',
+        toastNameRequired: 'Entrez un nom de budget',
         monthsShort: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc']
       },
       de: {
         appTitle: 'MyBudget',
-        tabBudget: 'Projekt',
+        tabBudget: 'Budget',
         tabSavings: 'Ersparnisse',
         tabHistory: 'Verlauf',
+        tabNotifs: 'Hinweise',
+        notifTitle: 'Benachrichtigungen',
+        notifNewSingular: '1 neu',
+        notifNewPlural: '{n} neu',
+        notifEmpty: 'Keine Benachrichtigungen',
+        notifFooter: 'Gelesene Hinweise werden nach 3 Tagen gelöscht',
+        notifExpiredBadge: 'Abgelaufen',
+        notifSoon2Badge: 'In 2 Tagen',
+        notifTomorrowBadge: 'Morgen',
+        notifTodayBadge: 'Heute',
+        notifExpiredDesc: 'Abgelaufen ({date})',
+        notifSoon2Desc: 'Läuft in 2 Tagen ab ({date})',
+        notifTomorrowDesc: 'Läuft morgen ab ({date})',
+        notifTodayDesc: 'Läuft heute ab ({date})',
+        datePlaceholder: 'TT-MM-JJJJ',
+        dateInvalid: 'Gib ein gültiges Datum ein (TT-MM-JJJJ)',
         startingAmount: 'Startbetrag',
-        fixedExpenses: 'Fixkosten',
-        fixedOutflows: 'Zu zahlen',
+        fixedItemsTitle: 'Monatliche Fixposten',
+        fixedInflowsShort: 'Einnahmen',
+        fixedOutflows: 'Ausgaben',
         fixedSavings: 'Zurücklegen',
         availableBalance: 'Verfügbares Guthaben',
         addExpense: 'Ausgabe',
         addIncome: 'Einnahme',
         movementsTitle: 'Bewegungen im Monat',
         noMovements: 'Keine Bewegungen in diesem Monat',
-        noMovementsSub: 'Tippe auf "- Ausgabe" oder "+ Einnahme", um zu starten.',
         daysLeft: 'Tage übrig',
         dayLeft: 'Tag übrig',
         todayReset: 'Reset heute',
         accumulated: 'Gespart',
         perMonth: '/Monat',
         addFixed: 'Hinzufügen',
-        noFixedItems: 'Keine Fixkosten festgelegt',
+        noFixedItems: 'Keine Fixposten festgelegt',
         dateFromOpt: 'Von (opt.)',
         dateToOpt: 'Bis (opt.)',
         dateRangeInvalid: 'Enddatum darf nicht vor dem Startdatum liegen',
@@ -1333,29 +1363,30 @@
         validUntil: 'Bis',
         scheduledBadge: 'Geplant',
         completedBadge: 'Abgeschlossen',
-        expiringBannerTitle: 'Läuft in 2 Tagen ab',
         expiresToday: 'Läuft heute ab',
         expiresTomorrow: 'Läuft morgen ab',
         expiresIn2Days: 'Läuft in 2 Tagen ab',
-        expiredRemovedToast: 'Abgelaufene Ausgabe entfernt: {name}',
-        expiredSavingToast: 'Sparplan abgeschlossen: {name}',
-        dismiss: 'Schließen',
-        createProject: 'Neues Projekt',
-        editProject: 'Projekt bearbeiten',
-        projectName: 'Projektname',
+        createProject: 'Neues Budget',
+        editProject: 'Budget bearbeiten',
+        projectName: 'Budgetname',
         projectNamePlaceholder: 'z.B. Persönliches Budget',
         monthlyBudgetLabel: 'Monatlicher Startbetrag',
+        initialWalletLabel: 'Start-Wallet (opt.)',
+        initialWalletHint: 'Bereits angespartes Geld (leer lassen oder 0 für Start bei Null).',
         resetDayLabel: 'Monatlicher Reset-Tag (1–31)',
         resetDayHint: 'Jeden Monat an diesem Tag schließt der Zyklus und startet neu.',
+        fixedInflowsSection: 'Fixe monatliche Einnahmen',
+        fixedInflowsHint: 'Werden monatlich zum Budget addiert. Zeitraum optional.',
         fixedOutflowsSection: 'Fixe Ausgaben (monatlich)',
         fixedOutflowsHint: 'Werden monatlich abgezogen. Zeitraum optional: nach Ablauf wird der Posten entfernt.',
-        fixedSavingsSection: 'Fixe Spartöpfe (monatlich)',
-        fixedSavingsHint: 'Wachsen monatlich. Mit Enddatum stoppt der Abzug, das Gesparte bleibt erhalten.',
+        fixedSavingsSection: 'Zurücklegen (monatliches Sparen)',
+        fixedSavingsHint: 'Wächst monatlich in einer eigenen Karte unter Ersparnisse.',
+        inflowNamePlaceholder: 'Name (z.B. Zuschuss)',
         itemNamePlaceholder: 'Name (z.B. Miete)',
         potNamePlaceholder: 'Ziel (z.B. Fitness)',
         amountPlaceholder: 'Betrag',
         saveProject: 'Speichern',
-        createProjectBtn: 'Projekt erstellen',
+        createProjectBtn: 'Budget erstellen',
         cancel: 'Abbrechen',
         save: 'Speichern',
         delete: 'Löschen',
@@ -1370,21 +1401,18 @@
         notePlaceholderIncome: 'z.B. Rückerstattung, Bonus...',
         destinationLabel: 'Wohin soll dieses Geld?',
         destBudget: 'Monatsbudget',
-        destFreeSavings: 'Freie Ersparnisse',
-        monthlySavingsTitle: 'Monatsersparnisse',
-        monthlySavingsSub: 'Automatisch am Monatsende aktualisiert (+ Rest oder - Minus).',
-        autoBadge: 'Automatisch',
-        freeSavingsTitle: 'Freie Ersparnisse',
-        freeSavingsSub: 'Manueller Topf für jederzeitige Ein- oder Auszahlungen.',
+        destWallet: 'Wallet',
+        walletTitle: 'Wallet',
+        walletSub: 'Startet mit deinem Start-Wallet, aktualisiert sich am Monatsende (+ Rest oder - Minus) und erlaubt jederzeit Ein- und Auszahlungen.',
+        walletInitialTag: 'Start-Wallet',
+        walletLogTitle: 'Wallet-Bewegungen',
+        noWalletLog: 'Keine Bewegungen',
+        autoCycleCloseLabel: 'Monatsabschluss',
+        savingsForPrefix: 'Ersparnisse für {name}',
         addMoney: 'Einzahlen',
         withdrawMoney: 'Abheben',
-        freeSavingsLog: 'Verlauf freie Ersparnisse',
-        noFreeSavingsLog: 'Keine Bewegungen',
-        fixedPotsTitle: 'Fixe Spartöpfe',
-        fixedPotsSub: 'Wachsen jeden Monat automatisch beim Zykluswechsel.',
-        noFixedPots: 'Keine fixen Spartöpfe eingerichtet',
-        useWithdraw: 'Abheben / Nutzen',
-        withdrawPotTitle: 'Aus Spartopf abheben',
+        potAddTitle: 'Einzahlen in Ersparnisse für {name}',
+        potWithdrawTitle: 'Abheben von Ersparnisse für {name}',
         historyTitle: 'Abgeschlossene Monate',
         chartTitle: 'Ausgabenverlauf',
         chartMonthly: 'Monatlich',
@@ -1393,7 +1421,6 @@
         metricExpenses: 'Gesamtausgaben',
         metricVariable: 'Variabel',
         metricNet: 'Netto (+/-)',
-        currentMonthTag: 'Aktuell',
         legendFixed: 'Fix',
         legendVariable: 'Variabel',
         legendSurplus: 'Überschuss',
@@ -1401,57 +1428,38 @@
         chartNoData: 'Keine Daten für diesen Filter.',
         noHistory: 'Noch keine archivierten Monate',
         noHistorySub: 'Nach Abschluss eines Monats erscheint hier die Übersicht.',
-        netResult: 'Endergebnis',
-        transferredToSavings: 'Zu Monatsersparnissen hinzugefügt',
-        deductedFromSavings: 'Von Monatsersparnissen abgezogen',
+        transferredToWallet: 'Zum Wallet hinzugefügt',
+        deductedFromWallet: 'Vom Wallet abgezogen',
         variableExpenses: 'Variable Ausgaben',
         extraIncome: 'Extra-Einnahmen',
+        fixedInflowsLabel: 'Fixe Einnahmen',
         viewTransactions: 'Bewegungen anzeigen',
         hideTransactions: 'Bewegungen ausblenden',
         settingsTitle: 'Einstellungen',
-        projectsSection: 'Projekte',
-        switchProject: 'Projekt wechseln',
-        newProjectAction: 'Neues Projekt erstellen',
+        projectsSection: 'Budgets',
+        switchProject: 'Budget wechseln',
+        newProjectAction: 'Neues Budget erstellen',
         closeMonthManual: 'Monat manuell abschließen',
-        deleteProject: 'Aktuelles Projekt löschen',
+        deleteProject: 'Aktuelles Budget löschen',
         preferencesSection: 'Präferenzen',
         languageLabel: 'Sprache',
         currencyLabel: 'Währung',
         themeLabel: 'Design',
         themeLight: 'Hell',
         themeDark: 'Dunkel',
-        notifOnboardTitle: 'Benachrichtigungen erlauben',
-        notifOnboardBody: 'MyBudget funktioniert vollständig offline und alle deine Daten bleiben nur auf deinem Gerät. Eine Internetverbindung wird nur für Ablauf-Hinweise von dir aktivierter Einträge benötigt.',
-        notifOnboardHint: 'Du kannst Benachrichtigungen jederzeit in den Einstellungen deaktivieren.',
-        notifOnboardAllow: 'Benachrichtigungen erlauben',
-        notifOnboardSkip: 'Nicht jetzt',
-        enableNotifItem: 'Hinweis aktivieren (2 Tage vorher)',
-        notifDisabledToast: 'Benachrichtigungen deaktiviert',
         resetAppBtn: 'MyBudget zurücksetzen',
         confirmResetAppTitle: 'MyBudget zurücksetzen?',
-        confirmResetAppBody: 'Alle Projekte, Bewegungen, Ersparnisse und Einstellungen werden gelöscht.',
-        notifLabel: 'Ablauf-Hinweise',
-        notifActive: 'Aktiv ✓',
-        notifEnable: 'Aktivieren',
-        notifBlocked: 'Blockiert (iPhone-Einstellungen)',
-        notifUnsupported: 'Nur als Home-Screen-App',
-        notifEnabledToast: 'Automatische Hinweise aktiviert',
-        notifDeniedToast: 'Benachrichtigungen abgelehnt',
-        notifBodySingle: '"{name}" ({project}) läuft am {date} ab.',
-        autoAlertActive: 'Auto-Hinweis 2 Tage vorher',
-        offlineLabel: 'Offline-Modus',
-        offlineReady: 'Aktiv ✓',
-        offlineLocal: 'Lokal',
+        confirmResetAppBody: 'Alle Budgets, Bewegungen, Ersparnisse und Einstellungen werden gelöscht.',
         confirmCloseMonthTitle: 'Monat jetzt abschließen?',
-        confirmCloseMonthBody: 'Das Restguthaben wird in die Monatsersparnisse übertragen und ein neuer Zyklus startet.',
-        confirmDeleteProjectTitle: 'Projekt löschen?',
-        confirmDeleteProjectBody: 'Alle Daten dieses Projekts werden dauerhaft gelöscht.',
+        confirmCloseMonthBody: 'Das Restguthaben wird ins Wallet übertragen und ein neuer Zyklus startet.',
+        confirmDeleteProjectTitle: 'Budget löschen?',
+        confirmDeleteProjectBody: 'Alle Daten dieses Budgets werden dauerhaft gelöscht.',
         confirmDeleteTxTitle: 'Bewegung löschen?',
         confirmDeleteTxBody: 'Das Guthaben wird automatisch neu berechnet.',
-        toastMonthClosed: 'Monat abgeschlossen: {amount} in Monatsersparnisse',
+        toastMonthClosed: 'Monat abgeschlossen: {amount} ins Wallet',
         toastSaved: 'Gespeichert',
         toastInvalidAmount: 'Bitte einen gültigen Betrag > 0 eingeben',
-        toastNameRequired: 'Bitte Projektnamen eingeben',
+        toastNameRequired: 'Bitte Budgetnamen eingeben',
         monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
       }
     };
@@ -1476,21 +1484,46 @@
       historyChartMetric: 'expenses',
       historyChartYear: 'all',
       selectedChartKey: null,
-      dismissedExpiryDate: null,
-      notifiedExpiries: {},
-      notifOnboardingDone: false,
-      notificationsEnabled: true
+      notifMenuOpen: false,
+      notifications: [],
+      notificationLog: {}
     };
+
+    function migrateProject(p) {
+      if (!p || typeof p !== 'object') return p;
+      if (!Array.isArray(p.fixedInflows)) p.fixedInflows = [];
+      if (!Array.isArray(p.fixedOutflows)) p.fixedOutflows = [];
+      if (!Array.isArray(p.fixedSavings)) p.fixedSavings = [];
+      if (!Array.isArray(p.transactions)) p.transactions = [];
+      if (!Array.isArray(p.history)) p.history = [];
+      if (typeof p.initialWallet !== 'number' || !isFinite(p.initialWallet)) {
+        p.initialWallet = 0;
+      }
+      if (typeof p.walletBalance !== 'number' || !isFinite(p.walletBalance)) {
+        p.walletBalance = round2((p.monthlySavings || 0) + (p.freeSavings || 0) + (p.initialWallet || 0));
+      }
+      if (!Array.isArray(p.walletLog)) {
+        p.walletLog = Array.isArray(p.freeSavingsLog) ? p.freeSavingsLog : [];
+      }
+      return p;
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-          if (parsed.projects && parsed.projects.length > 0 && typeof parsed.notifOnboardingDone === 'undefined') {
-            state.notifOnboardingDone = true;
-          }
+          const migratedProjects = Array.isArray(parsed.projects)
+            ? parsed.projects.map(migrateProject)
+            : [];
+          state = {
+            ...state,
+            ...parsed,
+            projects: migratedProjects,
+            notifMenuOpen: false,
+            notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
+            notificationLog: (parsed.notificationLog && typeof parsed.notificationLog === 'object') ? parsed.notificationLog : {}
+          };
         } else {
           if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
             state.theme = 'dark';
@@ -1510,10 +1543,8 @@
           theme: state.theme,
           activeProjectId: state.activeProjectId,
           projects: state.projects,
-          dismissedExpiryDate: state.dismissedExpiryDate,
-          notifiedExpiries: state.notifiedExpiries || {},
-          notifOnboardingDone: !!state.notifOnboardingDone,
-          notificationsEnabled: state.notificationsEnabled !== false
+          notifications: state.notifications || [],
+          notificationLog: state.notificationLog || {}
         }));
       } catch (e) {
         console.error('Failed to save state:', e);
@@ -1521,14 +1552,14 @@
     }
 
     function applyTheme() {
-      const html = document.documentElement;
+      const htmlEl = document.documentElement;
       const meta = document.getElementById('theme-color-meta');
       if (state.theme === 'dark') {
-        html.classList.add('dark');
-        if (meta) meta.setAttribute('content', '#000000');
+        htmlEl.classList.add('dark');
+        if (meta) meta.setAttribute('content', '#0B1120');
       } else {
-        html.classList.remove('dark');
-        if (meta) meta.setAttribute('content', '#F2F2F7');
+        htmlEl.classList.remove('dark');
+        if (meta) meta.setAttribute('content', '#F1F5F9');
       }
     }
 
@@ -1629,19 +1660,63 @@
       return includeYear ? `${d} ${months[m - 1]} ${y}` : `${d} ${months[m - 1]}`;
     }
 
+    function formatISOToDisplayDate(ymd) {
+      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return '';
+      const [y, m, d] = ymd.split('-');
+      return `${d}-${m}-${y}`;
+    }
+
+    function parseDisplayDateToISO(str) {
+      const cleaned = String(str || '').trim();
+      if (!cleaned) return null;
+      const m = cleaned.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+      if (!m) return 'INVALID';
+      const day = parseInt(m[1], 10);
+      const month = parseInt(m[2], 10);
+      const year = parseInt(m[3], 10);
+      if (year < 1900 || year > 2100 || month < 1 || month > 12) return 'INVALID';
+      const maxD = daysInMonth(year, month - 1);
+      if (day < 1 || day > maxD) return 'INVALID';
+      return `${year}-${pad2(month)}-${pad2(day)}`;
+    }
+
+    function attachAutoDateInput(el) {
+      if (!el) return;
+      el.addEventListener('input', (e) => {
+        const isDelete = !!(e && e.inputType && e.inputType.startsWith('delete'));
+        const digits = el.value.replace(/\D/g, '').slice(0, 8);
+        let formatted = '';
+        if (digits.length === 0) {
+          formatted = '';
+        } else if (digits.length < 2) {
+          formatted = digits;
+        } else if (digits.length === 2) {
+          formatted = isDelete ? digits : `${digits}-`;
+        } else if (digits.length < 4) {
+          formatted = `${digits.slice(0, 2)}-${digits.slice(2)}`;
+        } else if (digits.length === 4) {
+          formatted = isDelete
+            ? `${digits.slice(0, 2)}-${digits.slice(2)}`
+            : `${digits.slice(0, 2)}-${digits.slice(2)}-`;
+        } else {
+          formatted = `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+        }
+        el.value = formatted;
+      });
+    }
+
     function formatDateRangeLabel(item) {
       if (!item.startDate && !item.endDate) return '';
       if (item.startDate && item.endDate) {
-        return `${formatShortDate(item.startDate, true)} – ${formatShortDate(item.endDate, true)}`;
+        return `${formatISOToDisplayDate(item.startDate)}  –  ${formatISOToDisplayDate(item.endDate)}`;
       }
-      if (item.startDate) return `${t('validFrom')} ${formatShortDate(item.startDate, true)}`;
-      return `${t('validUntil')} ${formatShortDate(item.endDate, true)}`;
+      if (item.startDate) return `${t('validFrom')} ${formatISOToDisplayDate(item.startDate)}`;
+      return `${t('validUntil')} ${formatISOToDisplayDate(item.endDate)}`;
     }
 
     function formatTimestamp(isoStr) {
       const d = new Date(isoStr);
-      const months = t('monthsShort');
-      return `${d.getDate()} ${months[d.getMonth()]} · ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      return `${pad2(d.getDate())}-${pad2(d.getMonth() + 1)}-${d.getFullYear()} · ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
     }
 
     function escapeHtml(str) {
@@ -1655,7 +1730,7 @@
 
     /**
      * ============================================================================
-     * 5. VALIDITY, EXPIRATION, CALENDAR REMINDER (.ics) & ROLLOVER ENGINE
+     * 5. VALIDITY, EXPIRATION & INTERNAL NOTIFICATIONS ENGINE (ACTIVE BY DEFAULT)
      * ============================================================================
      */
     function isItemScheduled(item, refDateStr = getTodayStr()) {
@@ -1681,63 +1756,218 @@
       return diffDays(refDateStr, item.endDate);
     }
 
-    function getExpiringItems(project) {
-      if (state.notificationsEnabled === false) return [];
-      const todayStr = getTodayStr();
-      const result = [];
-      (project.fixedOutflows || []).forEach(item => {
-        if (item.notify === false) return;
-        const d = getDaysToExpiry(item, todayStr);
-        if (d !== null && d >= 0 && d <= 2) result.push({ ...item, kind: 'outflow', daysLeft: d });
-      });
-      (project.fixedSavings || []).forEach(item => {
-        if (item.notify === false) return;
-        const d = getDaysToExpiry(item, todayStr);
-        if (d !== null && d >= 0 && d <= 2) result.push({ ...item, kind: 'saving', daysLeft: d });
-      });
-      return result.sort((a, b) => a.daysLeft - b.daysLeft);
-    }
-
     function getExpiryBadgeText(daysLeft) {
       if (daysLeft === 0) return t('expiresToday');
       if (daysLeft === 1) return t('expiresTomorrow');
       return t('expiresIn2Days');
     }
 
-    function cleanupExpiredFixedItems() {
+    function pushInternalNotification({ projectId, projectName, itemId, itemName, kind, stage, endDate }) {
+      const todayStr = getTodayStr();
+      const dedupeKey = `${projectId}_${kind}_${itemId}_${stage}_${endDate}`;
+      state.notificationLog = state.notificationLog || {};
+      if (state.notificationLog[dedupeKey]) return false;
+
+      state.notifications = state.notifications || [];
+      state.notifications.unshift({
+        id: uid(),
+        dedupeKey,
+        projectId,
+        projectName,
+        itemId,
+        itemName,
+        kind,
+        stage, // 'upcoming' (<=2 days before) | 'expired' (after endDate)
+        endDate,
+        createdAt: new Date().toISOString(),
+        readAt: null,
+        readDateStr: null
+      });
+      state.notificationLog[dedupeKey] = todayStr;
+      return true;
+    }
+
+    function pruneInternalNotifications() {
       const todayStr = getTodayStr();
       let changed = false;
 
-      state.projects.forEach(project => {
+      const beforeLen = (state.notifications || []).length;
+      state.notifications = (state.notifications || []).filter(n => {
+        if (!n.readAt) return true;
+        const rDate = n.readDateStr || String(n.readAt).slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(rDate)) {
+          return diffDays(rDate, todayStr) < 3;
+        }
+        return (Date.now() - new Date(n.readAt).getTime()) < (3 * 86400000);
+      });
+      if (state.notifications.length !== beforeLen) changed = true;
+
+      state.notificationLog = state.notificationLog || {};
+      Object.keys(state.notificationLog).forEach(k => {
+        const dStr = state.notificationLog[k];
+        if (typeof dStr === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dStr) && diffDays(dStr, todayStr) > 60) {
+          delete state.notificationLog[k];
+          changed = true;
+        }
+      });
+
+      return changed;
+    }
+
+    function getUnreadNotificationCount() {
+      return (state.notifications || []).filter(n => !n.readAt).length;
+    }
+
+    function getSortedNotifications() {
+      const list = [...(state.notifications || [])];
+      return list.sort((a, b) => {
+        const aRead = a.readAt ? 1 : 0;
+        const bRead = b.readAt ? 1 : 0;
+        if (aRead !== bRead) return aRead - bRead;
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      });
+    }
+
+    function markNotificationRead(notifId) {
+      const n = (state.notifications || []).find(item => item.id === notifId);
+      if (!n || n.readAt) return;
+      n.readAt = new Date().toISOString();
+      n.readDateStr = getTodayStr();
+      saveState();
+      render();
+    }
+
+    function deleteNotification(notifId) {
+      const n = (state.notifications || []).find(item => item.id === notifId);
+      if (!n || !n.readAt) return;
+      state.notifications = state.notifications.filter(item => item.id !== notifId);
+      saveState();
+      render();
+    }
+
+    function toggleNotifMenu() {
+      state.notifMenuOpen = !state.notifMenuOpen;
+      render();
+    }
+
+    function closeNotifMenu() {
+      if (!state.notifMenuOpen) return;
+      state.notifMenuOpen = false;
+      render();
+    }
+
+    function cleanupExpiredFixedItems() {
+      const todayStr = getTodayStr();
+      let changed = pruneInternalNotifications();
+
+      (state.projects || []).forEach(project => {
+        // 1. Fixed Inflows
+        const keptIn = [];
+        (project.fixedInflows || []).forEach(item => {
+          if (item.endDate && todayStr > item.endDate) {
+            if (pushInternalNotification({
+              projectId: project.id,
+              projectName: project.name,
+              itemId: item.id,
+              itemName: item.name,
+              kind: 'inflow',
+              stage: 'expired',
+              endDate: item.endDate
+            })) changed = true;
+            changed = true;
+          } else {
+            if (item.endDate) {
+              const d = diffDays(todayStr, item.endDate);
+              if (d >= 0 && d <= 2) {
+                if (pushInternalNotification({
+                  projectId: project.id,
+                  projectName: project.name,
+                  itemId: item.id,
+                  itemName: item.name,
+                  kind: 'inflow',
+                  stage: 'upcoming',
+                  endDate: item.endDate
+                })) changed = true;
+              }
+            }
+            keptIn.push(item);
+          }
+        });
+        project.fixedInflows = keptIn;
+
+        // 2. Fixed Outflows
         const keptOut = [];
         (project.fixedOutflows || []).forEach(item => {
           if (item.endDate && todayStr > item.endDate) {
+            if (pushInternalNotification({
+              projectId: project.id,
+              projectName: project.name,
+              itemId: item.id,
+              itemName: item.name,
+              kind: 'outflow',
+              stage: 'expired',
+              endDate: item.endDate
+            })) changed = true;
             changed = true;
-            if (project.id === state.activeProjectId) {
-              showToast(t('expiredRemovedToast').replace('{name}', item.name), 'info');
-            }
           } else {
+            if (item.endDate) {
+              const d = diffDays(todayStr, item.endDate);
+              if (d >= 0 && d <= 2) {
+                if (pushInternalNotification({
+                  projectId: project.id,
+                  projectName: project.name,
+                  itemId: item.id,
+                  itemName: item.name,
+                  kind: 'outflow',
+                  stage: 'upcoming',
+                  endDate: item.endDate
+                })) changed = true;
+              }
+            }
             keptOut.push(item);
           }
         });
         project.fixedOutflows = keptOut;
 
+        // 3. Fixed Savings Pots
         const keptSav = [];
         (project.fixedSavings || []).forEach(item => {
           if (item.endDate && todayStr > item.endDate) {
+            if (!item.expired) {
+              if (pushInternalNotification({
+                projectId: project.id,
+                projectName: project.name,
+                itemId: item.id,
+                itemName: item.name,
+                kind: 'saving',
+                stage: 'expired',
+                endDate: item.endDate
+              })) changed = true;
+            }
             if (round2(item.accumulated || 0) <= 0) {
               changed = true;
             } else if (!item.expired) {
               item.expired = true;
               changed = true;
-              if (project.id === state.activeProjectId) {
-                showToast(t('expiredSavingToast').replace('{name}', item.name), 'success');
-              }
               keptSav.push(item);
             } else {
               keptSav.push(item);
             }
           } else {
+            if (!item.expired && item.endDate) {
+              const d = diffDays(todayStr, item.endDate);
+              if (d >= 0 && d <= 2) {
+                if (pushInternalNotification({
+                  projectId: project.id,
+                  projectName: project.name,
+                  itemId: item.id,
+                  itemName: item.name,
+                  kind: 'saving',
+                  stage: 'upcoming',
+                  endDate: item.endDate
+                })) changed = true;
+              }
+            }
             keptSav.push(item);
           }
         });
@@ -1745,119 +1975,6 @@
       });
 
       if (changed) saveState();
-    }
-
-    function canUseSystemNotifications() {
-      return typeof window !== 'undefined' && 'Notification' in window;
-    }
-
-    function requestAutoNotificationPermission(silent = false) {
-      if (!canUseSystemNotifications()) return;
-      if (Notification.permission === 'default') {
-        try {
-          Notification.requestPermission().then((perm) => {
-            if (!silent) {
-              if (perm === 'granted') showToast(t('notifEnabledToast'), 'success');
-              else if (perm === 'denied') showToast(t('notifDeniedToast'), 'warning');
-            }
-            if (perm === 'granted') syncAutomaticExpiryNotifications();
-            if (!silent && !document.getElementById('modal-root').classList.contains('hidden')) {
-              openSettingsMenu();
-            }
-          }).catch(() => {});
-        } catch (e) {}
-      }
-    }
-
-    function getAllExpiringItemsAcrossProjects() {
-      const list = [];
-      (state.projects || []).forEach(project => {
-        const items = getExpiringItems(project);
-        items.forEach(item => {
-          list.push({
-            projectId: project.id,
-            projectName: project.name,
-            ...item
-          });
-        });
-      });
-      return list;
-    }
-
-    function sendSystemNotification(title, body, tag) {
-      if (!canUseSystemNotifications() || Notification.permission !== 'granted') return;
-      const options = {
-        body,
-        icon: './icon-192.png',
-        badge: './icon-192.png',
-        tag
-      };
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.ready
-          .then(reg => {
-            if (reg && reg.showNotification) {
-              return reg.showNotification(title, options);
-            }
-          })
-          .catch(() => {
-            try { new Notification(title, options); } catch (e) {}
-          });
-      } else {
-        try { new Notification(title, options); } catch (e) {}
-      }
-    }
-
-    function syncAutomaticExpiryNotifications() {
-      if (state.notificationsEnabled === false) {
-        try {
-          if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
-        } catch (e) {}
-        return;
-      }
-      const todayStr = getTodayStr();
-      const allExpiring = getAllExpiringItemsAcrossProjects();
-
-      // 1. Automatically update Home Screen App Icon Badge (iOS 16.4+ Home Screen Web Apps)
-      try {
-        if ('setAppBadge' in navigator) {
-          if (allExpiring.length > 0) {
-            navigator.setAppBadge(allExpiring.length).catch(() => {});
-          } else if ('clearAppBadge' in navigator) {
-            navigator.clearAppBadge().catch(() => {});
-          }
-        }
-      } catch (e) {}
-
-      // 2. Automatically fire native iOS notification once per day for each item expiring within 2 days
-      if (!canUseSystemNotifications() || Notification.permission !== 'granted') return;
-
-      state.notifiedExpiries = state.notifiedExpiries || {};
-      let updated = false;
-
-      // Clean old notification records (> 7 days old)
-      Object.keys(state.notifiedExpiries).forEach(k => {
-        const datePart = k.slice(-10);
-        if (/^\d{4}-\d{2}-\d{2}$/.test(datePart) && diffDays(datePart, todayStr) > 7) {
-          delete state.notifiedExpiries[k];
-          updated = true;
-        }
-      });
-
-      allExpiring.forEach(entry => {
-        const dedupeKey = `${entry.projectId}_${entry.id}_${todayStr}`;
-        if (!state.notifiedExpiries[dedupeKey]) {
-          state.notifiedExpiries[dedupeKey] = true;
-          updated = true;
-          const title = `MyBudget · ${getExpiryBadgeText(entry.daysLeft)}`;
-          const body = t('notifBodySingle')
-            .replace('{name}', entry.name)
-            .replace('{project}', entry.projectName)
-            .replace('{date}', formatShortDate(entry.endDate, true));
-          sendSystemNotification(title, body, `mybudget-exp-${entry.id}-${todayStr}`);
-        }
-      });
-
-      if (updated) saveState();
     }
 
     function getActiveProject() {
@@ -1871,6 +1988,9 @@
     }
 
     function calculateProjectMetrics(project, refDateStr = getTodayStr(), rangeBounds = null) {
+      const activeInflows = (project.fixedInflows || []).filter(item =>
+        rangeBounds ? isItemActiveInRange(item, rangeBounds.start, rangeBounds.end) : isItemActiveOn(item, refDateStr)
+      );
       const activeOutflows = (project.fixedOutflows || []).filter(item =>
         rangeBounds ? isItemActiveInRange(item, rangeBounds.start, rangeBounds.end) : isItemActiveOn(item, refDateStr)
       );
@@ -1878,6 +1998,7 @@
         rangeBounds ? isItemActiveInRange(item, rangeBounds.start, rangeBounds.end) : isItemActiveOn(item, refDateStr)
       );
 
+      const totalFixedInflows = round2(activeInflows.reduce((acc, item) => acc + round2(item.amount), 0));
       const totalFixedOutflows = round2(activeOutflows.reduce((acc, item) => acc + round2(item.amount), 0));
       const totalFixedSavings = round2(activeSavings.reduce((acc, item) => acc + round2(item.amount), 0));
       const totalVariableExpenses = round2(
@@ -1887,14 +2008,16 @@
         (project.transactions || []).filter(tx => tx.type === 'income').reduce((acc, tx) => acc + round2(tx.amount), 0)
       );
 
+      const netFixed = round2(totalFixedInflows - totalFixedOutflows - totalFixedSavings);
       const availableBalance = round2(
-        round2(project.startingAmount) - totalFixedOutflows - totalFixedSavings - totalVariableExpenses + totalExtraIncome
+        round2(project.startingAmount) + netFixed - totalVariableExpenses + totalExtraIncome
       );
 
       return {
+        totalFixedInflows,
         totalFixedOutflows,
         totalFixedSavings,
-        totalFixedAll: round2(totalFixedOutflows + totalFixedSavings),
+        netFixed,
         totalVariableExpenses,
         totalExtraIncome,
         availableBalance
@@ -1909,7 +2032,19 @@
         end: safeEnd
       });
 
-      project.monthlySavings = round2((project.monthlySavings || 0) + metrics.availableBalance);
+      project.walletBalance = round2((project.walletBalance || 0) + metrics.availableBalance);
+      project.walletLog = project.walletLog || [];
+      if (metrics.availableBalance !== 0) {
+        project.walletLog.unshift({
+          id: uid(),
+          type: metrics.availableBalance >= 0 ? 'add' : 'withdraw',
+          amount: Math.abs(metrics.availableBalance),
+          note: `${t('autoCycleCloseLabel')} (${formatShortDate(project.currentCycleStart)} – ${formatShortDate(safeEnd)})`,
+          auto: true,
+          createdAt: new Date().toISOString()
+        });
+      }
+
       project.history = project.history || [];
       project.history.unshift({
         id: uid(),
@@ -1917,6 +2052,7 @@
         cycleEnd: safeEnd,
         closedAt: new Date().toISOString(),
         startingAmount: round2(project.startingAmount),
+        totalFixedInflows: metrics.totalFixedInflows,
         totalFixedOutflows: metrics.totalFixedOutflows,
         totalFixedSavings: metrics.totalFixedSavings,
         totalVariableExpenses: metrics.totalVariableExpenses,
@@ -1949,7 +2085,7 @@
     function checkAutomaticRollovers() {
       const todayStr = getTodayStr();
       let anyClosed = false;
-      const notifications = [];
+      const closedNets = [];
 
       state.projects.forEach(project => {
         let safetyCounter = 0;
@@ -1957,26 +2093,25 @@
           const net = closeSingleCycle(project, false);
           anyClosed = true;
           safetyCounter++;
-          if (project.id === state.activeProjectId) notifications.push(net);
+          if (project.id === state.activeProjectId) closedNets.push(net);
         }
       });
 
       if (anyClosed) {
         saveState();
-        if (notifications.length > 0) {
-          const lastNet = notifications[notifications.length - 1];
+        if (closedNets.length > 0) {
+          const lastNet = closedNets[closedNets.length - 1];
           const msg = t('toastMonthClosed').replace('{amount}', formatMoney(lastNet, true));
           showToast(msg, lastNet >= 0 ? 'success' : 'warning');
         }
       }
 
       cleanupExpiredFixedItems();
-      syncAutomaticExpiryNotifications();
     }
 
     /**
      * ============================================================================
-     * 7. TOAST & MODAL HELPERS
+     * 6. TOAST & MODAL HELPERS
      * ============================================================================
      */
     function showToast(message, type = 'info') {
@@ -2032,7 +2167,7 @@
 
     /**
      * ============================================================================
-     * 8. RENDERING ENGINE
+     * 7. RENDERING ENGINE
      * ============================================================================
      */
     function render() {
@@ -2040,11 +2175,6 @@
 
       if (!state.lang) {
         app.innerHTML = renderLanguageOnboarding();
-        return;
-      }
-
-      if (!state.notifOnboardingDone) {
-        app.innerHTML = renderNotificationOnboarding();
         return;
       }
 
@@ -2069,6 +2199,7 @@
         <main class="main-content pb-nav">
           ${tabContent}
         </main>
+        ${state.notifMenuOpen ? renderNotificationPopover() : ''}
         ${renderBottomNav()}
       `;
     }
@@ -2085,8 +2216,7 @@
       return `
         <div class="onboarding-wrap safe-top safe-bottom">
           <div class="text-center mb-5">
-            <div class="logo-box" style="overflow:hidden;padding:0;"><img src="./icon-192.png" alt="MyBudget" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-            <h1 class="text-2xl font-extrabold" style="margin:0;">Welcome to MyBudget</h1>
+            <h1 class="text-3xl font-extrabold c-primary" style="margin:0; letter-spacing:-0.03em;">MyBudget</h1>
             <p class="c-sec text-base mt-2">Select your language</p>
           </div>
           <div class="stack-3">
@@ -2106,35 +2236,6 @@
       `;
     }
 
-    function renderNotificationOnboarding() {
-      return `
-        <div class="onboarding-wrap safe-top safe-bottom">
-          <div class="card-lg text-center stack-4">
-            <div class="logo-box" style="overflow:hidden;padding:0;"><img src="./icon-192.png" alt="MyBudget" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-            <h1 class="text-xl font-extrabold" style="margin:0;">🔔 ${escapeHtml(t('notifOnboardTitle'))}</h1>
-            <p class="text-sm c-sec leading-relaxed" style="margin:0;">${escapeHtml(t('notifOnboardBody'))}</p>
-            <div class="sub-box text-xs c-sec leading-relaxed">${escapeHtml(t('notifOnboardHint'))}</div>
-            <div class="stack-2 pt-2">
-              <button onclick="completeNotificationOnboarding(true)" class="ios-btn btn btn-blue w-full">
-                ${escapeHtml(t('notifOnboardAllow'))}
-              </button>
-              <button onclick="completeNotificationOnboarding(false)" class="ios-btn btn btn-muted w-full">
-                ${escapeHtml(t('notifOnboardSkip'))}
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function completeNotificationOnboarding(allow) {
-      state.notifOnboardingDone = true;
-      state.notificationsEnabled = !!allow;
-      saveState();
-      if (allow) requestAutoNotificationPermission(true);
-      render();
-    }
-
     function selectInitialLanguage(langCode) {
       state.lang = langCode;
       saveState();
@@ -2143,9 +2244,7 @@
 
     function renderHeader(project) {
       const todayStr = getTodayStr();
-      const endDateStr = addDaysStr(project.nextResetDate, -1);
       const daysRemaining = diffDays(todayStr, project.nextResetDate);
-      const cycleLabel = `${formatShortDate(project.currentCycleStart)} – ${formatShortDate(endDateStr >= project.currentCycleStart ? endDateStr : project.currentCycleStart)}`;
       const daysText = daysRemaining <= 0
         ? t('todayReset')
         : `${daysRemaining} ${daysRemaining === 1 ? t('dayLeft') : t('daysLeft')}`;
@@ -2156,14 +2255,12 @@
             <div class="min-w-0">
               <h1 class="header-title">${escapeHtml(project.name)}</h1>
               <div class="header-sub">
-                <span>${cycleLabel}</span>
-                <span>•</span>
                 <span class="font-semibold c-blue">${daysText}</span>
               </div>
             </div>
-            <button onclick="openSettingsMenu()" aria-label="Menu" class="ios-btn menu-btn">
+            <button onclick="closeNotifMenu(); openSettingsMenu();" aria-label="Menu" class="ios-btn menu-btn">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
               </svg>
             </button>
           </div>
@@ -2171,22 +2268,108 @@
       `;
     }
 
+    function renderNotificationPopover() {
+      const todayStr = getTodayStr();
+      const items = getSortedNotifications();
+      const unreadCount = getUnreadNotificationCount();
+      const countText = unreadCount === 1
+        ? t('notifNewSingular')
+        : t('notifNewPlural').replace('{n}', String(unreadCount));
+
+      const rowsHtml = items.length === 0
+        ? `<div class="text-center text-xs c-muted" style="padding:28px 16px;">${escapeHtml(t('notifEmpty'))}</div>`
+        : items.map(n => {
+            const isUnread = !n.readAt;
+            const dateDisp = formatISOToDisplayDate(n.endDate);
+            let desc = '';
+            let badgeText = '';
+            let badgeClass = 'badge-gray';
+
+            if (n.stage === 'expired') {
+              desc = t('notifExpiredDesc').replace('{date}', dateDisp);
+              badgeText = t('notifExpiredBadge');
+              badgeClass = 'badge-red-soft';
+            } else {
+              const d = diffDays(todayStr, n.endDate);
+              if (d <= 0) {
+                desc = t('notifTodayDesc').replace('{date}', dateDisp);
+                badgeText = t('notifTodayBadge');
+                badgeClass = 'badge-red-soft';
+              } else if (d === 1) {
+                desc = t('notifTomorrowDesc').replace('{date}', dateDisp);
+                badgeText = t('notifTomorrowBadge');
+              } else {
+                desc = t('notifSoon2Desc').replace('{date}', dateDisp);
+                badgeText = t('notifSoon2Badge');
+              }
+            }
+
+            if (isUnread) {
+              return `
+                <button type="button" onclick="markNotificationRead('${n.id}')" class="notif-item unread">
+                  <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <span class="notif-unread-dot"></span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold c-text truncate">${escapeHtml(n.itemName)}</div>
+                      <div class="text-11 c-sec mt-1 truncate">${escapeHtml(desc)}</div>
+                    </div>
+                  </div>
+                  <span class="badge ${badgeClass} shrink-0">${escapeHtml(badgeText)}</span>
+                </button>
+              `;
+            }
+
+            return `
+              <div class="notif-item read">
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-semibold c-sec truncate">${escapeHtml(n.itemName)}</div>
+                  <div class="text-11 c-muted mt-1 truncate">${escapeHtml(desc)}</div>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); deleteNotification('${n.id}');" aria-label="${escapeHtml(t('delete'))}" class="notif-trash-btn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                  </svg>
+                </button>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="notif-backdrop anim-fade-in" onclick="closeNotifMenu()"></div>
+        <div class="notif-popover-anchor">
+          <div class="notif-popover-inner">
+            <div class="notif-popover anim-fade-in" onclick="event.stopPropagation()">
+              <div class="card-pad flex items-center justify-between gap-2">
+                <span class="text-15 font-extrabold c-text">${escapeHtml(t('notifTitle'))}</span>
+                ${unreadCount > 0 ? `<span class="text-xs font-semibold c-sec">(${escapeHtml(countText)})</span>` : ''}
+              </div>
+              <div class="notif-list">
+                ${rowsHtml}
+              </div>
+              <div class="notif-footer">${escapeHtml(t('notifFooter'))}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderBottomNav() {
+      const unreadCount = getUnreadNotificationCount();
       const tabs = [
         {
           id: 'budget',
           label: t('tabBudget'),
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>`
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3 7a2 2 0 012-2h12a2 2 0 012 2v1h1a1 1 0 011 1v6a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm16 4h-3a1 1 0 100 2h3v-2z"/>`
         },
         {
           id: 'savings',
           label: t('tabSavings'),
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>`
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>`
         },
         {
           id: 'history',
           label: t('tabHistory'),
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>`
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>`
         }
       ];
 
@@ -2194,11 +2377,20 @@
         <nav class="bottom-nav safe-bottom">
           <div class="bottom-nav-inner">
             ${tabs.map(tab => `
-              <button onclick="switchTab('${tab.id}')" class="nav-item ${state.activeTab === tab.id ? 'active' : ''}">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">${tab.icon}</svg>
+              <button onclick="switchTab('${tab.id}')" class="nav-item ${state.activeTab === tab.id && !state.notifMenuOpen ? 'active' : ''}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">${tab.icon}</svg>
                 <span>${escapeHtml(tab.label)}</span>
               </button>
             `).join('')}
+            <button onclick="toggleNotifMenu()" aria-label="${escapeHtml(t('tabNotifs'))}" class="nav-item nav-item-sep ${state.notifMenuOpen ? 'active' : ''}">
+              <span class="bell-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                </svg>
+                ${unreadCount > 0 ? `<span class="bell-dot" aria-hidden="true"></span>` : ''}
+              </span>
+              <span>${escapeHtml(t('tabNotifs'))}</span>
+            </button>
           </div>
         </nav>
       `;
@@ -2206,47 +2398,44 @@
 
     function switchTab(tabId) {
       state.activeTab = tabId;
+      state.notifMenuOpen = false;
       render();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     /**
      * ----------------------------------------------------------------------------
-     * 8A. TAB 1: BUDGET / PROGETTO
+     * 7A. TAB 1: BUDGET
      * ----------------------------------------------------------------------------
      */
-    function dismissExpiryBanner() {
-      state.dismissedExpiryDate = getTodayStr();
-      saveState();
-      render();
-    }
-
     function renderBudgetTab(project) {
       const todayStr = getTodayStr();
       const m = calculateProjectMetrics(project, todayStr);
-      const balanceColor = m.availableBalance < 0 ? 'c-red' : 'c-green';
+      const balanceColor = m.availableBalance < 0 ? 'c-red' : 'c-primary';
 
-      const expiring = getExpiringItems(project);
-      const showExpiryBanner = expiring.length > 0 && state.dismissedExpiryDate !== todayStr;
-      const expiryBannerHtml = showExpiryBanner ? `
-        <div class="expiry-banner">
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="text-base">🔔</span>
-              <span class="text-xs font-bold uppercase c-amber">${escapeHtml(t('expiringBannerTitle'))}</span>
-            </div>
-            <button onclick="dismissExpiryBanner()" class="text-xs font-bold c-amber">${escapeHtml(t('dismiss'))}</button>
-          </div>
-          <div class="stack-2">
-            ${expiring.map(item => `
-              <div class="flex items-center justify-between text-xs gap-2">
-                <span class="font-bold truncate">${escapeHtml(item.name)}</span>
-                <span class="shrink-0 font-bold c-amber">${escapeHtml(getExpiryBadgeText(item.daysLeft))} (${formatShortDate(item.endDate)})</span>
+      const inflowsHtml = (project.fixedInflows || []).map(item => {
+        const scheduled = isItemScheduled(item, todayStr);
+        const daysExp = getDaysToExpiry(item, todayStr);
+        const rangeTxt = formatDateRangeLabel(item);
+        return `
+          <div class="divider-top" style="padding:10px 0;">
+            <div class="flex items-center justify-between gap-2 text-sm">
+              <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                <span class="dot ${scheduled ? 'dot-gray' : 'dot-green'}"></span>
+                <span class="${scheduled ? 'c-muted' : ''} truncate">${escapeHtml(item.name)}</span>
+                ${scheduled ? `<span class="badge badge-gray">${escapeHtml(t('scheduledBadge'))}</span>` : ''}
+                ${daysExp !== null && daysExp >= 0 && daysExp <= 2 ? `<span class="badge badge-amber">${escapeHtml(getExpiryBadgeText(daysExp))}</span>` : ''}
               </div>
-            `).join('')}
+              <span class="font-bold shrink-0 ${scheduled ? 'c-muted line-through' : 'c-green'}">+${formatMoney(item.amount)}</span>
+            </div>
+            ${rangeTxt ? `
+              <div class="pl-4 mt-1">
+                <span class="text-11" style="color:var(--date-text); font-variant-numeric:tabular-nums;">${escapeHtml(rangeTxt)}</span>
+              </div>
+            ` : ''}
           </div>
-        </div>
-      ` : '';
+        `;
+      }).join('');
 
       const outflowsHtml = (project.fixedOutflows || []).map(item => {
         const scheduled = isItemScheduled(item, todayStr);
@@ -2264,9 +2453,8 @@
               <span class="font-bold shrink-0 ${scheduled ? 'c-muted line-through' : ''}">-${formatMoney(item.amount)}</span>
             </div>
             ${rangeTxt ? `
-              <div class="flex items-center justify-between pl-4 mt-1 gap-2">
-                <span class="text-11 c-muted">${escapeHtml(rangeTxt)}</span>
-                ${item.endDate && item.notify !== false && state.notificationsEnabled !== false ? `<span class="text-10 font-semibold c-blue shrink-0">🔔 ${escapeHtml(t('autoAlertActive'))}</span>` : ''}
+              <div class="pl-4 mt-1">
+                <span class="text-11" style="color:var(--date-text); font-variant-numeric:tabular-nums;">${escapeHtml(rangeTxt)}</span>
               </div>
             ` : ''}
           </div>
@@ -2293,22 +2481,29 @@
               <span class="font-bold shrink-0 ${scheduled ? 'c-muted line-through' : ''}">-${formatMoney(item.amount)}</span>
             </div>
             ${rangeTxt ? `
-              <div class="flex items-center justify-between pl-4 mt-1 gap-2">
-                <span class="text-11 c-muted">${escapeHtml(rangeTxt)}</span>
-                ${item.endDate && item.notify !== false && state.notificationsEnabled !== false ? `<span class="text-10 font-semibold c-blue shrink-0">🔔 ${escapeHtml(t('autoAlertActive'))}</span>` : ''}
+              <div class="pl-4 mt-1">
+                <span class="text-11" style="color:var(--date-text); font-variant-numeric:tabular-nums;">${escapeHtml(rangeTxt)}</span>
               </div>
             ` : ''}
           </div>
         `;
       }).join('');
 
-      const hasFixed = (project.fixedOutflows || []).length > 0 || activeFixedSavingsList.length > 0;
+      const hasFixed = (project.fixedInflows || []).length > 0 || (project.fixedOutflows || []).length > 0 || activeFixedSavingsList.length > 0;
+
+      const summaryParts = [];
+      if (m.totalFixedInflows > 0) summaryParts.push(`${t('fixedInflowsShort')}: +${formatMoney(m.totalFixedInflows)}`);
+      summaryParts.push(`${t('fixedOutflows')}: -${formatMoney(m.totalFixedOutflows)}`);
+      if (m.totalFixedSavings > 0) summaryParts.push(`${t('fixedSavings')}: -${formatMoney(m.totalFixedSavings)}`);
+
+      const netFixedColor = m.netFixed > 0 ? 'c-green' : (m.netFixed < 0 ? 'c-red' : 'c-sec');
+      const netFixedLabel = m.netFixed === 0 ? formatMoney(0) : formatMoney(m.netFixed, true);
+
       const transactions = project.transactions || [];
       const movementsHtml = transactions.length === 0
         ? `
-          <div class="text-center" style="padding:32px 16px;">
+          <div class="text-center" style="padding:28px 16px;">
             <p class="text-sm font-semibold c-sec" style="margin:0;">${escapeHtml(t('noMovements'))}</p>
-            <p class="text-xs c-muted mt-1" style="margin-bottom:0;">${escapeHtml(t('noMovementsSub'))}</p>
           </div>
         `
         : transactions.map(tx => {
@@ -2319,7 +2514,7 @@
               <div onclick="openEditTransactionModal('${tx.id}')" class="tx-row">
                 <div class="min-w-0" style="padding-right:12px;">
                   <div class="text-15 font-bold ${isExp ? 'c-red' : 'c-green'} truncate">${labelText}</div>
-                  <div class="text-xs c-muted mt-1">${formatTimestamp(tx.createdAt)}</div>
+                  <div class="text-xs c-muted mt-1" style="font-variant-numeric:tabular-nums;">${formatTimestamp(tx.createdAt)}</div>
                 </div>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="c-muted shrink-0">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -2329,37 +2524,36 @@
           }).join('');
 
       return `
-        ${expiryBannerHtml}
-
         <!-- 1. Starting Amount -->
         <div class="card card-pad flex items-center justify-between">
           <span class="text-sm font-medium c-sec">${escapeHtml(t('startingAmount'))}</span>
           <span class="text-base font-extrabold">${formatMoney(project.startingAmount)}</span>
         </div>
 
-        <!-- 2. Fixed Expenses -->
+        <!-- 2. Fixed Monthly Items (Inflows, Outflows, Savings) -->
         <div class="card">
-          <button onclick="toggleFixedExpanded()" class="w-full card-pad flex items-center justify-between text-left">
-            <div>
+          <button onclick="toggleFixedExpanded()" class="w-full card-pad flex items-center justify-between text-left gap-2">
+            <div class="min-w-0">
               <div class="text-sm font-bold flex items-center gap-2">
-                <span>${escapeHtml(t('fixedExpenses'))}</span>
+                <span>${escapeHtml(t('fixedItemsTitle'))}</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="c-muted chevron ${state.fixedExpanded ? 'open' : ''}">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
                 </svg>
               </div>
-              <div class="text-xs c-muted mt-1">
-                ${escapeHtml(t('fixedOutflows'))}: ${formatMoney(m.totalFixedOutflows)} · ${escapeHtml(t('fixedSavings'))}: ${formatMoney(m.totalFixedSavings)}
+              <div class="text-xs c-muted mt-1 truncate">
+                ${escapeHtml(summaryParts.join(' · '))}
               </div>
             </div>
-            <span class="text-base font-extrabold c-red">-${formatMoney(m.totalFixedAll)}</span>
+            <span class="text-base font-extrabold shrink-0 ${netFixedColor}">${netFixedLabel}</span>
           </button>
 
           ${state.fixedExpanded ? `
             <div style="padding:0 16px 14px 16px;">
               ${!hasFixed ? `<p class="text-xs c-muted divider-top pt-2">${escapeHtml(t('noFixedItems'))}</p>` : ''}
+              ${inflowsHtml}
               ${outflowsHtml}
               ${savingsHtml}
-              <button onclick="openEditProjectModal()" class="ios-btn btn btn-sm btn-muted c-blue w-full mt-3">
+              <button onclick="openEditProjectModal()" class="ios-btn btn btn-sm btn-blue-soft w-full mt-3">
                 + ${escapeHtml(t('addFixed'))} / ${escapeHtml(t('editProject'))}
               </button>
             </div>
@@ -2402,49 +2596,70 @@
 
     /**
      * ----------------------------------------------------------------------------
-     * 8B. TAB 2: SAVINGS / RISPARMI
+     * 7B. TAB 2: SAVINGS / RISPARMI (UNIFIED PORTAFOGLIO + RISPARMI PER [NOME])
      * ----------------------------------------------------------------------------
      */
     function renderSavingsTab(project) {
       const todayStr = getTodayStr();
-      const monthlySav = round2(project.monthlySavings || 0);
-      const freeSav = round2(project.freeSavings || 0);
-      const freeLog = project.freeSavingsLog || [];
+      const walletBal = round2(project.walletBalance || 0);
+      const initialWallet = round2(project.initialWallet || 0);
+      const walletLog = project.walletLog || [];
       const fixedPots = project.fixedSavings || [];
 
-      return `
-        <!-- 1. Monthly Savings -->
-        <div class="card-lg">
-          <div class="flex items-center justify-between mb-1">
-            <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('monthlySavingsTitle'))}</h2>
-            <span class="badge badge-blue">${escapeHtml(t('autoBadge'))}</span>
+      const potsCardsHtml = fixedPots.map(pot => {
+        const rangeTxt = formatDateRangeLabel(pot);
+        const daysExp = getDaysToExpiry(pot, todayStr);
+        const cardTitle = t('savingsForPrefix').replace('{name}', pot.name);
+        return `
+          <div class="card-lg">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-base font-bold truncate" style="margin:0;">${escapeHtml(cardTitle)}</h2>
+              <div class="flex items-center gap-1 shrink-0">
+                ${pot.expired ? `<span class="badge badge-green">${escapeHtml(t('completedBadge'))}</span>` : ''}
+                ${daysExp !== null && daysExp >= 0 && daysExp <= 2 ? `<span class="badge badge-amber">${escapeHtml(getExpiryBadgeText(daysExp))}</span>` : ''}
+              </div>
+            </div>
+            <div class="text-xs c-sec">
+              ${pot.expired ? escapeHtml(t('completedBadge')) : `+${formatMoney(pot.amount)}${escapeHtml(t('perMonth'))}`}
+              ${rangeTxt ? ` · <span style="color:var(--date-text); font-variant-numeric:tabular-nums;">${escapeHtml(rangeTxt)}</span>` : ''}
+            </div>
+            <div class="text-3xl font-extrabold c-purple mt-3 mb-4">${formatMoney(pot.accumulated)}</div>
+            <div class="grid-2">
+              <button onclick="openPotTransactionModal('${pot.id}', 'add')" class="ios-btn btn btn-sm btn-blue">+ ${escapeHtml(t('addMoney'))}</button>
+              <button onclick="openPotTransactionModal('${pot.id}', 'withdraw')" class="ios-btn btn btn-sm btn-muted">− ${escapeHtml(t('withdrawMoney'))}</button>
+            </div>
           </div>
-          <p class="text-xs c-sec leading-relaxed mb-3" style="margin-top:4px;">${escapeHtml(t('monthlySavingsSub'))}</p>
-          <div class="text-3xl font-extrabold ${monthlySav < 0 ? 'c-red' : 'c-green'}">${formatMoney(monthlySav)}</div>
-        </div>
+        `;
+      }).join('');
 
-        <!-- 2. Free Savings -->
+      return `
+        <!-- 1. Unified Portafoglio Card -->
         <div class="card-lg">
-          <h2 class="text-base font-bold mb-1" style="margin:0;">${escapeHtml(t('freeSavingsTitle'))}</h2>
-          <p class="text-xs c-sec leading-relaxed mb-3" style="margin-top:4px;">${escapeHtml(t('freeSavingsSub'))}</p>
-          <div class="text-3xl font-extrabold mb-4">${formatMoney(freeSav)}</div>
+          <h2 class="text-base font-bold mb-1" style="margin:0;">${escapeHtml(t('walletTitle'))}</h2>
+          <p class="text-xs c-sec leading-relaxed mb-3" style="margin-top:4px;">${escapeHtml(t('walletSub'))}</p>
+          <div class="text-3xl font-extrabold ${walletBal < 0 ? 'c-red' : 'c-primary'} mb-2">${formatMoney(walletBal)}</div>
+          ${initialWallet !== 0 ? `
+            <div class="mb-4">
+              <span class="badge badge-gray" style="font-size:11px; padding:4px 10px;">${escapeHtml(t('walletInitialTag'))}: ${formatMoney(initialWallet)}</span>
+            </div>
+          ` : `<div class="mb-4"></div>`}
           <div class="grid-2 mb-4">
-            <button onclick="openFreeSavingsModal('add')" class="ios-btn btn btn-sm btn-blue">+ ${escapeHtml(t('addMoney'))}</button>
-            <button onclick="openFreeSavingsModal('withdraw')" class="ios-btn btn btn-sm btn-muted">− ${escapeHtml(t('withdrawMoney'))}</button>
+            <button onclick="openWalletModal('add')" class="ios-btn btn btn-sm btn-blue">+ ${escapeHtml(t('addMoney'))}</button>
+            <button onclick="openWalletModal('withdraw')" class="ios-btn btn btn-sm btn-muted">− ${escapeHtml(t('withdrawMoney'))}</button>
           </div>
           <div class="divider-top pt-3">
-            <div class="text-11 font-bold uppercase c-muted mb-2">${escapeHtml(t('freeSavingsLog'))}</div>
-            ${freeLog.length === 0 ? `<p class="text-xs c-muted">${escapeHtml(t('noFreeSavingsLog'))}</p>` : `
-              <div style="max-height:220px; overflow-y:auto;">
-                ${freeLog.map(item => `
+            <div class="text-11 font-bold uppercase c-muted mb-2">${escapeHtml(t('walletLogTitle'))}</div>
+            ${walletLog.length === 0 ? `<p class="text-xs c-muted" style="margin:0;">${escapeHtml(t('noWalletLog'))}</p>` : `
+              <div style="max-height:240px; overflow-y:auto;">
+                ${walletLog.map(item => `
                   <div class="flex items-center justify-between gap-2 divider-top" style="padding:10px 0;">
                     <div class="min-w-0">
                       <div class="text-sm font-bold ${item.type === 'add' ? 'c-green' : 'c-red'} truncate">
                         ${item.type === 'add' ? '+' : '-'}${formatMoney(item.amount)}${item.note ? ` · ${escapeHtml(item.note)}` : ''}
                       </div>
-                      <div class="text-11 c-muted">${formatTimestamp(item.createdAt)}</div>
+                      <div class="text-11 c-muted" style="font-variant-numeric:tabular-nums;">${formatTimestamp(item.createdAt)}</div>
                     </div>
-                    <button onclick="deleteFreeSavingsItem('${item.id}')" class="c-muted" style="padding:6px;">✕</button>
+                    ${!item.auto ? `<button onclick="deleteWalletItem('${item.id}')" class="c-muted" style="padding:6px;">✕</button>` : ''}
                   </div>
                 `).join('')}
               </div>
@@ -2452,49 +2667,14 @@
           </div>
         </div>
 
-        <!-- 3. Fixed Pots -->
-        <div class="card-lg">
-          <div class="flex items-center justify-between mb-1">
-            <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('fixedPotsTitle'))}</h2>
-            <button onclick="openEditProjectModal()" class="text-xs font-bold c-blue">+ ${escapeHtml(t('addFixed'))}</button>
-          </div>
-          <p class="text-xs c-sec leading-relaxed mb-4" style="margin-top:4px;">${escapeHtml(t('fixedPotsSub'))}</p>
-
-          ${fixedPots.length === 0 ? `<p class="text-xs c-muted">${escapeHtml(t('noFixedPots'))}</p>` : `
-            <div class="stack-3">
-              ${fixedPots.map(pot => {
-                const rangeTxt = formatDateRangeLabel(pot);
-                const daysExp = getDaysToExpiry(pot, todayStr);
-                return `
-                  <div class="sub-box flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1-5 flex-wrap">
-                        <span class="text-sm font-bold truncate">${escapeHtml(pot.name)}</span>
-                        ${pot.expired ? `<span class="badge badge-green">${escapeHtml(t('completedBadge'))}</span>` : ''}
-                        ${daysExp !== null && daysExp >= 0 && daysExp <= 2 ? `<span class="badge badge-amber">${escapeHtml(getExpiryBadgeText(daysExp))}</span>` : ''}
-                      </div>
-                      <div class="text-xs c-sec mt-1">${pot.expired ? escapeHtml(t('completedBadge')) : `+${formatMoney(pot.amount)}${escapeHtml(t('perMonth'))}`}</div>
-                      ${rangeTxt ? `<div class="text-11 c-muted mt-1">${escapeHtml(rangeTxt)}</div>` : ''}
-                      <div class="text-lg font-extrabold c-purple mt-1">${formatMoney(pot.accumulated)}</div>
-                      ${pot.endDate && !pot.expired && pot.notify !== false && state.notificationsEnabled !== false ? `
-                        <div class="mt-1 text-10 font-semibold c-blue">🔔 ${escapeHtml(t('autoAlertActive'))}</div>
-                      ` : ''}
-                    </div>
-                    <button onclick="openWithdrawPotModal('${pot.id}')" class="ios-btn btn btn-xs btn-outline shrink-0">
-                      ${escapeHtml(t('useWithdraw'))}
-                    </button>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `}
-        </div>
+        <!-- 2. Individual Savings Pots: Risparmi per [Nome] -->
+        ${potsCardsHtml}
       `;
     }
 
     /**
      * ----------------------------------------------------------------------------
-     * 8C. TAB 3: HISTORY & INTERACTIVE SPENDING HISTOGRAM
+     * 7C. TAB 3: HISTORY & INTERACTIVE SPENDING HISTOGRAM
      * ----------------------------------------------------------------------------
      */
     function buildHistoryChartSeries(project) {
@@ -2522,8 +2702,8 @@
       const currentPoint = {
         key: 'current-cycle',
         year: currentYear,
-        label: `${months[currentMonthIdx]}*`,
-        fullLabel: `${formatShortDate(project.currentCycleStart, true)} (${t('currentMonthTag')})`,
+        label: `${months[currentMonthIdx]} ${currentYear.slice(2)}`,
+        fullLabel: `${formatShortDate(project.currentCycleStart, true)}`,
         fixed: currentMetrics.totalFixedOutflows,
         variable: currentMetrics.totalVariableExpenses,
         totalExpenses: round2(currentMetrics.totalFixedOutflows + currentMetrics.totalVariableExpenses),
@@ -2592,13 +2772,13 @@
                     <div class="net-half-top">
                       ${isPos ? `
                         <span class="text-10 font-bold c-green mb-1">${formatCompactMoney(p.net, true)}</span>
-                        <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:8px 8px 0 0; background:${p.isCurrent ? 'rgba(52,199,89,0.45)' : '#34C759'}; ${p.isCurrent ? 'border:2px dashed #34C759;' : ''}"></div>
+                        <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:8px 8px 0 0; background:${p.isCurrent ? 'rgba(16,185,129,0.45)' : '#10B981'}; ${p.isCurrent ? 'border:2px dashed #10B981;' : ''}"></div>
                       ` : ''}
                     </div>
                     <div class="net-axis"></div>
                     <div class="net-half-bot">
                       ${!isPos ? `
-                        <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:0 0 8px 8px; background:${p.isCurrent ? 'rgba(255,59,48,0.45)' : '#FF3B30'}; ${p.isCurrent ? 'border:2px dashed #FF3B30;' : ''}"></div>
+                        <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:0 0 8px 8px; background:${p.isCurrent ? 'rgba(239,68,68,0.45)' : '#EF4444'}; ${p.isCurrent ? 'border:2px dashed #EF4444;' : ''}"></div>
                         <span class="text-10 font-bold c-red mt-1">${formatCompactMoney(p.net)}</span>
                       ` : ''}
                     </div>
@@ -2624,14 +2804,14 @@
 
                 let barInner = '';
                 if (metric === 'variable') {
-                  barInner = `<div class="bar-stack ${p.isCurrent ? 'bar-current' : ''} ${isSel ? 'bar-selected' : ''}" style="height:${totalH}px; background:${p.isCurrent ? 'rgba(0,122,255,0.38)' : '#007AFF'};"></div>`;
+                  barInner = `<div class="bar-stack ${p.isCurrent ? 'bar-current' : ''} ${isSel ? 'bar-selected' : ''}" style="height:${totalH}px; background:${p.isCurrent ? 'rgba(59,130,246,0.42)' : '#3B82F6'};"></div>`;
                 } else {
                   const fixedH = val > 0 ? Math.round((p.fixed / val) * totalH) : 0;
                   const varH = Math.max(0, totalH - fixedH);
                   barInner = `
                     <div class="bar-stack ${p.isCurrent ? 'bar-current' : ''} ${isSel ? 'bar-selected' : ''}" style="height:${totalH}px;">
-                      ${varH > 0 ? `<div style="width:100%; height:${varH}px; background:${p.isCurrent ? 'rgba(255,149,0,0.6)' : '#FF9500'};"></div>` : ''}
-                      ${fixedH > 0 ? `<div style="width:100%; height:${fixedH}px; background:${p.isCurrent ? 'rgba(255,59,48,0.6)' : '#FF3B30'};"></div>` : ''}
+                      ${varH > 0 ? `<div style="width:100%; height:${varH}px; background:${p.isCurrent ? 'rgba(59,130,246,0.55)' : '#3B82F6'};"></div>` : ''}
+                      ${fixedH > 0 ? `<div style="width:100%; height:${fixedH}px; background:${p.isCurrent ? 'rgba(30,64,175,0.55)' : '#1E40AF'};"></div>` : ''}
                       ${val === 0 ? `<div style="width:100%; height:100%; background:var(--elevated);"></div>` : ''}
                     </div>
                   `;
@@ -2653,23 +2833,20 @@
       const legendHtml = metric === 'expenses'
         ? `
           <div class="flex items-center gap-3 text-11 c-sec mt-2">
-            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#FF3B30;display:inline-block;"></span>${escapeHtml(t('legendFixed'))}</span>
-            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#FF9500;display:inline-block;"></span>${escapeHtml(t('legendVariable'))}</span>
-            <span class="text-10 c-muted" style="margin-left:auto;">* = ${escapeHtml(t('currentMonthTag'))}</span>
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#1E40AF;display:inline-block;"></span>${escapeHtml(t('legendFixed'))}</span>
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#3B82F6;display:inline-block;"></span>${escapeHtml(t('legendVariable'))}</span>
           </div>
         `
         : metric === 'net'
         ? `
           <div class="flex items-center gap-3 text-11 c-sec mt-2">
-            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#34C759;display:inline-block;"></span>${escapeHtml(t('legendSurplus'))}</span>
-            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#FF3B30;display:inline-block;"></span>${escapeHtml(t('legendDeficit'))}</span>
-            <span class="text-10 c-muted" style="margin-left:auto;">* = ${escapeHtml(t('currentMonthTag'))}</span>
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#10B981;display:inline-block;"></span>${escapeHtml(t('legendSurplus'))}</span>
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#EF4444;display:inline-block;"></span>${escapeHtml(t('legendDeficit'))}</span>
           </div>
         `
         : `
-          <div class="flex items-center justify-between text-11 c-sec mt-2">
-            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#007AFF;display:inline-block;"></span>${escapeHtml(t('legendVariable'))}</span>
-            <span class="text-10 c-muted">* = ${escapeHtml(t('currentMonthTag'))}</span>
+          <div class="flex items-center gap-3 text-11 c-sec mt-2">
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#3B82F6;display:inline-block;"></span>${escapeHtml(t('legendVariable'))}</span>
           </div>
         `;
 
@@ -2758,7 +2935,7 @@
                 <div class="flex items-center justify-between mb-3">
                   <div>
                     <div class="text-sm font-bold">${formatShortDate(item.cycleStart, true)} – ${formatShortDate(item.cycleEnd, true)}</div>
-                    <div class="text-11 c-muted mt-1">${isPos ? escapeHtml(t('transferredToSavings')) : escapeHtml(t('deductedFromSavings'))}</div>
+                    <div class="text-11 c-muted mt-1">${isPos ? escapeHtml(t('transferredToWallet')) : escapeHtml(t('deductedFromWallet'))}</div>
                   </div>
                   <div class="text-lg font-extrabold ${isPos ? 'c-green' : 'c-red'}">${formatMoney(item.netResult, true)}</div>
                 </div>
@@ -2768,7 +2945,13 @@
                   <div class="flex justify-between"><span class="c-sec">${escapeHtml(t('fixedOutflows'))}:</span><span class="font-bold">-${formatMoney(item.totalFixedOutflows)}</span></div>
                   <div class="flex justify-between"><span class="c-sec">${escapeHtml(t('fixedSavings'))}:</span><span class="font-bold">-${formatMoney(item.totalFixedSavings)}</span></div>
                   <div class="flex justify-between"><span class="c-sec">${escapeHtml(t('variableExpenses'))}:</span><span class="font-bold">-${formatMoney(item.totalVariableExpenses)}</span></div>
-                  ${item.totalExtraIncome > 0 ? `
+                  ${(item.totalFixedInflows || 0) > 0 ? `
+                    <div class="flex justify-between divider-top pt-2" style="grid-column:1 / -1;">
+                      <span class="c-sec">${escapeHtml(t('fixedInflowsLabel'))}:</span>
+                      <span class="font-bold c-green">+${formatMoney(item.totalFixedInflows)}</span>
+                    </div>
+                  ` : ''}
+                  ${(item.totalExtraIncome || 0) > 0 ? `
                     <div class="flex justify-between divider-top pt-2" style="grid-column:1 / -1;">
                       <span class="c-sec">${escapeHtml(t('extraIncome'))}:</span>
                       <span class="font-bold c-green">+${formatMoney(item.totalExtraIncome)}</span>
@@ -2787,7 +2970,7 @@
                           <span class="font-bold ${tx.type === 'expense' ? 'c-red' : 'c-green'}">
                             ${tx.type === 'expense' ? '-' : '+'}${formatMoney(tx.amount)}${tx.note ? ` · ${escapeHtml(tx.note)}` : ''}
                           </span>
-                          <span class="c-muted">${formatTimestamp(tx.createdAt)}</span>
+                          <span class="c-muted" style="font-variant-numeric:tabular-nums;">${formatTimestamp(tx.createdAt)}</span>
                         </div>
                       `).join('')}
                     </div>
@@ -2807,7 +2990,7 @@
 
     /**
      * ============================================================================
-     * 9. MODALS: OCCASIONAL TRANSACTIONS, FREE SAVINGS, POT WITHDRAWAL
+     * 8. MODALS: OCCASIONAL TRANSACTIONS, PORTAFOGLIO, INDIVIDUAL SAVINGS POTS
      * ============================================================================
      */
     function openAddTransactionModal(type) {
@@ -2838,8 +3021,8 @@
                   <div class="radio-pill-box">${escapeHtml(t('destBudget'))}</div>
                 </label>
                 <label class="radio-pill">
-                  <input type="radio" name="tx-dest" value="freeSavings" />
-                  <div class="radio-pill-box">${escapeHtml(t('destFreeSavings'))}</div>
+                  <input type="radio" name="tx-dest" value="wallet" />
+                  <div class="radio-pill-box">${escapeHtml(t('destWallet'))}</div>
                 </label>
               </div>
             </div>
@@ -2858,10 +3041,10 @@
 
         if (!isExp) {
           const dest = document.querySelector('input[name="tx-dest"]:checked').value;
-          if (dest === 'freeSavings') {
-            project.freeSavings = round2((project.freeSavings || 0) + amount);
-            project.freeSavingsLog = project.freeSavingsLog || [];
-            project.freeSavingsLog.unshift({ id: uid(), type: 'add', amount, note, createdAt: new Date().toISOString() });
+          if (dest === 'wallet') {
+            project.walletBalance = round2((project.walletBalance || 0) + amount);
+            project.walletLog = project.walletLog || [];
+            project.walletLog.unshift({ id: uid(), type: 'add', amount, note, auto: false, createdAt: new Date().toISOString() });
             saveState(); closeModal(); showToast(t('toastSaved'), 'success'); render(); return;
           }
         }
@@ -2921,83 +3104,89 @@
       });
     }
 
-    function openFreeSavingsModal(type) {
+    function openWalletModal(type) {
       const isAdd = type === 'add';
       openModal(`
-        <form id="free-sav-form" class="p-6 stack-4">
+        <form id="wallet-form" class="p-6 stack-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(isAdd ? t('addMoney') : t('withdrawMoney'))} · ${escapeHtml(t('freeSavingsTitle'))}</h3>
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(isAdd ? t('addMoney') : t('withdrawMoney'))} · ${escapeHtml(t('walletTitle'))}</h3>
             <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
           </div>
           <div>
             <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency}) *</label>
-            <input type="text" inputmode="decimal" id="fs-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
+            <input type="text" inputmode="decimal" id="w-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
           </div>
           <div>
             <label class="field-label">${escapeHtml(t('noteLabel'))}</label>
-            <input type="text" id="fs-note" placeholder="..." class="input" />
+            <input type="text" id="w-note" placeholder="..." class="input" />
           </div>
           <button type="submit" class="ios-btn btn w-full ${isAdd ? 'btn-blue' : 'btn-red'}">${escapeHtml(t('save'))}</button>
         </form>
       `);
 
-      document.getElementById('free-sav-form').addEventListener('submit', (e) => {
+      document.getElementById('wallet-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const amount = parseAmount(document.getElementById('fs-amount').value);
+        const amount = parseAmount(document.getElementById('w-amount').value);
         if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
-        const note = document.getElementById('fs-note').value.trim();
+        const note = document.getElementById('w-note').value.trim();
         const project = getActiveProject();
-        project.freeSavings = round2((project.freeSavings || 0) + (isAdd ? amount : -amount));
-        project.freeSavingsLog = project.freeSavingsLog || [];
-        project.freeSavingsLog.unshift({ id: uid(), type, amount, note, createdAt: new Date().toISOString() });
+        project.walletBalance = round2((project.walletBalance || 0) + (isAdd ? amount : -amount));
+        project.walletLog = project.walletLog || [];
+        project.walletLog.unshift({ id: uid(), type, amount, note, auto: false, createdAt: new Date().toISOString() });
         saveState(); closeModal(); render();
       });
     }
 
-    function deleteFreeSavingsItem(id) {
+    function deleteWalletItem(id) {
       const project = getActiveProject();
-      const item = (project.freeSavingsLog || []).find(i => i.id === id);
-      if (!item) return;
+      const item = (project.walletLog || []).find(i => i.id === id);
+      if (!item || item.auto) return;
       openConfirmDialog({
         title: t('confirmDeleteTxTitle'),
         body: t('confirmDeleteTxBody'),
         confirmText: t('delete'),
         destructive: true,
         onConfirm: () => {
-          project.freeSavings = round2((project.freeSavings || 0) + (item.type === 'add' ? -item.amount : item.amount));
-          project.freeSavingsLog = project.freeSavingsLog.filter(i => i.id !== id);
+          project.walletBalance = round2((project.walletBalance || 0) + (item.type === 'add' ? -item.amount : item.amount));
+          project.walletLog = project.walletLog.filter(i => i.id !== id);
           saveState(); render();
         }
       });
     }
 
-    function openWithdrawPotModal(potId) {
+    function openPotTransactionModal(potId, mode) {
       const project = getActiveProject();
       const pot = (project.fixedSavings || []).find(p => p.id === potId);
       if (!pot) return;
+      const isAdd = mode === 'add';
+      const title = (isAdd ? t('potAddTitle') : t('potWithdrawTitle')).replace('{name}', pot.name);
 
       openModal(`
-        <form id="pot-withdraw-form" class="p-6 stack-4">
+        <form id="pot-tx-form" class="p-6 stack-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(t('withdrawPotTitle'))}</h3>
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(title)}</h3>
             <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
           </div>
-          <div class="text-sm c-sec">${escapeHtml(pot.name)} · <strong class="c-purple">${formatMoney(pot.accumulated)}</strong></div>
+          <div class="text-sm c-sec">${escapeHtml(t('accumulated'))}: <strong class="c-purple">${formatMoney(pot.accumulated)}</strong></div>
           <div>
-            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency})</label>
-            <input type="text" inputmode="decimal" id="pot-w-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
+            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency}) *</label>
+            <input type="text" inputmode="decimal" id="pot-tx-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
           </div>
-          <button type="submit" class="ios-btn btn btn-purple w-full">${escapeHtml(t('withdrawMoney'))}</button>
+          <button type="submit" class="ios-btn btn w-full ${isAdd ? 'btn-blue' : 'btn-red'}">${escapeHtml(isAdd ? t('addMoney') : t('withdrawMoney'))}</button>
         </form>
       `);
 
-      document.getElementById('pot-withdraw-form').addEventListener('submit', (e) => {
+      document.getElementById('pot-tx-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const amount = parseAmount(document.getElementById('pot-w-amount').value);
+        const amount = parseAmount(document.getElementById('pot-tx-amount').value);
         if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
-        pot.accumulated = round2(Math.max(0, (pot.accumulated || 0) - amount));
-        if (pot.expired && pot.accumulated <= 0) {
-          project.fixedSavings = project.fixedSavings.filter(p => p.id !== potId);
+        if (isAdd) {
+          pot.accumulated = round2((pot.accumulated || 0) + amount);
+        } else {
+          pot.accumulated = round2(Math.max(0, (pot.accumulated || 0) - amount));
+          if (pot.expired && pot.accumulated <= 0) {
+            project.fixedSavings = project.fixedSavings.filter(p => p.id !== potId);
+          }
         }
         saveState(); closeModal(); showToast(t('toastSaved'), 'success'); render();
       });
@@ -3005,18 +3194,22 @@
 
     /**
      * ============================================================================
-     * 10. PROJECT CREATION & EDITING FLOW (WITH OPTIONAL VALIDITY DATES)
+     * 9. BUDGET CREATION & EDITING FLOW (PORTAFOGLIO INIZIALE + ENTRATE/SPESE/ACCUMULI FISSI)
      * ============================================================================
      */
+    let formInflows = [];
     let formOutflows = [];
     let formSavings = [];
+    let editingInflowIdx = null;
     let editingOutflowIdx = null;
     let editingSavingIdx = null;
 
     function renderProjectFormScreen(existingProject, isFullPage = false) {
       const isEdit = !!existingProject;
+      formInflows = isEdit ? JSON.parse(JSON.stringify(existingProject.fixedInflows || [])) : [];
       formOutflows = isEdit ? JSON.parse(JSON.stringify(existingProject.fixedOutflows || [])) : [];
       formSavings = isEdit ? JSON.parse(JSON.stringify(existingProject.fixedSavings || [])) : [];
+      editingInflowIdx = null;
       editingOutflowIdx = null;
       editingSavingIdx = null;
 
@@ -3025,6 +3218,10 @@
         const selected = (isEdit ? existingProject.resetDay : 1) === day ? 'selected' : '';
         return `<option value="${day}" ${selected}>${day}</option>`;
       }).join('');
+
+      const initWalletVal = isEdit && existingProject.initialWallet
+        ? String(existingProject.initialWallet).replace('.', ',')
+        : '';
 
       return `
         <div class="${isFullPage ? 'safe-top safe-bottom p-4' : 'p-6'}">
@@ -3045,9 +3242,37 @@
             </div>
 
             <div>
+              <label class="field-label">${escapeHtml(t('initialWalletLabel'))} (${state.currency})</label>
+              <input type="text" inputmode="decimal" id="pf-initial-wallet" value="${initWalletVal}" placeholder="0,00" class="input input-card font-bold" />
+              <p class="text-11 c-muted mt-1">${escapeHtml(t('initialWalletHint'))}</p>
+            </div>
+
+            <div>
               <label class="field-label">${escapeHtml(t('resetDayLabel'))}</label>
               <select id="pf-reset-day" class="input input-card">${dayOptions}</select>
               <p class="text-11 c-muted mt-1">${escapeHtml(t('resetDayHint'))}</p>
+            </div>
+
+            <!-- Fixed Inflows -->
+            <div class="form-section-box">
+              <div class="text-sm font-bold mb-1">${escapeHtml(t('fixedInflowsSection'))}</div>
+              <p class="text-11 c-sec mb-3" style="margin-top:0;">${escapeHtml(t('fixedInflowsHint'))}</p>
+              <div id="pf-inflows-list" class="stack-2 mb-3"></div>
+              <div class="stack-2">
+                <div class="flex gap-2">
+                  <input type="text" id="new-inflow-name" placeholder="${escapeHtml(t('inflowNamePlaceholder'))}" class="input input-card input-sm flex-1 min-w-0" />
+                  <input type="text" inputmode="decimal" id="new-inflow-amt" placeholder="${escapeHtml(t('amountPlaceholder'))}" class="input input-card input-sm" style="width:96px;" />
+                </div>
+                <div class="date-row">
+                  <label for="new-inflow-start" class="date-row-label">${escapeHtml(t('dateFromOpt'))}</label>
+                  <input type="text" inputmode="numeric" maxlength="10" autocomplete="off" id="new-inflow-start" placeholder="${escapeHtml(t('datePlaceholder'))}" class="input input-card input-date-clean" />
+                </div>
+                <div class="date-row">
+                  <label for="new-inflow-end" class="date-row-label">${escapeHtml(t('dateToOpt'))}</label>
+                  <input type="text" inputmode="numeric" maxlength="10" autocomplete="off" id="new-inflow-end" placeholder="${escapeHtml(t('datePlaceholder'))}" class="input input-card input-date-clean" />
+                </div>
+                <button type="button" id="btn-add-inflow" class="ios-btn btn btn-sm btn-green w-full">+ ${escapeHtml(t('addFixed'))}</button>
+              </div>
             </div>
 
             <!-- Fixed Outflows -->
@@ -3062,18 +3287,11 @@
                 </div>
                 <div class="date-row">
                   <label for="new-outflow-start" class="date-row-label">${escapeHtml(t('dateFromOpt'))}</label>
-                  <input type="date" id="new-outflow-start" class="input input-card input-date" />
+                  <input type="text" inputmode="numeric" maxlength="10" autocomplete="off" id="new-outflow-start" placeholder="${escapeHtml(t('datePlaceholder'))}" class="input input-card input-date-clean" />
                 </div>
                 <div class="date-row">
                   <label for="new-outflow-end" class="date-row-label">${escapeHtml(t('dateToOpt'))}</label>
-                  <input type="date" id="new-outflow-end" class="input input-card input-date" />
-                </div>
-                <div class="toggle-row">
-                  <span class="text-xs font-bold">🔔 ${escapeHtml(t('enableNotifItem'))}</span>
-                  <label class="ios-switch">
-                    <input type="checkbox" id="new-outflow-notify" />
-                    <span class="ios-slider"></span>
-                  </label>
+                  <input type="text" inputmode="numeric" maxlength="10" autocomplete="off" id="new-outflow-end" placeholder="${escapeHtml(t('datePlaceholder'))}" class="input input-card input-date-clean" />
                 </div>
                 <button type="button" id="btn-add-outflow" class="ios-btn btn btn-sm btn-red w-full">+ ${escapeHtml(t('addFixed'))}</button>
               </div>
@@ -3091,18 +3309,11 @@
                 </div>
                 <div class="date-row">
                   <label for="new-saving-start" class="date-row-label">${escapeHtml(t('dateFromOpt'))}</label>
-                  <input type="date" id="new-saving-start" class="input input-card input-date" />
+                  <input type="text" inputmode="numeric" maxlength="10" autocomplete="off" id="new-saving-start" placeholder="${escapeHtml(t('datePlaceholder'))}" class="input input-card input-date-clean" />
                 </div>
                 <div class="date-row">
                   <label for="new-saving-end" class="date-row-label">${escapeHtml(t('dateToOpt'))}</label>
-                  <input type="date" id="new-saving-end" class="input input-card input-date" />
-                </div>
-                <div class="toggle-row">
-                  <span class="text-xs font-bold">🔔 ${escapeHtml(t('enableNotifItem'))}</span>
-                  <label class="ios-switch">
-                    <input type="checkbox" id="new-saving-notify" />
-                    <span class="ios-slider"></span>
-                  </label>
+                  <input type="text" inputmode="numeric" maxlength="10" autocomplete="off" id="new-saving-end" placeholder="${escapeHtml(t('datePlaceholder'))}" class="input input-card input-date-clean" />
                 </div>
                 <button type="button" id="btn-add-saving" class="ios-btn btn btn-sm btn-purple w-full">+ ${escapeHtml(t('addFixed'))}</button>
               </div>
@@ -3115,13 +3326,35 @@
     }
 
     function renderFormFixedLists() {
+      const inEl = document.getElementById('pf-inflows-list');
       const outEl = document.getElementById('pf-outflows-list');
       const savEl = document.getElementById('pf-savings-list');
+      const inBtn = document.getElementById('btn-add-inflow');
       const outBtn = document.getElementById('btn-add-outflow');
       const savBtn = document.getElementById('btn-add-saving');
 
+      if (inBtn) inBtn.textContent = editingInflowIdx !== null ? `✓ ${t('updateItem')}` : `+ ${t('addFixed')}`;
       if (outBtn) outBtn.textContent = editingOutflowIdx !== null ? `✓ ${t('updateItem')}` : `+ ${t('addFixed')}`;
       if (savBtn) savBtn.textContent = editingSavingIdx !== null ? `✓ ${t('updateItem')}` : `+ ${t('addFixed')}`;
+
+      if (inEl) {
+        inEl.innerHTML = formInflows.map((item, idx) => {
+          const range = formatDateRangeLabel(item);
+          return `
+            <div class="card" style="padding:10px 12px; border-radius:12px; ${editingInflowIdx === idx ? 'border-color:var(--blue);' : ''}">
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span class="truncate font-semibold">${escapeHtml(item.name)}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-bold c-green">+${formatMoney(item.amount)}</span>
+                  <button type="button" onclick="editFormInflow(${idx})" class="c-blue font-bold text-xs" style="padding:2px 4px;">✎</button>
+                  <button type="button" onclick="removeFormInflow(${idx})" class="c-muted" style="padding:2px 4px;">✕</button>
+                </div>
+              </div>
+              ${range ? `<div class="text-11 mt-1" style="color:var(--date-text); font-variant-numeric:tabular-nums;">${escapeHtml(range)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
 
       if (outEl) {
         outEl.innerHTML = formOutflows.map((item, idx) => {
@@ -3136,7 +3369,7 @@
                   <button type="button" onclick="removeFormOutflow(${idx})" class="c-muted" style="padding:2px 4px;">✕</button>
                 </div>
               </div>
-              ${range ? `<div class="text-11 c-muted mt-1">📅 ${escapeHtml(range)}${item.endDate && item.notify !== false ? ' · 🔔' : ''}</div>` : ''}
+              ${range ? `<div class="text-11 mt-1" style="color:var(--date-text); font-variant-numeric:tabular-nums;">${escapeHtml(range)}</div>` : ''}
             </div>
           `;
         }).join('');
@@ -3155,11 +3388,22 @@
                   <button type="button" onclick="removeFormSaving(${idx})" class="c-muted" style="padding:2px 4px;">✕</button>
                 </div>
               </div>
-              ${range ? `<div class="text-11 c-muted mt-1">📅 ${escapeHtml(range)}${item.endDate && item.notify !== false ? ' · 🔔' : ''}</div>` : ''}
+              ${range ? `<div class="text-11 mt-1" style="color:var(--date-text); font-variant-numeric:tabular-nums;">${escapeHtml(range)}</div>` : ''}
             </div>
           `;
         }).join('');
       }
+    }
+
+    function editFormInflow(idx) {
+      const item = formInflows[idx];
+      if (!item) return;
+      editingInflowIdx = idx;
+      document.getElementById('new-inflow-name').value = item.name || '';
+      document.getElementById('new-inflow-amt').value = String(item.amount).replace('.', ',');
+      document.getElementById('new-inflow-start').value = formatISOToDisplayDate(item.startDate);
+      document.getElementById('new-inflow-end').value = formatISOToDisplayDate(item.endDate);
+      renderFormFixedLists();
     }
 
     function editFormOutflow(idx) {
@@ -3168,9 +3412,8 @@
       editingOutflowIdx = idx;
       document.getElementById('new-outflow-name').value = item.name || '';
       document.getElementById('new-outflow-amt').value = String(item.amount).replace('.', ',');
-      document.getElementById('new-outflow-start').value = item.startDate || '';
-      document.getElementById('new-outflow-end').value = item.endDate || '';
-      document.getElementById('new-outflow-notify').checked = !!(item.endDate && item.notify !== false);
+      document.getElementById('new-outflow-start').value = formatISOToDisplayDate(item.startDate);
+      document.getElementById('new-outflow-end').value = formatISOToDisplayDate(item.endDate);
       renderFormFixedLists();
     }
 
@@ -3180,9 +3423,14 @@
       editingSavingIdx = idx;
       document.getElementById('new-saving-name').value = item.name || '';
       document.getElementById('new-saving-amt').value = String(item.amount).replace('.', ',');
-      document.getElementById('new-saving-start').value = item.startDate || '';
-      document.getElementById('new-saving-end').value = item.endDate || '';
-      document.getElementById('new-saving-notify').checked = !!(item.endDate && item.notify !== false);
+      document.getElementById('new-saving-start').value = formatISOToDisplayDate(item.startDate);
+      document.getElementById('new-saving-end').value = formatISOToDisplayDate(item.endDate);
+      renderFormFixedLists();
+    }
+
+    function removeFormInflow(idx) {
+      formInflows.splice(idx, 1);
+      if (editingInflowIdx === idx) editingInflowIdx = null;
       renderFormFixedLists();
     }
 
@@ -3201,32 +3449,62 @@
     function bindProjectFormEvents(existingProject, isFullPage) {
       renderFormFixedLists();
 
+      attachAutoDateInput(document.getElementById('new-inflow-start'));
+      attachAutoDateInput(document.getElementById('new-inflow-end'));
+      attachAutoDateInput(document.getElementById('new-outflow-start'));
+      attachAutoDateInput(document.getElementById('new-outflow-end'));
+      attachAutoDateInput(document.getElementById('new-saving-start'));
+      attachAutoDateInput(document.getElementById('new-saving-end'));
+
+      document.getElementById('btn-add-inflow').addEventListener('click', () => {
+        const nameEl = document.getElementById('new-inflow-name');
+        const amtEl = document.getElementById('new-inflow-amt');
+        const startEl = document.getElementById('new-inflow-start');
+        const endEl = document.getElementById('new-inflow-end');
+
+        const name = nameEl.value.trim();
+        const amount = parseAmount(amtEl.value);
+        const startDate = parseDisplayDateToISO(startEl.value);
+        const endDate = parseDisplayDateToISO(endEl.value);
+
+        if (!name || isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        if (startDate === 'INVALID' || endDate === 'INVALID') { showToast(t('dateInvalid'), 'error'); return; }
+        if (startDate && endDate && endDate < startDate) { showToast(t('dateRangeInvalid'), 'error'); return; }
+
+        if (editingInflowIdx !== null && formInflows[editingInflowIdx]) {
+          formInflows[editingInflowIdx] = { ...formInflows[editingInflowIdx], name, amount, startDate, endDate };
+          editingInflowIdx = null;
+        } else {
+          formInflows.push({ id: uid(), name, amount, startDate, endDate });
+        }
+
+        nameEl.value = ''; amtEl.value = ''; startEl.value = ''; endEl.value = '';
+        renderFormFixedLists();
+      });
+
       document.getElementById('btn-add-outflow').addEventListener('click', () => {
         const nameEl = document.getElementById('new-outflow-name');
         const amtEl = document.getElementById('new-outflow-amt');
         const startEl = document.getElementById('new-outflow-start');
         const endEl = document.getElementById('new-outflow-end');
-        const notifyEl = document.getElementById('new-outflow-notify');
 
         const name = nameEl.value.trim();
         const amount = parseAmount(amtEl.value);
-        const startDate = startEl.value || null;
-        const endDate = endEl.value || null;
-        const notify = !!(endDate && notifyEl && notifyEl.checked);
+        const startDate = parseDisplayDateToISO(startEl.value);
+        const endDate = parseDisplayDateToISO(endEl.value);
 
         if (!name || isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        if (startDate === 'INVALID' || endDate === 'INVALID') { showToast(t('dateInvalid'), 'error'); return; }
         if (startDate && endDate && endDate < startDate) { showToast(t('dateRangeInvalid'), 'error'); return; }
 
         if (editingOutflowIdx !== null && formOutflows[editingOutflowIdx]) {
-          formOutflows[editingOutflowIdx] = { ...formOutflows[editingOutflowIdx], name, amount, startDate, endDate, notify };
+          formOutflows[editingOutflowIdx] = { ...formOutflows[editingOutflowIdx], name, amount, startDate, endDate };
           editingOutflowIdx = null;
         } else {
-          formOutflows.push({ id: uid(), name, amount, startDate, endDate, notify });
+          formOutflows.push({ id: uid(), name, amount, startDate, endDate });
         }
 
-        if (notify && state.notificationsEnabled !== false) requestAutoNotificationPermission(true);
         nameEl.value = ''; amtEl.value = ''; startEl.value = ''; endEl.value = '';
-        if (notifyEl) notifyEl.checked = false;
         renderFormFixedLists();
       });
 
@@ -3235,31 +3513,28 @@
         const amtEl = document.getElementById('new-saving-amt');
         const startEl = document.getElementById('new-saving-start');
         const endEl = document.getElementById('new-saving-end');
-        const notifyEl = document.getElementById('new-saving-notify');
 
         const name = nameEl.value.trim();
         const amount = parseAmount(amtEl.value);
-        const startDate = startEl.value || null;
-        const endDate = endEl.value || null;
-        const notify = !!(endDate && notifyEl && notifyEl.checked);
+        const startDate = parseDisplayDateToISO(startEl.value);
+        const endDate = parseDisplayDateToISO(endEl.value);
 
         if (!name || isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        if (startDate === 'INVALID' || endDate === 'INVALID') { showToast(t('dateInvalid'), 'error'); return; }
         if (startDate && endDate && endDate < startDate) { showToast(t('dateRangeInvalid'), 'error'); return; }
 
         const todayStr = getTodayStr();
         if (editingSavingIdx !== null && formSavings[editingSavingIdx]) {
           const prev = formSavings[editingSavingIdx];
           const reopened = !endDate || endDate >= todayStr;
-          formSavings[editingSavingIdx] = { ...prev, name, amount, startDate, endDate, notify, expired: reopened ? false : prev.expired };
+          formSavings[editingSavingIdx] = { ...prev, name, amount, startDate, endDate, expired: reopened ? false : prev.expired };
           editingSavingIdx = null;
         } else {
           const startsInFuture = !!(startDate && startDate > todayStr);
-          formSavings.push({ id: uid(), name, amount, startDate, endDate, notify, accumulated: startsInFuture ? 0 : amount, expired: false });
+          formSavings.push({ id: uid(), name, amount, startDate, endDate, accumulated: startsInFuture ? 0 : amount, expired: false });
         }
 
-        if (notify && state.notificationsEnabled !== false) requestAutoNotificationPermission(true);
         nameEl.value = ''; amtEl.value = ''; startEl.value = ''; endEl.value = '';
-        if (notifyEl) notifyEl.checked = false;
         renderFormFixedLists();
       });
 
@@ -3267,20 +3542,29 @@
         e.preventDefault();
         const name = document.getElementById('pf-name').value.trim();
         const startingAmount = parseAmount(document.getElementById('pf-amount').value);
+        const rawWallet = document.getElementById('pf-initial-wallet').value.trim();
+        const initialWallet = rawWallet === '' ? 0 : parseAmount(rawWallet);
         const resetDay = parseInt(document.getElementById('pf-reset-day').value, 10) || 1;
 
         if (!name) { showToast(t('toastNameRequired'), 'error'); return; }
         if (isNaN(startingAmount) || startingAmount < 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        if (isNaN(initialWallet)) { showToast(t('toastInvalidAmount'), 'error'); return; }
 
         const todayStr = getTodayStr();
 
         if (existingProject) {
           existingProject.name = name;
           existingProject.startingAmount = startingAmount;
+          const oldInit = round2(existingProject.initialWallet || 0);
+          if (initialWallet !== oldInit) {
+            existingProject.initialWallet = initialWallet;
+            existingProject.walletBalance = round2((existingProject.walletBalance || 0) + (initialWallet - oldInit));
+          }
           if (existingProject.resetDay !== resetDay) {
             existingProject.resetDay = resetDay;
             existingProject.nextResetDate = computeNextResetDate(todayStr, resetDay);
           }
+          existingProject.fixedInflows = formInflows;
           existingProject.fixedOutflows = formOutflows;
           existingProject.fixedSavings = formSavings;
         } else {
@@ -3288,15 +3572,16 @@
             id: uid(),
             name,
             startingAmount,
+            initialWallet,
+            walletBalance: initialWallet,
+            walletLog: [],
             resetDay,
             currentCycleStart: todayStr,
             nextResetDate: computeNextResetDate(todayStr, resetDay),
+            fixedInflows: formInflows,
             fixedOutflows: formOutflows,
             fixedSavings: formSavings,
             transactions: [],
-            monthlySavings: 0,
-            freeSavings: 0,
-            freeSavingsLog: [],
             history: []
           };
           state.projects.push(newProj);
@@ -3305,7 +3590,6 @@
 
         cleanupExpiredFixedItems();
         saveState();
-        syncAutomaticExpiryNotifications();
         if (!isFullPage) closeModal();
         showToast(t('toastSaved'), 'success');
         render();
@@ -3326,7 +3610,7 @@
 
     /**
      * ============================================================================
-     * 11. SETTINGS MENU (PREFERENCES & OFFLINE STATUS)
+     * 10. SETTINGS MENU
      * ============================================================================
      */
     function openSettingsMenu() {
@@ -3334,8 +3618,6 @@
       const projectOptions = state.projects.map(p => `
         <option value="${p.id}" ${p.id === activeProj.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>
       `).join('');
-
-      const notifOn = state.notificationsEnabled !== false;
 
       openModal(`
         <div class="p-6 stack-5">
@@ -3352,7 +3634,7 @@
                 <select onchange="switchProject(this.value)" class="input font-semibold">${projectOptions}</select>
               </div>
             ` : ''}
-            <button onclick="closeModal(); openCreateProjectModal();" class="ios-btn btn btn-menu c-blue">+ ${escapeHtml(t('newProjectAction'))}</button>
+            <button onclick="closeModal(); openCreateProjectModal();" class="ios-btn btn btn-menu c-primary">+ ${escapeHtml(t('newProjectAction'))}</button>
             <button onclick="closeModal(); openEditProjectModal();" class="ios-btn btn btn-menu">✎ ${escapeHtml(t('editProject'))}</button>
             <button onclick="triggerManualMonthClose()" class="ios-btn btn btn-menu c-amber">↻ ${escapeHtml(t('closeMonthManual'))}</button>
             <button onclick="triggerDeleteProject()" class="ios-btn btn btn-menu btn-red-soft">🗑 ${escapeHtml(t('deleteProject'))}</button>
@@ -3383,16 +3665,9 @@
             </div>
             <div class="sub-box flex items-center justify-between">
               <span class="text-sm font-semibold">${escapeHtml(t('themeLabel'))}</span>
-              <button onclick="toggleTheme()" class="btn btn-xs btn-outline c-blue">
+              <button onclick="toggleTheme()" class="btn btn-xs btn-outline c-primary">
                 ${state.theme === 'dark' ? escapeHtml(t('themeDark')) : escapeHtml(t('themeLight'))}
               </button>
-            </div>
-            <div class="sub-box flex items-center justify-between">
-              <span class="text-sm font-semibold">🔔 ${escapeHtml(t('notifLabel'))}</span>
-              <label class="ios-switch">
-                <input type="checkbox" ${notifOn ? 'checked' : ''} onchange="toggleGlobalNotifications(this.checked)" />
-                <span class="ios-slider"></span>
-              </label>
             </div>
           </div>
 
@@ -3405,22 +3680,6 @@
       `);
     }
 
-    function toggleGlobalNotifications(enabled) {
-      state.notificationsEnabled = !!enabled;
-      saveState();
-      if (enabled) {
-        requestAutoNotificationPermission(false);
-        syncAutomaticExpiryNotifications();
-        showToast(t('notifEnabledToast'), 'success');
-      } else {
-        try {
-          if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
-        } catch (e) {}
-        showToast(t('notifDisabledToast'), 'info');
-      }
-      render();
-    }
-
     function triggerResetApp() {
       openConfirmDialog({
         title: t('confirmResetAppTitle'),
@@ -3429,7 +3688,6 @@
         destructive: true,
         onConfirm: () => {
           try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-          try { if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {}); } catch (e) {}
           state = {
             lang: null,
             currency: '€',
@@ -3443,10 +3701,9 @@
             historyChartMetric: 'expenses',
             historyChartYear: 'all',
             selectedChartKey: null,
-            dismissedExpiryDate: null,
-            notifiedExpiries: {},
-            notifOnboardingDone: false,
-            notificationsEnabled: true
+            notifMenuOpen: false,
+            notifications: [],
+            notificationLog: {}
           };
           closeModal();
           render();
@@ -3506,7 +3763,7 @@
 
     /**
      * ============================================================================
-     * 12. BOOTSTRAP & LIFECYCLE
+     * 11. BOOTSTRAP & LIFECYCLE
      * ============================================================================
      */
     window.addEventListener('DOMContentLoaded', () => {
