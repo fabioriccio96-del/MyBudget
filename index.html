@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2026 FR · MyBudget — All Rights Reserved -->
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -725,6 +726,7 @@
   <div id="modal-root" class="hidden"></div>
 
   <script>
+    /* © 2026 FR · MyBudget — All Rights Reserved */
     /**
      * ============================================================================
      * 1. SERVICE WORKER REGISTRATION (100% OFFLINE SUPPORT)
@@ -796,7 +798,13 @@
         projectNamePlaceholder: 'Es. Budget Personale',
         monthlyBudgetLabel: 'Somma di partenza mensile',
         initialWalletLabel: 'Portafoglio di partenza (opz.)',
-        initialWalletHint: 'Soldi già messi da parte prima di iniziare (lascia vuoto o 0 se parti da zero).',
+        initialDebtsLabel: 'Debiti (opz.)',
+        debtsTitle: 'Debiti',
+        debtsInitialTag: 'Debiti iniziali',
+        debtsLogTitle: 'Movimenti debiti',
+        noDebtsLog: 'Nessun movimento nei debiti',
+        removeMoney: 'Togli',
+        toastNoDebtToRemove: 'Nessun debito da scalare',
         resetDayLabel: 'Giorno di rinnovo mensile (1–31)',
         resetDayHint: 'Ogni mese in questo giorno il ciclo si chiude e riparte da capo.',
         fixedInflowsSection: 'Entrate fisse mensili (aggiunte fisse)',
@@ -940,7 +948,13 @@
         projectNamePlaceholder: 'e.g. Personal Budget',
         monthlyBudgetLabel: 'Monthly starting amount',
         initialWalletLabel: 'Starting wallet (opt.)',
-        initialWalletHint: 'Money you already have set aside (leave empty or 0 if starting from zero).',
+        initialDebtsLabel: 'Debts (opt.)',
+        debtsTitle: 'Debts',
+        debtsInitialTag: 'Starting debts',
+        debtsLogTitle: 'Debt movements',
+        noDebtsLog: 'No debt movements yet',
+        removeMoney: 'Remove',
+        toastNoDebtToRemove: 'No debt left to remove',
         resetDayLabel: 'Monthly reset day (1–31)',
         resetDayHint: 'Every month on this day the cycle closes and starts fresh.',
         fixedInflowsSection: 'Fixed monthly inflows',
@@ -1084,7 +1098,13 @@
         projectNamePlaceholder: 'Ej. Presupuesto Personal',
         monthlyBudgetLabel: 'Importe inicial mensual',
         initialWalletLabel: 'Cartera inicial (opc.)',
-        initialWalletHint: 'Dinero que ya tienes apartado (deja vacío o 0 si empiezas de cero).',
+        initialDebtsLabel: 'Deudas (opc.)',
+        debtsTitle: 'Deudas',
+        debtsInitialTag: 'Deudas iniciales',
+        debtsLogTitle: 'Movimientos deudas',
+        noDebtsLog: 'Sin movimientos en deudas',
+        removeMoney: 'Quitar',
+        toastNoDebtToRemove: 'No hay deuda que descontar',
         resetDayLabel: 'Día de reinicio mensual (1–31)',
         resetDayHint: 'Cada mes en este día el ciclo se cierra y vuelve a empezar.',
         fixedInflowsSection: 'Ingresos fijos mensuales',
@@ -1228,7 +1248,13 @@
         projectNamePlaceholder: 'Ex. Budget Personnel',
         monthlyBudgetLabel: 'Montant mensuel de départ',
         initialWalletLabel: 'Portefeuille initial (opt.)',
-        initialWalletHint: 'Argent déjà mis de côté (laissez vide ou 0 pour démarrer à zéro).',
+        initialDebtsLabel: 'Dettes (opt.)',
+        debtsTitle: 'Dettes',
+        debtsInitialTag: 'Dettes initiales',
+        debtsLogTitle: 'Mouvements dettes',
+        noDebtsLog: 'Aucun mouvement',
+        removeMoney: 'Retirer',
+        toastNoDebtToRemove: 'Aucune dette à déduire',
         resetDayLabel: 'Jour de renouvellement (1–31)',
         resetDayHint: 'Chaque mois à cette date, le cycle se clôture et redémarre.',
         fixedInflowsSection: 'Revenus fixes mensuels',
@@ -1372,7 +1398,13 @@
         projectNamePlaceholder: 'z.B. Persönliches Budget',
         monthlyBudgetLabel: 'Monatlicher Startbetrag',
         initialWalletLabel: 'Start-Wallet (opt.)',
-        initialWalletHint: 'Bereits angespartes Geld (leer lassen oder 0 für Start bei Null).',
+        initialDebtsLabel: 'Schulden (opt.)',
+        debtsTitle: 'Schulden',
+        debtsInitialTag: 'Startschulden',
+        debtsLogTitle: 'Schulden-Bewegungen',
+        noDebtsLog: 'Keine Bewegungen',
+        removeMoney: 'Abziehen',
+        toastNoDebtToRemove: 'Keine Schulden zum Abziehen',
         resetDayLabel: 'Monatlicher Reset-Tag (1–31)',
         resetDayHint: 'Jeden Monat an diesem Tag schließt der Zyklus und startet neu.',
         fixedInflowsSection: 'Fixe monatliche Einnahmen',
@@ -1504,6 +1536,15 @@
       }
       if (!Array.isArray(p.walletLog)) {
         p.walletLog = Array.isArray(p.freeSavingsLog) ? p.freeSavingsLog : [];
+      }
+      if (typeof p.initialDebts !== 'number' || !isFinite(p.initialDebts)) {
+        p.initialDebts = 0;
+      }
+      if (typeof p.debtsBalance !== 'number' || !isFinite(p.debtsBalance)) {
+        p.debtsBalance = round2(p.initialDebts || 0);
+      }
+      if (!Array.isArray(p.debtsLog)) {
+        p.debtsLog = [];
       }
       return p;
     }
@@ -2604,6 +2645,9 @@
       const walletBal = round2(project.walletBalance || 0);
       const initialWallet = round2(project.initialWallet || 0);
       const walletLog = project.walletLog || [];
+      const debtsBal = round2(project.debtsBalance || 0);
+      const initialDebts = round2(project.initialDebts || 0);
+      const debtsLog = project.debtsLog || [];
       const fixedPots = project.fixedSavings || [];
 
       const potsCardsHtml = fixedPots.map(pot => {
@@ -2667,7 +2711,40 @@
           </div>
         </div>
 
-        <!-- 2. Individual Savings Pots: Risparmi per [Nome] -->
+        <!-- 2. Debiti Card -->
+        <div class="card-lg">
+          <h2 class="text-base font-bold mb-1" style="margin:0;">${escapeHtml(t('debtsTitle'))}</h2>
+          <div class="text-3xl font-extrabold ${debtsBal > 0 ? 'c-red' : 'c-primary'} mt-2 mb-2">${formatMoney(debtsBal)}</div>
+          ${initialDebts > 0 ? `
+            <div class="mb-4">
+              <span class="badge badge-gray" style="font-size:11px; padding:4px 10px;">${escapeHtml(t('debtsInitialTag'))}: ${formatMoney(initialDebts)}</span>
+            </div>
+          ` : `<div class="mb-4"></div>`}
+          <div class="grid-2 mb-4">
+            <button onclick="openDebtsModal('add')" class="ios-btn btn btn-sm btn-blue">+ ${escapeHtml(t('addMoney'))}</button>
+            <button onclick="openDebtsModal('remove')" class="ios-btn btn btn-sm btn-muted">− ${escapeHtml(t('removeMoney'))}</button>
+          </div>
+          <div class="divider-top pt-3">
+            <div class="text-11 font-bold uppercase c-muted mb-2">${escapeHtml(t('debtsLogTitle'))}</div>
+            ${debtsLog.length === 0 ? `<p class="text-xs c-muted" style="margin:0;">${escapeHtml(t('noDebtsLog'))}</p>` : `
+              <div style="max-height:240px; overflow-y:auto;">
+                ${debtsLog.map(item => `
+                  <div class="flex items-center justify-between gap-2 divider-top" style="padding:10px 0;">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold ${item.type === 'add' ? 'c-red' : 'c-green'} truncate">
+                        ${item.type === 'add' ? '+' : '-'}${formatMoney(item.amount)}${item.note ? ` · ${escapeHtml(item.note)}` : ''}
+                      </div>
+                      <div class="text-11 c-muted" style="font-variant-numeric:tabular-nums;">${formatTimestamp(item.createdAt)}</div>
+                    </div>
+                    <button onclick="deleteDebtItem('${item.id}')" class="c-muted" style="padding:6px;">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+
+        <!-- 3. Individual Savings Pots: Risparmi per [Nome] -->
         ${potsCardsHtml}
       `;
     }
@@ -3154,6 +3231,68 @@
       });
     }
 
+    function openDebtsModal(type) {
+      const isAdd = type === 'add';
+      openModal(`
+        <form id="debts-form" class="p-6 stack-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(isAdd ? t('addMoney') : t('removeMoney'))} · ${escapeHtml(t('debtsTitle'))}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency}) *</label>
+            <input type="text" inputmode="decimal" id="d-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('noteLabel'))}</label>
+            <input type="text" id="d-note" placeholder="..." class="input" />
+          </div>
+          <button type="submit" class="ios-btn btn w-full ${isAdd ? 'btn-red' : 'btn-green'}">${escapeHtml(t('save'))}</button>
+        </form>
+      `);
+
+      document.getElementById('debts-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseAmount(document.getElementById('d-amount').value);
+        if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        const note = document.getElementById('d-note').value.trim();
+        const project = getActiveProject();
+        project.debtsLog = project.debtsLog || [];
+
+        if (isAdd) {
+          project.debtsBalance = round2((project.debtsBalance || 0) + amount);
+          project.debtsLog.unshift({ id: uid(), type: 'add', amount, note, createdAt: new Date().toISOString() });
+        } else {
+          const currentBal = round2(project.debtsBalance || 0);
+          if (currentBal <= 0) {
+            showToast(t('toastNoDebtToRemove'), 'info');
+            return;
+          }
+          const applied = round2(Math.min(currentBal, amount));
+          project.debtsBalance = round2(currentBal - applied);
+          project.debtsLog.unshift({ id: uid(), type: 'remove', amount: applied, note, createdAt: new Date().toISOString() });
+        }
+        saveState(); closeModal(); render();
+      });
+    }
+
+    function deleteDebtItem(id) {
+      const project = getActiveProject();
+      const item = (project.debtsLog || []).find(i => i.id === id);
+      if (!item) return;
+      openConfirmDialog({
+        title: t('confirmDeleteTxTitle'),
+        body: t('confirmDeleteTxBody'),
+        confirmText: t('delete'),
+        destructive: true,
+        onConfirm: () => {
+          project.debtsBalance = round2(Math.max(0, (project.debtsBalance || 0) + (item.type === 'add' ? -item.amount : item.amount)));
+          project.debtsLog = project.debtsLog.filter(i => i.id !== id);
+          saveState(); render();
+        }
+      });
+    }
+
     function openPotTransactionModal(potId, mode) {
       const project = getActiveProject();
       const pot = (project.fixedSavings || []).find(p => p.id === potId);
@@ -3222,6 +3361,9 @@
       const initWalletVal = isEdit && existingProject.initialWallet
         ? String(existingProject.initialWallet).replace('.', ',')
         : '';
+      const initDebtsVal = isEdit && existingProject.initialDebts
+        ? String(existingProject.initialDebts).replace('.', ',')
+        : '';
 
       return `
         <div class="${isFullPage ? 'safe-top safe-bottom p-4' : 'p-6'}">
@@ -3244,7 +3386,11 @@
             <div>
               <label class="field-label">${escapeHtml(t('initialWalletLabel'))} (${state.currency})</label>
               <input type="text" inputmode="decimal" id="pf-initial-wallet" value="${initWalletVal}" placeholder="0,00" class="input input-card font-bold" />
-              <p class="text-11 c-muted mt-1">${escapeHtml(t('initialWalletHint'))}</p>
+            </div>
+
+            <div>
+              <label class="field-label">${escapeHtml(t('initialDebtsLabel'))} (${state.currency})</label>
+              <input type="text" inputmode="decimal" id="pf-initial-debts" value="${initDebtsVal}" placeholder="0,00" class="input input-card font-bold" />
             </div>
 
             <div>
@@ -3544,11 +3690,14 @@
         const startingAmount = parseAmount(document.getElementById('pf-amount').value);
         const rawWallet = document.getElementById('pf-initial-wallet').value.trim();
         const initialWallet = rawWallet === '' ? 0 : parseAmount(rawWallet);
+        const rawDebts = document.getElementById('pf-initial-debts').value.trim();
+        const initialDebts = rawDebts === '' ? 0 : parseAmount(rawDebts);
         const resetDay = parseInt(document.getElementById('pf-reset-day').value, 10) || 1;
 
         if (!name) { showToast(t('toastNameRequired'), 'error'); return; }
         if (isNaN(startingAmount) || startingAmount < 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
         if (isNaN(initialWallet)) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        if (isNaN(initialDebts) || initialDebts < 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
 
         const todayStr = getTodayStr();
 
@@ -3559,6 +3708,11 @@
           if (initialWallet !== oldInit) {
             existingProject.initialWallet = initialWallet;
             existingProject.walletBalance = round2((existingProject.walletBalance || 0) + (initialWallet - oldInit));
+          }
+          const oldDebts = round2(existingProject.initialDebts || 0);
+          if (initialDebts !== oldDebts) {
+            existingProject.initialDebts = initialDebts;
+            existingProject.debtsBalance = round2(Math.max(0, (existingProject.debtsBalance || 0) + (initialDebts - oldDebts)));
           }
           if (existingProject.resetDay !== resetDay) {
             existingProject.resetDay = resetDay;
@@ -3575,6 +3729,9 @@
             initialWallet,
             walletBalance: initialWallet,
             walletLog: [],
+            initialDebts,
+            debtsBalance: initialDebts,
+            debtsLog: [],
             resetDay,
             currentCycleStart: todayStr,
             nextResetDate: computeNextResetDate(todayStr, resetDay),
@@ -3675,6 +3832,9 @@
             <button onclick="triggerResetApp()" class="ios-btn btn btn-menu c-sec" style="justify-content:center;">
               ${escapeHtml(t('resetAppBtn'))}
             </button>
+            <div class="text-center c-muted" style="font-size:11px; opacity:0.65; margin-top:12px;">
+              © 2026 FR · MyBudget
+            </div>
           </div>
         </div>
       `);
