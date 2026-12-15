@@ -4171,6 +4171,12 @@
             </div>
 
             <div>
+              <label class="field-label">${escapeHtml(t('resetDayLabel'))}</label>
+              <select id="pf-reset-day" class="input input-card">${dayOptions}</select>
+              <p class="text-11 c-muted mt-1">${escapeHtml(t('resetDayHint'))}</p>
+            </div>
+
+            <div>
               <label class="field-label">${escapeHtml(t('initialWalletLabel'))} (${state.currency})</label>
               <input type="text" inputmode="decimal" id="pf-initial-wallet" value="${initWalletVal}" placeholder="0,00" class="input input-card font-bold" />
             </div>
@@ -4186,12 +4192,6 @@
                 </div>
                 <button type="button" id="btn-add-debt" class="ios-btn btn btn-sm btn-blue w-full">+ ${escapeHtml(t('addFixed'))}</button>
               </div>
-            </div>
-
-            <div>
-              <label class="field-label">${escapeHtml(t('resetDayLabel'))}</label>
-              <select id="pf-reset-day" class="input input-card">${dayOptions}</select>
-              <p class="text-11 c-muted mt-1">${escapeHtml(t('resetDayHint'))}</p>
             </div>
 
             <!-- Fixed Inflows -->
