@@ -1,5 +1,5 @@
 /* © 2026 FR · MyBudget — All Rights Reserved */
-const CACHE_NAME = 'mybudget-offline-v15';
+const CACHE_NAME = 'mybudget-offline-v17';
 const ASSETS = [
   './',
   './index.html',

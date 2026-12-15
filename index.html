@@ -992,6 +992,16 @@
         toastSaved: 'Salvato',
         toastInvalidAmount: 'Inserisci un importo valido maggiore di 0',
         toastNameRequired: 'Inserisci il nome del budget',
+        exportBackupBtn: 'Esporta memoria (Backup)',
+        toastBackupExported: 'Backup esportato',
+        toastBackupExportError: 'Impossibile esportare il backup',
+        onboardingBackupTitle: 'Hai un file di backup?',
+        onboardingBackupSub: 'Se hai esportato in precedenza la memoria di MyBudget, puoi ripristinare automaticamente budget, impostazioni, risparmi, debiti e storico.',
+        onboardingBackupYes: 'Sì, carica file di backup',
+        onboardingBackupNo: 'No, inizia da zero',
+        onboardingChangeLang: 'Cambia lingua',
+        toastBackupRestored: 'Backup ripristinato con successo',
+        toastBackupInvalid: 'File di backup non valido o danneggiato',
         monthsShort: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic']
       },
       en: {
@@ -1165,6 +1175,16 @@
         toastSaved: 'Saved',
         toastInvalidAmount: 'Enter a valid amount greater than 0',
         toastNameRequired: 'Enter a budget name',
+        exportBackupBtn: 'Export backup',
+        toastBackupExported: 'Backup exported',
+        toastBackupExportError: 'Could not export backup',
+        onboardingBackupTitle: 'Do you have a backup file?',
+        onboardingBackupSub: 'If you previously exported MyBudget data, you can automatically restore budgets, settings, savings, debts, and history.',
+        onboardingBackupYes: 'Yes, load backup file',
+        onboardingBackupNo: 'No, start fresh',
+        onboardingChangeLang: 'Change language',
+        toastBackupRestored: 'Backup restored successfully',
+        toastBackupInvalid: 'Invalid or corrupted backup file',
         monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
       },
       es: {
@@ -1338,6 +1358,16 @@
         toastSaved: 'Guardado',
         toastInvalidAmount: 'Introduce un importe válido mayor que 0',
         toastNameRequired: 'Introduce el nombre del budget',
+        exportBackupBtn: 'Exportar copia de seguridad',
+        toastBackupExported: 'Copia exportada',
+        toastBackupExportError: 'No se pudo exportar la copia',
+        onboardingBackupTitle: '¿Tienes un archivo de copia?',
+        onboardingBackupSub: 'Si exportaste antes los datos de MyBudget, puedes restaurar automáticamente presupuestos, ajustes, ahorros, deudas e historial.',
+        onboardingBackupYes: 'Sí, cargar copia de seguridad',
+        onboardingBackupNo: 'No, empezar de cero',
+        onboardingChangeLang: 'Cambiar idioma',
+        toastBackupRestored: 'Copia restaurada con éxito',
+        toastBackupInvalid: 'Archivo de copia no válido o dañado',
         monthsShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
       },
       fr: {
@@ -1511,6 +1541,16 @@
         toastSaved: 'Enregistré',
         toastInvalidAmount: 'Entrez un montant valide supérieur à 0',
         toastNameRequired: 'Entrez un nom de budget',
+        exportBackupBtn: 'Exporter la sauvegarde',
+        toastBackupExported: 'Sauvegarde exportée',
+        toastBackupExportError: 'Impossible d\'exporter la sauvegarde',
+        onboardingBackupTitle: 'Avez-vous un fichier de sauvegarde ?',
+        onboardingBackupSub: 'Si vous avez déjà exporté vos données MyBudget, vous pouvez restaurer automatiquement budgets, réglages, épargne, dettes et historique.',
+        onboardingBackupYes: 'Oui, charger la sauvegarde',
+        onboardingBackupNo: 'Non, commencer à zéro',
+        onboardingChangeLang: 'Changer de langue',
+        toastBackupRestored: 'Sauvegarde restaurée avec succès',
+        toastBackupInvalid: 'Fichier de sauvegarde invalide ou endommagé',
         monthsShort: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc']
       },
       de: {
@@ -1684,6 +1724,16 @@
         toastSaved: 'Gespeichert',
         toastInvalidAmount: 'Bitte einen gültigen Betrag > 0 eingeben',
         toastNameRequired: 'Bitte Budgetnamen eingeben',
+        exportBackupBtn: 'Backup exportieren',
+        toastBackupExported: 'Backup exportiert',
+        toastBackupExportError: 'Backup konnte nicht exportiert werden',
+        onboardingBackupTitle: 'Hast du eine Backup-Datei?',
+        onboardingBackupSub: 'Wenn du MyBudget-Daten exportiert hast, kannst du Budgets, Einstellungen, Ersparnisse, Schulden und Verlauf automatisch wiederherstellen.',
+        onboardingBackupYes: 'Ja, Backup-Datei laden',
+        onboardingBackupNo: 'Nein, neu starten',
+        onboardingChangeLang: 'Sprache ändern',
+        toastBackupRestored: 'Backup erfolgreich wiederhergestellt',
+        toastBackupInvalid: 'Ungültige oder beschädigte Backup-Datei',
         monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
       }
     };
@@ -1701,6 +1751,7 @@
       theme: 'light',
       activeTab: 'budget',
       activeProjectId: null,
+      onboardingBackupDone: false,
       projects: [],
       fixedExpanded: false,
       expandedHistoryIds: {},
@@ -1716,22 +1767,110 @@
       notificationLog: {}
     };
 
+    function sanitizeId(raw) {
+      const cleaned = String(raw || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      return cleaned || uid();
+    }
+
+    function isValidYMD(str) {
+      return typeof str === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(str);
+    }
+
     function migrateProject(p) {
-      if (!p || typeof p !== 'object') return p;
+      if (!p || typeof p !== 'object') return null;
+      const todayStr = getTodayStr();
+      p.id = sanitizeId(p.id);
+      p.name = String(p.name || 'Budget').trim() || 'Budget';
+      p.startingAmount = round2(Math.max(0, Number(p.startingAmount) || 0));
+      p.resetDay = Math.min(31, Math.max(1, parseInt(p.resetDay, 10) || 1));
+      p.currentCycleStart = isValidYMD(p.currentCycleStart) ? p.currentCycleStart : todayStr;
+      p.nextResetDate = isValidYMD(p.nextResetDate)
+        ? p.nextResetDate
+        : computeNextResetDate(p.currentCycleStart, p.resetDay);
+
       if (!Array.isArray(p.fixedInflows)) p.fixedInflows = [];
       if (!Array.isArray(p.fixedOutflows)) p.fixedOutflows = [];
       if (!Array.isArray(p.fixedSavings)) p.fixedSavings = [];
       if (!Array.isArray(p.transactions)) p.transactions = [];
       if (!Array.isArray(p.history)) p.history = [];
+
+      p.fixedInflows = p.fixedInflows
+        .filter(i => i && typeof i === 'object')
+        .map(i => ({
+          id: sanitizeId(i.id),
+          name: String(i.name || ''),
+          amount: round2(Math.max(0, Number(i.amount) || 0)),
+          startDate: isValidYMD(i.startDate) ? i.startDate : null,
+          endDate: isValidYMD(i.endDate) ? i.endDate : null
+        }));
+
+      p.fixedOutflows = p.fixedOutflows
+        .filter(i => i && typeof i === 'object')
+        .map(i => ({
+          id: sanitizeId(i.id),
+          name: String(i.name || ''),
+          amount: round2(Math.max(0, Number(i.amount) || 0)),
+          startDate: isValidYMD(i.startDate) ? i.startDate : null,
+          endDate: isValidYMD(i.endDate) ? i.endDate : null
+        }));
+
+      p.fixedSavings = p.fixedSavings
+        .filter(i => i && typeof i === 'object')
+        .map(i => ({
+          id: sanitizeId(i.id),
+          name: String(i.name || ''),
+          amount: round2(Math.max(0, Number(i.amount) || 0)),
+          startDate: isValidYMD(i.startDate) ? i.startDate : null,
+          endDate: isValidYMD(i.endDate) ? i.endDate : null,
+          accumulated: round2(Math.max(0, Number(i.accumulated) || 0)),
+          expired: !!i.expired
+        }));
+
+      p.transactions = p.transactions
+        .filter(tx => tx && typeof tx === 'object')
+        .map(tx => ({
+          id: sanitizeId(tx.id),
+          type: tx.type === 'income' ? 'income' : 'expense',
+          amount: round2(Math.max(0, Number(tx.amount) || 0)),
+          note: String(tx.note || ''),
+          createdAt: tx.createdAt || new Date().toISOString()
+        }));
+
+      p.history = p.history
+        .filter(h => h && typeof h === 'object')
+        .map(h => ({
+          ...h,
+          id: sanitizeId(h.id),
+          transactions: Array.isArray(h.transactions) ? h.transactions : []
+        }));
+
       if (typeof p.initialWallet !== 'number' || !isFinite(p.initialWallet)) {
         p.initialWallet = 0;
+      } else {
+        p.initialWallet = round2(p.initialWallet);
       }
+
       if (typeof p.walletBalance !== 'number' || !isFinite(p.walletBalance)) {
         p.walletBalance = round2((p.monthlySavings || 0) + (p.freeSavings || 0) + (p.initialWallet || 0));
+      } else {
+        p.walletBalance = round2(p.walletBalance);
       }
+
       if (!Array.isArray(p.walletLog)) {
         p.walletLog = Array.isArray(p.freeSavingsLog) ? p.freeSavingsLog : [];
       }
+      p.walletLog = p.walletLog
+        .filter(w => w && typeof w === 'object')
+        .map(w => ({
+          ...w,
+          id: sanitizeId(w.id),
+          type: w.type === 'withdraw' ? 'withdraw' : 'add',
+          amount: round2(Math.max(0, Number(w.amount) || 0)),
+          note: String(w.note || ''),
+          auto: !!w.auto,
+          createdAt: w.createdAt || new Date().toISOString()
+        }));
+
       if (!Array.isArray(p.debts)) {
         p.debts = [];
         const legacyAmt = round2(p.debtsBalance || p.initialDebts || 0);
@@ -1744,22 +1883,45 @@
           });
         }
       } else {
-        p.debts = p.debts.map(d => ({
-          id: d.id || uid(),
-          name: String(d.name || 'Debito'),
-          amount: round2(Math.max(0, Number(d.amount) || 0)),
-          log: Array.isArray(d.log) ? d.log : []
-        }));
+        p.debts = p.debts
+          .filter(d => d && typeof d === 'object')
+          .map(d => ({
+            id: sanitizeId(d.id),
+            name: String(d.name || 'Debito'),
+            amount: round2(Math.max(0, Number(d.amount) || 0)),
+            log: Array.isArray(d.log)
+              ? d.log.filter(l => l && typeof l === 'object').map(l => ({
+                  ...l,
+                  id: sanitizeId(l.id),
+                  type: l.type === 'remove' ? 'remove' : 'add',
+                  amount: round2(Math.max(0, Number(l.amount) || 0)),
+                  note: String(l.note || ''),
+                  createdAt: l.createdAt || new Date().toISOString()
+                }))
+              : []
+          }));
       }
+
       if (!Array.isArray(p.freeSavingsItems)) {
         p.freeSavingsItems = [];
       } else {
-        p.freeSavingsItems = p.freeSavingsItems.map(item => ({
-          id: item.id || uid(),
-          name: String(item.name || 'Risparmio'),
-          amount: round2(Math.max(0, Number(item.amount) || 0)),
-          log: Array.isArray(item.log) ? item.log : []
-        }));
+        p.freeSavingsItems = p.freeSavingsItems
+          .filter(item => item && typeof item === 'object')
+          .map(item => ({
+            id: sanitizeId(item.id),
+            name: String(item.name || 'Risparmio'),
+            amount: round2(Math.max(0, Number(item.amount) || 0)),
+            log: Array.isArray(item.log)
+              ? item.log.filter(l => l && typeof l === 'object').map(l => ({
+                  ...l,
+                  id: sanitizeId(l.id),
+                  type: l.type === 'withdraw' ? 'withdraw' : 'add',
+                  amount: round2(Math.max(0, Number(l.amount) || 0)),
+                  note: String(l.note || ''),
+                  createdAt: l.createdAt || new Date().toISOString()
+                }))
+              : []
+          }));
       }
       return p;
     }
@@ -1770,12 +1932,13 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           const migratedProjects = Array.isArray(parsed.projects)
-            ? parsed.projects.map(migrateProject)
+            ? parsed.projects.map(migrateProject).filter(Boolean)
             : [];
           state = {
             ...state,
             ...parsed,
             projects: migratedProjects,
+            onboardingBackupDone: migratedProjects.length > 0 ? true : !!parsed.onboardingBackupDone,
             notifMenuOpen: false,
             savingsView: null,
             notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
@@ -1790,6 +1953,7 @@
         console.error('Failed to load state:', e);
       }
       applyTheme();
+      document.documentElement.lang = state.lang || 'it';
     }
 
     function saveState() {
@@ -1799,6 +1963,7 @@
           currency: state.currency,
           theme: state.theme,
           activeProjectId: state.activeProjectId,
+          onboardingBackupDone: !!state.onboardingBackupDone,
           projects: state.projects,
           notifications: state.notifications || [],
           notificationLog: state.notificationLog || {}
@@ -1837,8 +2002,23 @@
     function parseAmount(input) {
       if (typeof input === 'number') return isFinite(input) ? round2(input) : NaN;
       if (typeof input !== 'string') return NaN;
-      const cleaned = input.trim().replace(/\s+/g, '').replace(',', '.');
+      let cleaned = input.trim().replace(/[\s€$£]|CHF/gi, '');
       if (!cleaned) return NaN;
+      const hasComma = cleaned.includes(',');
+      const hasDot = cleaned.includes('.');
+      if (hasComma && hasDot) {
+        if (cleaned.lastIndexOf(',') > cleaned.lastIndexOf('.')) {
+          cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+        } else {
+          cleaned = cleaned.replace(/,/g, '');
+        }
+      } else if (hasComma) {
+        const parts = cleaned.split(',');
+        cleaned = parts.length > 2 ? parts.join('') : cleaned.replace(',', '.');
+      } else if (hasDot) {
+        const parts = cleaned.split('.');
+        if (parts.length > 2) cleaned = parts.join('');
+      }
       const num = Number(cleaned);
       return isFinite(num) ? round2(num) : NaN;
     }
@@ -2026,6 +2206,11 @@
       if (state.notificationLog[dedupeKey]) return false;
 
       state.notifications = state.notifications || [];
+      if (stage === 'expired') {
+        state.notifications = state.notifications.filter(
+          n => !(n.projectId === projectId && n.kind === kind && n.itemId === itemId && n.stage === 'upcoming' && n.endDate === endDate)
+        );
+      }
       state.notifications.unshift({
         id: uid(),
         dedupeKey,
@@ -2298,10 +2483,11 @@
     }
 
     function closeSingleCycle(project, isManual = false) {
+      const closedStart = project.currentCycleStart;
       const endDateStr = isManual ? getTodayStr() : addDaysStr(project.nextResetDate, -1);
-      const safeEnd = endDateStr >= project.currentCycleStart ? endDateStr : project.currentCycleStart;
-      const metrics = calculateProjectMetrics(project, project.currentCycleStart, {
-        start: project.currentCycleStart,
+      const safeEnd = endDateStr >= closedStart ? endDateStr : closedStart;
+      const metrics = calculateProjectMetrics(project, closedStart, {
+        start: closedStart,
         end: safeEnd
       });
 
@@ -2312,7 +2498,7 @@
           id: uid(),
           type: metrics.availableBalance >= 0 ? 'add' : 'withdraw',
           amount: Math.abs(metrics.availableBalance),
-          note: `${t('autoCycleCloseLabel')} (${formatShortDate(project.currentCycleStart)} – ${formatShortDate(safeEnd)})`,
+          note: `${t('autoCycleCloseLabel')} (${formatShortDate(closedStart)} – ${formatShortDate(safeEnd)})`,
           auto: true,
           createdAt: new Date().toISOString()
         });
@@ -2321,7 +2507,7 @@
       project.history = project.history || [];
       project.history.unshift({
         id: uid(),
-        cycleStart: project.currentCycleStart,
+        cycleStart: closedStart,
         cycleEnd: safeEnd,
         closedAt: new Date().toISOString(),
         startingAmount: round2(project.startingAmount),
@@ -2349,8 +2535,8 @@
       (project.fixedSavings || []).forEach(pot => {
         if (!pot.expired && isItemActiveInRange(pot, project.currentCycleStart, nextCycleEnd)) {
           const inc = round2(pot.amount);
-          pot.accumulated = round2((pot.accumulated || 0) + inc);
           if (inc > 0) {
+            pot.accumulated = round2((pot.accumulated || 0) + inc);
             project.walletLog.unshift({
               id: uid(),
               type: 'add',
@@ -2455,10 +2641,16 @@
      * ============================================================================
      */
     function render() {
+      document.documentElement.lang = state.lang || 'it';
       const app = document.getElementById('app');
 
       if (!state.lang) {
         app.innerHTML = renderLanguageOnboarding();
+        return;
+      }
+
+      if (!state.projects.length && !state.onboardingBackupDone) {
+        app.innerHTML = renderBackupOnboarding();
         return;
       }
 
@@ -2522,8 +2714,176 @@
 
     function selectInitialLanguage(langCode) {
       state.lang = langCode;
+      state.onboardingBackupDone = false;
       saveState();
       render();
+    }
+
+    function renderBackupOnboarding() {
+      return `
+        <div class="onboarding-wrap safe-top safe-bottom">
+          <div class="text-center mb-5">
+            <div class="sub-box flex items-center justify-center" style="width:64px;height:64px;border-radius:20px;margin:0 auto 16px auto;color:var(--primary);background:var(--blue-soft);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/>
+              </svg>
+            </div>
+            <h1 class="text-2xl font-extrabold" style="margin:0; letter-spacing:-0.02em;">${escapeHtml(t('onboardingBackupTitle'))}</h1>
+            <p class="c-sec text-sm leading-relaxed mt-2" style="margin-bottom:0;">${escapeHtml(t('onboardingBackupSub'))}</p>
+          </div>
+
+          <input type="file" id="backup-file-input" accept=".json,application/json,text/plain" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;opacity:0;" onchange="handleBackupFileSelected(this)" />
+
+          <div class="stack-3">
+            <label for="backup-file-input" class="ios-btn btn btn-blue w-full" style="cursor:pointer;">
+              ${escapeHtml(t('onboardingBackupYes'))}
+            </label>
+            <button type="button" onclick="skipInitialBackup()" class="ios-btn btn btn-outline w-full">
+              ${escapeHtml(t('onboardingBackupNo'))}
+            </button>
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="button" onclick="backToLanguageOnboarding()" class="text-xs font-semibold c-sec" style="padding:8px 12px;">
+              ← ${escapeHtml(t('onboardingChangeLang'))}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function skipInitialBackup() {
+      state.onboardingBackupDone = true;
+      saveState();
+      render();
+    }
+
+    function backToLanguageOnboarding() {
+      state.lang = null;
+      state.onboardingBackupDone = false;
+      saveState();
+      render();
+    }
+
+    function handleBackupFileSelected(inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const data = (parsed && typeof parsed === 'object' && parsed.data && typeof parsed.data === 'object')
+            ? parsed.data
+            : parsed;
+
+          if (!data || typeof data !== 'object' || !Array.isArray(data.projects)) {
+            throw new Error('Invalid backup structure');
+          }
+
+          const restoredProjects = data.projects.map(migrateProject).filter(Boolean);
+          const validLangs = ['it', 'en', 'es', 'fr', 'de'];
+          const validCurrencies = ['€', '$', '£', 'CHF'];
+
+          const restoredLang = validLangs.includes(data.lang) ? data.lang : state.lang;
+          const restoredCurrency = validCurrencies.includes(data.currency) ? data.currency : state.currency;
+          const restoredTheme = (data.theme === 'dark' || data.theme === 'light') ? data.theme : state.theme;
+          const hasActive = restoredProjects.some(p => p.id === data.activeProjectId);
+
+          state = {
+            ...state,
+            lang: restoredLang,
+            currency: restoredCurrency,
+            theme: restoredTheme,
+            activeTab: 'budget',
+            activeProjectId: hasActive ? data.activeProjectId : (restoredProjects[0] ? restoredProjects[0].id : null),
+            onboardingBackupDone: true,
+            projects: restoredProjects,
+            fixedExpanded: false,
+            expandedHistoryIds: {},
+            expandedDebtIds: {},
+            expandedFreeIds: {},
+            savingsView: null,
+            historyChartMode: 'monthly',
+            historyChartMetric: 'expenses',
+            historyChartYear: 'all',
+            selectedChartKey: null,
+            notifMenuOpen: false,
+            notifications: Array.isArray(data.notifications)
+              ? data.notifications.filter(n => n && typeof n === 'object' && n.itemName && n.endDate)
+              : [],
+            notificationLog: (data.notificationLog && typeof data.notificationLog === 'object' && !Array.isArray(data.notificationLog))
+              ? data.notificationLog
+              : {}
+          };
+
+          applyTheme();
+          checkAutomaticRollovers();
+          saveState();
+          showToast(t('toastBackupRestored'), 'success');
+          render();
+        } catch (err) {
+          console.error('Backup restore failed:', err);
+          if (inputEl) inputEl.value = '';
+          showToast(t('toastBackupInvalid'), 'error');
+        }
+      };
+      reader.onerror = () => {
+        if (inputEl) inputEl.value = '';
+        showToast(t('toastBackupInvalid'), 'error');
+      };
+      reader.readAsText(file);
+    }
+
+    async function exportAppBackup() {
+      try {
+        const payload = {
+          app: 'MyBudget',
+          schemaVersion: 1,
+          exportedAt: new Date().toISOString(),
+          data: {
+            lang: state.lang,
+            currency: state.currency,
+            theme: state.theme,
+            activeProjectId: state.activeProjectId,
+            projects: state.projects,
+            notifications: state.notifications || [],
+            notificationLog: state.notificationLog || {}
+          }
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const filename = `mybudget-backup-${getTodayStr()}.json`;
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        if (isIOS && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+          const file = new File([blob], filename, { type: 'application/json' });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: 'MyBudget Backup' });
+              showToast(t('toastBackupExported'), 'success');
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') return;
+            }
+          }
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(t('toastBackupExported'), 'success');
+      } catch (err) {
+        console.error('Backup export failed:', err);
+        showToast(t('toastBackupExportError'), 'error');
+      }
     }
 
     function renderHeader(project) {
@@ -2575,7 +2935,11 @@
               badgeClass = 'badge-red-soft';
             } else {
               const d = diffDays(todayStr, n.endDate);
-              if (d <= 0) {
+              if (d < 0) {
+                desc = t('notifExpiredDesc').replace('{date}', dateDisp);
+                badgeText = t('notifExpiredBadge');
+                badgeClass = 'badge-red-soft';
+              } else if (d === 0) {
                 desc = t('notifTodayDesc').replace('{date}', dateDisp);
                 badgeText = t('notifTodayBadge');
                 badgeClass = 'badge-red-soft';
@@ -3284,6 +3648,10 @@
         return { availableYears, points: availableYears.map(y => byYear[y]) };
       }
 
+      if (state.historyChartYear !== 'all' && !availableYears.includes(state.historyChartYear)) {
+        state.historyChartYear = 'all';
+      }
+
       const filtered = state.historyChartYear === 'all'
         ? allPoints
         : allPoints.filter(p => p.year === state.historyChartYear);
@@ -3309,20 +3677,21 @@
           <div class="chart-scroll">
             <div class="chart-row-net">
               ${points.map(p => {
-                const isPos = p.net >= 0;
-                const pxH = Math.max(8, Math.round((Math.abs(p.net) / maxAbs) * 46));
+                const isZero = p.net === 0;
+                const isPos = p.net > 0;
+                const pxH = isZero ? 3 : Math.max(8, Math.round((Math.abs(p.net) / maxAbs) * 46));
                 const isSel = selectedPoint && selectedPoint.key === p.key;
                 return `
                   <button type="button" onclick="selectChartBar('${p.key}')" class="bar-col">
                     <div class="net-half-top">
-                      ${isPos ? `
-                        <span class="text-10 font-bold c-green mb-1">${formatCompactMoney(p.net, true)}</span>
-                        <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:8px 8px 0 0; background:${p.isCurrent ? 'rgba(16,185,129,0.45)' : '#10B981'}; ${p.isCurrent ? 'border:2px dashed #10B981;' : ''}"></div>
+                      ${isPos || isZero ? `
+                        <span class="text-10 font-bold ${isZero ? 'c-muted' : 'c-green'} mb-1">${formatCompactMoney(p.net, !isZero)}</span>
+                        <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:8px 8px 0 0; background:${isZero ? 'var(--border)' : (p.isCurrent ? 'rgba(16,185,129,0.45)' : '#10B981')}; ${!isZero && p.isCurrent ? 'border:2px dashed #10B981;' : ''}"></div>
                       ` : ''}
                     </div>
                     <div class="net-axis"></div>
                     <div class="net-half-bot">
-                      ${!isPos ? `
+                      ${!isPos && !isZero ? `
                         <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:0 0 8px 8px; background:${p.isCurrent ? 'rgba(239,68,68,0.45)' : '#EF4444'}; ${p.isCurrent ? 'border:2px dashed #EF4444;' : ''}"></div>
                         <span class="text-10 font-bold c-red mt-1">${formatCompactMoney(p.net)}</span>
                       ` : ''}
@@ -4398,25 +4767,55 @@
 
     function removeFormDebt(idx) {
       formDebts.splice(idx, 1);
-      if (editingDebtIdx === idx) editingDebtIdx = null;
+      if (editingDebtIdx === idx) {
+        editingDebtIdx = null;
+        document.getElementById('new-debt-name').value = '';
+        document.getElementById('new-debt-amt').value = '';
+      } else if (editingDebtIdx !== null && idx < editingDebtIdx) {
+        editingDebtIdx--;
+      }
       renderFormFixedLists();
     }
 
     function removeFormInflow(idx) {
       formInflows.splice(idx, 1);
-      if (editingInflowIdx === idx) editingInflowIdx = null;
+      if (editingInflowIdx === idx) {
+        editingInflowIdx = null;
+        document.getElementById('new-inflow-name').value = '';
+        document.getElementById('new-inflow-amt').value = '';
+        document.getElementById('new-inflow-start').value = '';
+        document.getElementById('new-inflow-end').value = '';
+      } else if (editingInflowIdx !== null && idx < editingInflowIdx) {
+        editingInflowIdx--;
+      }
       renderFormFixedLists();
     }
 
     function removeFormOutflow(idx) {
       formOutflows.splice(idx, 1);
-      if (editingOutflowIdx === idx) editingOutflowIdx = null;
+      if (editingOutflowIdx === idx) {
+        editingOutflowIdx = null;
+        document.getElementById('new-outflow-name').value = '';
+        document.getElementById('new-outflow-amt').value = '';
+        document.getElementById('new-outflow-start').value = '';
+        document.getElementById('new-outflow-end').value = '';
+      } else if (editingOutflowIdx !== null && idx < editingOutflowIdx) {
+        editingOutflowIdx--;
+      }
       renderFormFixedLists();
     }
 
     function removeFormSaving(idx) {
       formSavings.splice(idx, 1);
-      if (editingSavingIdx === idx) editingSavingIdx = null;
+      if (editingSavingIdx === idx) {
+        editingSavingIdx = null;
+        document.getElementById('new-saving-name').value = '';
+        document.getElementById('new-saving-amt').value = '';
+        document.getElementById('new-saving-start').value = '';
+        document.getElementById('new-saving-end').value = '';
+      } else if (editingSavingIdx !== null && idx < editingSavingIdx) {
+        editingSavingIdx--;
+      }
       renderFormFixedLists();
     }
 
@@ -4545,19 +4944,78 @@
         if (isNaN(startingAmount) || startingAmount < 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
         if (isNaN(initialWallet)) { showToast(t('toastInvalidAmount'), 'error'); return; }
 
-        // If user typed a debt in the inputs without pressing "+ Aggiungi", include it automatically
-        const pendingDebtName = document.getElementById('new-debt-name').value.trim();
-        const pendingDebtAmt = parseAmount(document.getElementById('new-debt-amt').value);
-        if (pendingDebtName && !isNaN(pendingDebtAmt) && pendingDebtAmt > 0) {
-          if (editingDebtIdx !== null && formDebts[editingDebtIdx]) {
-            formDebts[editingDebtIdx] = { ...formDebts[editingDebtIdx], name: pendingDebtName, amount: pendingDebtAmt };
-            editingDebtIdx = null;
-          } else {
-            formDebts.push({ id: uid(), name: pendingDebtName, amount: pendingDebtAmt, log: [] });
+        const todayStr = getTodayStr();
+
+        function flushPendingFixed(type) {
+          const nameEl = document.getElementById(`new-${type}-name`);
+          const amtEl = document.getElementById(`new-${type}-amt`);
+          const startEl = document.getElementById(`new-${type}-start`);
+          const endEl = document.getElementById(`new-${type}-end`);
+          if (!nameEl || !amtEl) return true;
+
+          const pName = nameEl.value.trim();
+          const pRawAmt = amtEl.value.trim();
+          const pRawStart = startEl ? startEl.value.trim() : '';
+          const pRawEnd = endEl ? endEl.value.trim() : '';
+          if (!pName && !pRawAmt && !pRawStart && !pRawEnd) return true;
+
+          const pAmt = parseAmount(pRawAmt);
+          if (!pName) {
+            showToast(type === 'debt' ? t('toastDebtNameRequired') : t('toastInvalidAmount'), 'error');
+            return false;
           }
+          if (isNaN(pAmt) || pAmt <= 0) {
+            showToast(t('toastInvalidAmount'), 'error');
+            return false;
+          }
+
+          let pStart = null;
+          let pEnd = null;
+          if (type !== 'debt') {
+            pStart = parseDisplayDateToISO(pRawStart);
+            pEnd = parseDisplayDateToISO(pRawEnd);
+            if (pStart === 'INVALID' || pEnd === 'INVALID') { showToast(t('dateInvalid'), 'error'); return false; }
+            if (pStart && pEnd && pEnd < pStart) { showToast(t('dateRangeInvalid'), 'error'); return false; }
+          }
+
+          if (type === 'debt') {
+            if (editingDebtIdx !== null && formDebts[editingDebtIdx]) {
+              formDebts[editingDebtIdx] = { ...formDebts[editingDebtIdx], name: pName, amount: pAmt };
+              editingDebtIdx = null;
+            } else {
+              formDebts.push({ id: uid(), name: pName, amount: pAmt, log: [] });
+            }
+          } else if (type === 'inflow') {
+            if (editingInflowIdx !== null && formInflows[editingInflowIdx]) {
+              formInflows[editingInflowIdx] = { ...formInflows[editingInflowIdx], name: pName, amount: pAmt, startDate: pStart, endDate: pEnd };
+              editingInflowIdx = null;
+            } else {
+              formInflows.push({ id: uid(), name: pName, amount: pAmt, startDate: pStart, endDate: pEnd });
+            }
+          } else if (type === 'outflow') {
+            if (editingOutflowIdx !== null && formOutflows[editingOutflowIdx]) {
+              formOutflows[editingOutflowIdx] = { ...formOutflows[editingOutflowIdx], name: pName, amount: pAmt, startDate: pStart, endDate: pEnd };
+              editingOutflowIdx = null;
+            } else {
+              formOutflows.push({ id: uid(), name: pName, amount: pAmt, startDate: pStart, endDate: pEnd });
+            }
+          } else if (type === 'saving') {
+            if (editingSavingIdx !== null && formSavings[editingSavingIdx]) {
+              const prev = formSavings[editingSavingIdx];
+              const reopened = !pEnd || pEnd >= todayStr;
+              formSavings[editingSavingIdx] = { ...prev, name: pName, amount: pAmt, startDate: pStart, endDate: pEnd, expired: reopened ? false : prev.expired };
+              editingSavingIdx = null;
+            } else {
+              const startsInFuture = !!(pStart && pStart > todayStr);
+              formSavings.push({ id: uid(), name: pName, amount: pAmt, startDate: pStart, endDate: pEnd, accumulated: startsInFuture ? 0 : pAmt, expired: false });
+            }
+          }
+          return true;
         }
 
-        const todayStr = getTodayStr();
+        if (!flushPendingFixed('debt') || !flushPendingFixed('inflow') || !flushPendingFixed('outflow') || !flushPendingFixed('saving')) {
+          return;
+        }
 
         if (existingProject) {
           existingProject.name = name;
@@ -4571,17 +5029,48 @@
             existingProject.resetDay = resetDay;
             existingProject.nextResetDate = computeNextResetDate(todayStr, resetDay);
           }
+          const prevSavingIds = new Set((existingProject.fixedSavings || []).map(s => s.id));
+          const keptSavingIds = new Set(formSavings.map(s => s.id));
+          (existingProject.fixedSavings || []).forEach(oldPot => {
+            if (!keptSavingIds.has(oldPot.id) && round2(oldPot.accumulated || 0) > 0) {
+              existingProject.walletLog = existingProject.walletLog || [];
+              existingProject.walletLog.unshift({
+                id: uid(),
+                type: 'withdraw',
+                amount: round2(oldPot.accumulated),
+                note: `${t('fixedSavingsTile')} · ${oldPot.name} (${t('deletedTag')})`,
+                auto: true,
+                createdAt: new Date().toISOString()
+              });
+            }
+          });
+          formSavings.forEach(newPot => {
+            if (!prevSavingIds.has(newPot.id) && round2(newPot.accumulated || 0) > 0) {
+              existingProject.walletLog = existingProject.walletLog || [];
+              existingProject.walletLog.unshift({
+                id: uid(),
+                type: 'add',
+                amount: round2(newPot.accumulated),
+                note: `${t('fixedSavingsTile')} · ${newPot.name}`,
+                auto: true,
+                createdAt: new Date().toISOString()
+              });
+            }
+          });
           existingProject.debts = formDebts;
           existingProject.fixedInflows = formInflows;
           existingProject.fixedOutflows = formOutflows;
           existingProject.fixedSavings = formSavings;
         } else {
+          const initialFixedTotal = round2(
+            formSavings.reduce((acc, pot) => acc + round2(pot.accumulated || 0), 0)
+          );
           const newProj = {
             id: uid(),
             name,
             startingAmount,
             initialWallet,
-            walletBalance: initialWallet,
+            walletBalance: round2(initialWallet - initialFixedTotal),
             walletLog: [],
             debts: formDebts,
             freeSavingsItems: [],
@@ -4594,20 +5083,9 @@
             transactions: [],
             history: []
           };
-          (newProj.fixedSavings || []).forEach(pot => {
-            if (round2(pot.accumulated || 0) > 0) {
-              newProj.walletLog.unshift({
-                id: uid(),
-                type: 'add',
-                amount: round2(pot.accumulated),
-                note: `${t('fixedSavingsTile')} · ${pot.name}`,
-                auto: true,
-                createdAt: new Date().toISOString()
-              });
-            }
-          });
           state.projects.push(newProj);
           state.activeProjectId = newProj.id;
+          state.onboardingBackupDone = true;
         }
 
         cleanupExpiredFixedItems();
@@ -4637,6 +5115,7 @@
      */
     function openSettingsMenu() {
       const activeProj = getActiveProject();
+      if (!activeProj) return;
       const projectOptions = state.projects.map(p => `
         <option value="${p.id}" ${p.id === activeProj.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>
       `).join('');
@@ -4659,6 +5138,7 @@
             <button onclick="closeModal(); openCreateProjectModal();" class="ios-btn btn btn-menu c-primary">+ ${escapeHtml(t('newProjectAction'))}</button>
             <button onclick="closeModal(); openEditProjectModal();" class="ios-btn btn btn-menu">✎ ${escapeHtml(t('editProject'))}</button>
             <button onclick="triggerManualMonthClose()" class="ios-btn btn btn-menu c-amber">↻ ${escapeHtml(t('closeMonthManual'))}</button>
+            <button onclick="exportAppBackup()" class="ios-btn btn btn-menu c-primary">⬇ ${escapeHtml(t('exportBackupBtn'))}</button>
             <button onclick="triggerDeleteProject()" class="ios-btn btn btn-menu btn-red-soft">🗑 ${escapeHtml(t('deleteProject'))}</button>
           </div>
 
@@ -4719,18 +5199,18 @@
             theme: state.theme,
             activeTab: 'budget',
             activeProjectId: null,
+            onboardingBackupDone: false,
             projects: [],
             fixedExpanded: false,
             expandedHistoryIds: {},
-      expandedDebtIds: {},
-      expandedFreeIds: {},
-      savingsView: null,
+            expandedDebtIds: {},
+            expandedFreeIds: {},
+            savingsView: null,
             historyChartMode: 'monthly',
             historyChartMetric: 'expenses',
             historyChartYear: 'all',
             selectedChartKey: null,
             notifMenuOpen: false,
-            savingsView: null,
             notifications: [],
             notificationLog: {}
           };
@@ -4743,12 +5223,15 @@
     function switchProject(projectId) {
       state.activeProjectId = projectId;
       state.selectedChartKey = null;
+      state.historyChartYear = 'all';
       state.savingsView = null;
+      state.fixedExpanded = false;
       saveState(); closeModal(); checkAutomaticRollovers(); render();
     }
 
     function changeLanguage(langCode) {
       state.lang = langCode;
+      document.documentElement.lang = langCode;
       saveState(); render(); openSettingsMenu();
     }
 
@@ -4769,6 +5252,7 @@
         confirmText: t('confirm'),
         onConfirm: () => {
           const project = getActiveProject();
+          if (!project) return;
           const net = closeSingleCycle(project, true);
           cleanupExpiredFixedItems();
           saveState(); render();
@@ -4784,8 +5268,20 @@
         confirmText: t('delete'),
         destructive: true,
         onConfirm: () => {
-          state.projects = state.projects.filter(p => p.id !== state.activeProjectId);
+          const deletedId = state.activeProjectId;
+          state.projects = state.projects.filter(p => p.id !== deletedId);
+          state.notifications = (state.notifications || []).filter(n => n.projectId !== deletedId);
+          if (state.notificationLog && deletedId) {
+            const prefix = `${deletedId}_`;
+            Object.keys(state.notificationLog).forEach(k => {
+              if (k.startsWith(prefix)) delete state.notificationLog[k];
+            });
+          }
           state.activeProjectId = state.projects.length ? state.projects[0].id : null;
+          state.savingsView = null;
+          state.selectedChartKey = null;
+          state.historyChartYear = 'all';
+          state.fixedExpanded = false;
           saveState(); render();
         }
       });
