@@ -89,10 +89,11 @@
       padding: 0;
       background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      height: auto;
+      min-height: 100%;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
-      overscroll-behavior-y: none;
+      -webkit-overflow-scrolling: touch;
       user-select: none;
       -webkit-user-select: none;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
@@ -115,9 +116,7 @@
 
     ::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
 
-    .safe-top { padding-top: calc(var(--sat) + 12px); }
-    .safe-bottom { padding-bottom: calc(var(--sab) + 8px); }
-    .pb-nav { padding-bottom: calc(var(--sab) + 88px); }
+
 
     #app {
       max-width: 512px;
@@ -192,8 +191,11 @@
       max-width: 512px;
       background: var(--card);
       border-radius: 24px 24px 0 0;
-      max-height: 90vh;
+      max-height: 88vh;
+      max-height: 88dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
     }
     @media (min-width: 640px) {
@@ -283,7 +285,10 @@
 
     /* Main Content & Cards */
     .main-content {
-      padding: 12px 16px 0 16px;
+      padding-top: 12px;
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: calc(var(--sab) + 132px);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -665,6 +670,7 @@
     .notif-list {
       max-height: 52vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .notif-item {
       display: flex;
@@ -715,8 +721,79 @@
       background: var(--subtle-bg);
     }
 
+    /* Savings Hub 2x2 Square Grid & Sub-view Navigation */
+    .savings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .savings-tile {
+      aspect-ratio: 1 / 1;
+      min-height: 152px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .savings-tile-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-bg-blue { background: var(--blue-soft); color: var(--primary); }
+    .icon-bg-red { background: var(--red-soft); color: var(--red); }
+    .icon-bg-purple { background: rgba(79, 70, 229, 0.12); color: var(--purple); }
+    html.dark .icon-bg-purple { background: rgba(129, 140, 248, 0.16); color: var(--purple); }
+    .icon-bg-green { background: var(--green-soft); color: var(--green-text); }
+
+    .savings-tile-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .savings-tile-amt {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .savings-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px 8px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
     .chevron { transition: transform 0.2s ease; }
     .chevron.open { transform: rotate(180deg); }
+
+    /* Safe-area & Bottom-nav clearance utilities (declared last to never be overridden) */
+    .safe-top { padding-top: calc(var(--sat) + 12px) !important; }
+    .safe-bottom { padding-bottom: calc(var(--sab) + 10px) !important; }
+    .pb-nav { padding-bottom: calc(var(--sab) + 132px) !important; }
+    .page-form-wrap {
+      padding: calc(var(--sat) + 16px) 16px calc(var(--sab) + 40px) 16px;
+    }
   </style>
 </head>
 <body>
@@ -844,12 +921,26 @@
         destBudget: 'Budget del mese',
         destWallet: 'Portafoglio',
         walletTitle: 'Portafoglio',
-        walletSub: 'Parte dal tuo portafoglio iniziale, si aggiorna alla chiusura di ogni mese (+ avanzo o - debito) e puoi aggiungere o prelevare liberamente.',
+        walletSub: 'Include il saldo base, le chiusure mensili e il totale di Risparmi fissi e Risparmi liberi.',
         walletInitialTag: 'Portafoglio di partenza',
         walletLogTitle: 'Movimenti portafoglio',
         noWalletLog: 'Nessun movimento nel portafoglio',
         autoCycleCloseLabel: 'Chiusura mese',
         savingsForPrefix: 'Risparmi per {name}',
+        fixedSavingsTile: 'Risparmi fissi',
+        freeSavingsTile: 'Risparmi liberi',
+        noFixedSavings: 'Nessun risparmio fisso configurato',
+        noFreeSavings: 'Nessun risparmio libero registrato',
+        newFreeSavingBtn: 'Nuovo',
+        newFreeSavingTitle: 'Nuovo Risparmio Libero',
+        editFreeSavingTitle: 'Modifica Risparmio Libero',
+        freeSavingNameLabel: 'Nome del risparmio',
+        freeSavingNamePlaceholder: 'Es. Bonus, Vacanza, Emergenze',
+        toastFreeNameRequired: 'Inserisci il nome del risparmio',
+        toastNothingToWithdraw: 'Saldo già a zero',
+        confirmDeleteFreeTitle: 'Eliminare questo risparmio?',
+        confirmDeleteFreeBody: 'Il risparmio libero verrà rimosso e il relativo saldo scalato dal Portafoglio.',
+        deletedTag: 'eliminato',
         addMoney: 'Aggiungi',
         withdrawMoney: 'Preleva',
         potAddTitle: 'Aggiungi a Risparmi per {name}',
@@ -878,10 +969,10 @@
         hideTransactions: 'Nascondi movimenti',
         settingsTitle: 'Impostazioni',
         projectsSection: 'Budget',
-        switchProject: 'Cambia budget',
-        newProjectAction: 'Crea nuovo budget',
+        switchProject: 'Cambia Budget',
+        newProjectAction: 'Crea nuovo Budget',
         closeMonthManual: 'Chiudi mese manualmente',
-        deleteProject: 'Elimina budget attuale',
+        deleteProject: 'Elimina Budget attuale',
         preferencesSection: 'Preferenze',
         languageLabel: 'Lingua',
         currencyLabel: 'Valuta',
@@ -1003,12 +1094,26 @@
         destBudget: 'Monthly budget',
         destWallet: 'Wallet',
         walletTitle: 'Wallet',
-        walletSub: 'Starts from your initial wallet, updates automatically at month close (+ leftover or - debt), and lets you add or withdraw anytime.',
+        walletSub: 'Includes your base wallet, monthly closes, and the total of Fixed savings and Free savings.',
         walletInitialTag: 'Starting wallet',
         walletLogTitle: 'Wallet movements',
         noWalletLog: 'No wallet movements yet',
         autoCycleCloseLabel: 'Month closed',
         savingsForPrefix: 'Savings for {name}',
+        fixedSavingsTile: 'Fixed savings',
+        freeSavingsTile: 'Free savings',
+        noFixedSavings: 'No fixed savings configured',
+        noFreeSavings: 'No free savings recorded',
+        newFreeSavingBtn: 'New',
+        newFreeSavingTitle: 'New Free Saving',
+        editFreeSavingTitle: 'Edit Free Saving',
+        freeSavingNameLabel: 'Saving name',
+        freeSavingNamePlaceholder: 'e.g. Bonus, Vacation, Emergency',
+        toastFreeNameRequired: 'Enter a saving name',
+        toastNothingToWithdraw: 'Balance is already zero',
+        confirmDeleteFreeTitle: 'Delete this saving?',
+        confirmDeleteFreeBody: 'This free saving will be removed and its balance deducted from Wallet.',
+        deletedTag: 'deleted',
         addMoney: 'Add',
         withdrawMoney: 'Withdraw',
         potAddTitle: 'Add to Savings for {name}',
@@ -1037,10 +1142,10 @@
         hideTransactions: 'Hide movements',
         settingsTitle: 'Settings',
         projectsSection: 'Budgets',
-        switchProject: 'Switch budget',
-        newProjectAction: 'Create new budget',
+        switchProject: 'Switch Budget',
+        newProjectAction: 'Create new Budget',
         closeMonthManual: 'Close month manually',
-        deleteProject: 'Delete current budget',
+        deleteProject: 'Delete current Budget',
         preferencesSection: 'Preferences',
         languageLabel: 'Language',
         currencyLabel: 'Currency',
@@ -1162,12 +1267,26 @@
         destBudget: 'Budget del mes',
         destWallet: 'Cartera',
         walletTitle: 'Cartera',
-        walletSub: 'Parte de tu cartera inicial, se actualiza al cerrar cada mes (+ sobrante o - deuda) y puedes añadir o retirar libremente.',
+        walletSub: 'Incluye tu saldo base, cierres mensuales y el total de Ahorros fijos y Ahorros libres.',
         walletInitialTag: 'Cartera inicial',
         walletLogTitle: 'Movimientos cartera',
         noWalletLog: 'Sin movimientos en la cartera',
         autoCycleCloseLabel: 'Cierre de mes',
         savingsForPrefix: 'Ahorros para {name}',
+        fixedSavingsTile: 'Ahorros fijos',
+        freeSavingsTile: 'Ahorros libres',
+        noFixedSavings: 'Sin ahorros fijos configurados',
+        noFreeSavings: 'Sin ahorros libres registrados',
+        newFreeSavingBtn: 'Nuevo',
+        newFreeSavingTitle: 'Nuevo Ahorro Libre',
+        editFreeSavingTitle: 'Editar Ahorro Libre',
+        freeSavingNameLabel: 'Nombre del ahorro',
+        freeSavingNamePlaceholder: 'Ej. Bonus, Vacaciones, Emergencias',
+        toastFreeNameRequired: 'Introduce el nombre del ahorro',
+        toastNothingToWithdraw: 'El saldo ya está en cero',
+        confirmDeleteFreeTitle: '¿Eliminar este ahorro?',
+        confirmDeleteFreeBody: 'Este ahorro libre se eliminará y su saldo se descontará de la Cartera.',
+        deletedTag: 'eliminado',
         addMoney: 'Añadir',
         withdrawMoney: 'Retirar',
         potAddTitle: 'Añadir a Ahorros para {name}',
@@ -1196,10 +1315,10 @@
         hideTransactions: 'Ocultar movimientos',
         settingsTitle: 'Ajustes',
         projectsSection: 'Budgets',
-        switchProject: 'Cambiar budget',
-        newProjectAction: 'Crear nuevo budget',
+        switchProject: 'Cambiar Budget',
+        newProjectAction: 'Crear nuevo Budget',
         closeMonthManual: 'Cerrar mes manualmente',
-        deleteProject: 'Eliminar budget actual',
+        deleteProject: 'Eliminar Budget actual',
         preferencesSection: 'Preferencias',
         languageLabel: 'Idioma',
         currencyLabel: 'Moneda',
@@ -1321,12 +1440,26 @@
         destBudget: 'Budget du mois',
         destWallet: 'Portefeuille',
         walletTitle: 'Portefeuille',
-        walletSub: 'Part de votre portefeuille initial, se met à jour en fin de mois (+ reste ou - dette) et permet d\'ajouter ou retirer librement.',
+        walletSub: 'Inclut votre solde de base, les clôtures mensuelles et le total Épargne fixe et Épargne libre.',
         walletInitialTag: 'Portefeuille initial',
         walletLogTitle: 'Mouvements du portefeuille',
         noWalletLog: 'Aucun mouvement',
         autoCycleCloseLabel: 'Clôture du mois',
         savingsForPrefix: 'Épargne pour {name}',
+        fixedSavingsTile: 'Épargne fixe',
+        freeSavingsTile: 'Épargne libre',
+        noFixedSavings: 'Aucune épargne fixe configurée',
+        noFreeSavings: 'Aucune épargne libre enregistrée',
+        newFreeSavingBtn: 'Nouvelle',
+        newFreeSavingTitle: 'Nouvelle Épargne Libre',
+        editFreeSavingTitle: 'Modifier l\'Épargne Libre',
+        freeSavingNameLabel: 'Nom de l\'épargne',
+        freeSavingNamePlaceholder: 'Ex. Bonus, Vacances, Urgences',
+        toastFreeNameRequired: 'Entrez un nom d\'épargne',
+        toastNothingToWithdraw: 'Le solde est déjà à zéro',
+        confirmDeleteFreeTitle: 'Supprimer cette épargne ?',
+        confirmDeleteFreeBody: 'Cette épargne libre sera supprimée et son solde déduit du Portefeuille.',
+        deletedTag: 'supprimé',
         addMoney: 'Ajouter',
         withdrawMoney: 'Retirer',
         potAddTitle: 'Ajouter à Épargne pour {name}',
@@ -1355,10 +1488,10 @@
         hideTransactions: 'Masquer mouvements',
         settingsTitle: 'Réglages',
         projectsSection: 'Budgets',
-        switchProject: 'Changer de budget',
-        newProjectAction: 'Créer un nouveau budget',
+        switchProject: 'Changer de Budget',
+        newProjectAction: 'Créer un nouveau Budget',
         closeMonthManual: 'Clôturer le mois manuellement',
-        deleteProject: 'Supprimer le budget actuel',
+        deleteProject: 'Supprimer le Budget actuel',
         preferencesSection: 'Préférences',
         languageLabel: 'Langue',
         currencyLabel: 'Devise',
@@ -1480,12 +1613,26 @@
         destBudget: 'Monatsbudget',
         destWallet: 'Wallet',
         walletTitle: 'Wallet',
-        walletSub: 'Startet mit deinem Start-Wallet, aktualisiert sich am Monatsende (+ Rest oder - Minus) und erlaubt jederzeit Ein- und Auszahlungen.',
+        walletSub: 'Enthält dein Basis-Wallet, Monatsabschlüsse sowie Fixe und Freie Ersparnisse.',
         walletInitialTag: 'Start-Wallet',
         walletLogTitle: 'Wallet-Bewegungen',
         noWalletLog: 'Keine Bewegungen',
         autoCycleCloseLabel: 'Monatsabschluss',
         savingsForPrefix: 'Ersparnisse für {name}',
+        fixedSavingsTile: 'Fixe Ersparnisse',
+        freeSavingsTile: 'Freie Ersparnisse',
+        noFixedSavings: 'Keine fixen Ersparnisse eingerichtet',
+        noFreeSavings: 'Keine freien Ersparnisse eingetragen',
+        newFreeSavingBtn: 'Neu',
+        newFreeSavingTitle: 'Neue Freie Ersparnis',
+        editFreeSavingTitle: 'Freie Ersparnis bearbeiten',
+        freeSavingNameLabel: 'Name der Ersparnis',
+        freeSavingNamePlaceholder: 'z.B. Bonus, Urlaub, Notgroschen',
+        toastFreeNameRequired: 'Bitte Namen eingeben',
+        toastNothingToWithdraw: 'Guthaben ist bereits bei Null',
+        confirmDeleteFreeTitle: 'Diese Ersparnis löschen?',
+        confirmDeleteFreeBody: 'Diese freie Ersparnis wird entfernt und ihr Guthaben vom Wallet abgezogen.',
+        deletedTag: 'gelöscht',
         addMoney: 'Einzahlen',
         withdrawMoney: 'Abheben',
         potAddTitle: 'Einzahlen in Ersparnisse für {name}',
@@ -1558,6 +1705,8 @@
       fixedExpanded: false,
       expandedHistoryIds: {},
       expandedDebtIds: {},
+      expandedFreeIds: {},
+      savingsView: null,
       historyChartMode: 'monthly',
       historyChartMetric: 'expenses',
       historyChartYear: 'all',
@@ -1602,6 +1751,16 @@
           log: Array.isArray(d.log) ? d.log : []
         }));
       }
+      if (!Array.isArray(p.freeSavingsItems)) {
+        p.freeSavingsItems = [];
+      } else {
+        p.freeSavingsItems = p.freeSavingsItems.map(item => ({
+          id: item.id || uid(),
+          name: String(item.name || 'Risparmio'),
+          amount: round2(Math.max(0, Number(item.amount) || 0)),
+          log: Array.isArray(item.log) ? item.log : []
+        }));
+      }
       return p;
     }
 
@@ -1618,6 +1777,7 @@
             ...parsed,
             projects: migratedProjects,
             notifMenuOpen: false,
+            savingsView: null,
             notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
             notificationLog: (parsed.notificationLog && typeof parsed.notificationLog === 'object') ? parsed.notificationLog : {}
           };
@@ -2084,6 +2244,22 @@
       return proj;
     }
 
+    function getFixedSavingsTotal(project) {
+      return round2((project.fixedSavings || []).reduce((acc, pot) => acc + round2(pot.accumulated || 0), 0));
+    }
+
+    function getFreeSavingsTotal(project) {
+      return round2((project.freeSavingsItems || []).reduce((acc, item) => acc + round2(item.amount || 0), 0));
+    }
+
+    function getDebtsTotal(project) {
+      return round2((project.debts || []).reduce((acc, d) => acc + round2(d.amount || 0), 0));
+    }
+
+    function getWalletTotal(project) {
+      return round2(round2(project.walletBalance || 0) + getFixedSavingsTotal(project) + getFreeSavingsTotal(project));
+    }
+
     function calculateProjectMetrics(project, refDateStr = getTodayStr(), rangeBounds = null) {
       const activeInflows = (project.fixedInflows || []).filter(item =>
         rangeBounds ? isItemActiveInRange(item, rangeBounds.start, rangeBounds.end) : isItemActiveOn(item, refDateStr)
@@ -2172,7 +2348,18 @@
       const nextCycleEnd = addDaysStr(project.nextResetDate, -1);
       (project.fixedSavings || []).forEach(pot => {
         if (!pot.expired && isItemActiveInRange(pot, project.currentCycleStart, nextCycleEnd)) {
-          pot.accumulated = round2((pot.accumulated || 0) + round2(pot.amount));
+          const inc = round2(pot.amount);
+          pot.accumulated = round2((pot.accumulated || 0) + inc);
+          if (inc > 0) {
+            project.walletLog.unshift({
+              id: uid(),
+              type: 'add',
+              amount: inc,
+              note: `${t('fixedSavingsTile')} · ${pot.name}`,
+              auto: true,
+              createdAt: new Date().toISOString()
+            });
+          }
         }
       });
 
@@ -2496,8 +2683,16 @@
     function switchTab(tabId) {
       state.activeTab = tabId;
       state.notifMenuOpen = false;
+      state.savingsView = null;
       render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
+    }
+
+    function openSavingsView(viewName) {
+      state.savingsView = viewName;
+      state.notifMenuOpen = false;
+      render();
+      window.scrollTo(0, 0);
     }
 
     /**
@@ -2696,14 +2891,128 @@
      * 7B. TAB 2: SAVINGS / RISPARMI (UNIFIED PORTAFOGLIO + RISPARMI PER [NOME])
      * ----------------------------------------------------------------------------
      */
-    function renderSavingsTab(project) {
-      const todayStr = getTodayStr();
-      const walletBal = round2(project.walletBalance || 0);
+    function renderSavingsBackBar() {
+      return `
+        <div>
+          <button type="button" onclick="openSavingsView(null)" class="ios-btn savings-back-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>${escapeHtml(t('tabSavings'))}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSavingsHub(project) {
+      const totalWallet = getWalletTotal(project);
+      const totalDebts = getDebtsTotal(project);
+      const totalFixed = getFixedSavingsTotal(project);
+      const totalFree = getFreeSavingsTotal(project);
+
+      return `
+        <div class="savings-grid">
+          <!-- 1. Portafoglio -->
+          <button type="button" onclick="openSavingsView('wallet')" class="ios-btn savings-tile">
+            <div class="savings-tile-icon icon-bg-blue">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3 7a2 2 0 012-2h12a2 2 0 012 2v1h1a1 1 0 011 1v6a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm16 4h-3a1 1 0 100 2h3v-2z"/>
+              </svg>
+            </div>
+            <div class="savings-tile-title">${escapeHtml(t('walletTitle'))}</div>
+            <div class="savings-tile-amt ${totalWallet < 0 ? 'c-red' : 'c-primary'}">${formatMoney(totalWallet)}</div>
+          </button>
+
+          <!-- 2. Debiti -->
+          <button type="button" onclick="openSavingsView('debts')" class="ios-btn savings-tile">
+            <div class="savings-tile-icon icon-bg-red">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
+              </svg>
+            </div>
+            <div class="savings-tile-title">${escapeHtml(t('debtsTitle'))}</div>
+            <div class="savings-tile-amt ${totalDebts > 0 ? 'c-red' : 'c-sec'}">${formatMoney(totalDebts)}</div>
+          </button>
+
+          <!-- 3. Risparmi fissi -->
+          <button type="button" onclick="openSavingsView('fixed')" class="ios-btn savings-tile">
+            <div class="savings-tile-icon icon-bg-purple">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="savings-tile-title">${escapeHtml(t('fixedSavingsTile'))}</div>
+            <div class="savings-tile-amt c-purple">${formatMoney(totalFixed)}</div>
+          </button>
+
+          <!-- 4. Risparmi liberi -->
+          <button type="button" onclick="openSavingsView('free')" class="ios-btn savings-tile">
+            <div class="savings-tile-icon icon-bg-green">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="savings-tile-title">${escapeHtml(t('freeSavingsTile'))}</div>
+            <div class="savings-tile-amt c-green">${formatMoney(totalFree)}</div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderWalletSubView(project) {
+      const totalWallet = getWalletTotal(project);
       const initialWallet = round2(project.initialWallet || 0);
+      const totalFixed = getFixedSavingsTotal(project);
+      const totalFree = getFreeSavingsTotal(project);
       const walletLog = project.walletLog || [];
+
+      const pills = [];
+      if (initialWallet !== 0) {
+        pills.push(`<span class="badge badge-gray" style="font-size:11px; padding:4px 10px;">${escapeHtml(t('walletInitialTag'))}: ${formatMoney(initialWallet)}</span>`);
+      }
+      if (totalFixed > 0) {
+        pills.push(`<span class="badge badge-blue" style="font-size:11px; padding:4px 10px;">${escapeHtml(t('fixedSavingsTile'))}: ${formatMoney(totalFixed)}</span>`);
+      }
+      if (totalFree > 0) {
+        pills.push(`<span class="badge badge-green" style="font-size:11px; padding:4px 10px;">${escapeHtml(t('freeSavingsTile'))}: ${formatMoney(totalFree)}</span>`);
+      }
+
+      return `
+        ${renderSavingsBackBar()}
+        <div class="card-lg">
+          <h2 class="text-base font-bold mb-1" style="margin:0;">${escapeHtml(t('walletTitle'))}</h2>
+          <p class="text-xs c-sec leading-relaxed mb-3" style="margin-top:4px;">${escapeHtml(t('walletSub'))}</p>
+          <div class="text-3xl font-extrabold ${totalWallet < 0 ? 'c-red' : 'c-primary'} mb-2">${formatMoney(totalWallet)}</div>
+          ${pills.length > 0 ? `<div class="flex flex-wrap gap-1-5 mb-4">${pills.join('')}</div>` : `<div class="mb-4"></div>`}
+          <div class="grid-2 mb-4">
+            <button onclick="openWalletModal('add')" class="ios-btn btn btn-sm btn-blue">+ ${escapeHtml(t('addMoney'))}</button>
+            <button onclick="openWalletModal('withdraw')" class="ios-btn btn btn-sm btn-muted">− ${escapeHtml(t('withdrawMoney'))}</button>
+          </div>
+          <div class="divider-top pt-3">
+            <div class="text-11 font-bold uppercase c-muted mb-2">${escapeHtml(t('walletLogTitle'))}</div>
+            ${walletLog.length === 0 ? `<p class="text-xs c-muted" style="margin:0;">${escapeHtml(t('noWalletLog'))}</p>` : `
+              <div style="max-height:320px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+                ${walletLog.map(item => `
+                  <div class="flex items-center justify-between gap-2 divider-top" style="padding:10px 0;">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold ${item.type === 'add' ? 'c-green' : 'c-red'} truncate">
+                        ${item.type === 'add' ? '+' : '-'}${formatMoney(item.amount)}${item.note ? ` · ${escapeHtml(item.note)}` : ''}
+                      </div>
+                      <div class="text-11 c-muted" style="font-variant-numeric:tabular-nums;">${formatTimestamp(item.createdAt)}</div>
+                    </div>
+                    ${!item.auto ? `<button onclick="deleteWalletItem('${item.id}')" class="c-muted" style="padding:6px;">✕</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDebtsSubView(project) {
       const debts = project.debts || [];
-      const totalDebts = round2(debts.reduce((acc, d) => acc + round2(d.amount || 0), 0));
-      const fixedPots = project.fixedSavings || [];
+      const totalDebts = getDebtsTotal(project);
 
       const debtsItemsHtml = debts.length === 0
         ? `<p class="text-xs c-muted" style="margin:8px 0 0 0;">${escapeHtml(t('noDebts'))}</p>`
@@ -2735,7 +3044,7 @@
                       ${expanded ? escapeHtml(t('hideTransactions')) : `${escapeHtml(t('viewTransactions'))} (${dLog.length})`}
                     </button>
                     ${expanded ? `
-                      <div class="mt-2 divider-top pt-2" style="max-height:180px; overflow-y:auto;">
+                      <div class="mt-2 divider-top pt-2" style="max-height:180px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
                         ${dLog.map(item => `
                           <div class="flex items-center justify-between gap-2 divider-top" style="padding:8px 0;">
                             <div class="min-w-0">
@@ -2755,6 +3064,48 @@
             }).join('')}
           </div>
         `;
+
+      return `
+        ${renderSavingsBackBar()}
+        <div class="card-lg">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('debtsTitle'))}</h2>
+              ${debts.length > 1 ? `
+                <div class="text-xs c-sec mt-1">${escapeHtml(t('debtTotalLabel'))}: <strong class="${totalDebts > 0 ? 'c-red' : 'c-green'}">${formatMoney(totalDebts)}</strong></div>
+              ` : ''}
+            </div>
+            <button type="button" onclick="openAddDebtModal()" class="ios-btn btn btn-xs btn-blue-soft shrink-0">+ ${escapeHtml(t('newDebtBtn'))}</button>
+          </div>
+          ${debtsItemsHtml}
+        </div>
+      `;
+    }
+
+    function renderFixedSavingsSubView(project) {
+      const todayStr = getTodayStr();
+      const fixedPots = project.fixedSavings || [];
+      const totalFixed = getFixedSavingsTotal(project);
+
+      const headerCard = `
+        <div class="card card-pad flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-base font-bold">${escapeHtml(t('fixedSavingsTile'))}</div>
+            <div class="text-xs c-sec mt-1">${escapeHtml(t('debtTotalLabel'))}: <strong class="c-purple">${formatMoney(totalFixed)}</strong></div>
+          </div>
+          <button type="button" onclick="openEditProjectModal()" class="ios-btn btn btn-xs btn-blue-soft shrink-0">+ ${escapeHtml(t('addFixed'))}</button>
+        </div>
+      `;
+
+      if (fixedPots.length === 0) {
+        return `
+          ${renderSavingsBackBar()}
+          ${headerCard}
+          <div class="card-lg text-center">
+            <p class="text-xs c-muted" style="margin:0;">${escapeHtml(t('noFixedSavings'))}</p>
+          </div>
+        `;
+      }
 
       const potsCardsHtml = fixedPots.map(pot => {
         const rangeTxt = formatDateRangeLabel(pot);
@@ -2783,57 +3134,87 @@
       }).join('');
 
       return `
-        <!-- 1. Unified Portafoglio Card -->
-        <div class="card-lg">
-          <h2 class="text-base font-bold mb-1" style="margin:0;">${escapeHtml(t('walletTitle'))}</h2>
-          <p class="text-xs c-sec leading-relaxed mb-3" style="margin-top:4px;">${escapeHtml(t('walletSub'))}</p>
-          <div class="text-3xl font-extrabold ${walletBal < 0 ? 'c-red' : 'c-primary'} mb-2">${formatMoney(walletBal)}</div>
-          ${initialWallet !== 0 ? `
-            <div class="mb-4">
-              <span class="badge badge-gray" style="font-size:11px; padding:4px 10px;">${escapeHtml(t('walletInitialTag'))}: ${formatMoney(initialWallet)}</span>
-            </div>
-          ` : `<div class="mb-4"></div>`}
-          <div class="grid-2 mb-4">
-            <button onclick="openWalletModal('add')" class="ios-btn btn btn-sm btn-blue">+ ${escapeHtml(t('addMoney'))}</button>
-            <button onclick="openWalletModal('withdraw')" class="ios-btn btn btn-sm btn-muted">− ${escapeHtml(t('withdrawMoney'))}</button>
-          </div>
-          <div class="divider-top pt-3">
-            <div class="text-11 font-bold uppercase c-muted mb-2">${escapeHtml(t('walletLogTitle'))}</div>
-            ${walletLog.length === 0 ? `<p class="text-xs c-muted" style="margin:0;">${escapeHtml(t('noWalletLog'))}</p>` : `
-              <div style="max-height:240px; overflow-y:auto;">
-                ${walletLog.map(item => `
-                  <div class="flex items-center justify-between gap-2 divider-top" style="padding:10px 0;">
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold ${item.type === 'add' ? 'c-green' : 'c-red'} truncate">
-                        ${item.type === 'add' ? '+' : '-'}${formatMoney(item.amount)}${item.note ? ` · ${escapeHtml(item.note)}` : ''}
-                      </div>
-                      <div class="text-11 c-muted" style="font-variant-numeric:tabular-nums;">${formatTimestamp(item.createdAt)}</div>
-                    </div>
-                    ${!item.auto ? `<button onclick="deleteWalletItem('${item.id}')" class="c-muted" style="padding:6px;">✕</button>` : ''}
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-        </div>
+        ${renderSavingsBackBar()}
+        ${headerCard}
+        ${potsCardsHtml}
+      `;
+    }
 
-        <!-- 2. Debiti Card (Multiple Named Debts) -->
+    function renderFreeSavingsSubView(project) {
+      const items = project.freeSavingsItems || [];
+      const totalFree = getFreeSavingsTotal(project);
+
+      const itemsHtml = items.length === 0
+        ? `<p class="text-xs c-muted" style="margin:8px 0 0 0;">${escapeHtml(t('noFreeSavings'))}</p>`
+        : `
+          <div class="stack-3 mt-3">
+            ${items.map(item => {
+              const bal = round2(item.amount || 0);
+              const fLog = item.log || [];
+              const expanded = !!(state.expandedFreeIds && state.expandedFreeIds[item.id]);
+              return `
+                <div class="sub-box">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-base font-bold truncate">${escapeHtml(item.name)}</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="openEditFreeSavingNameModal('${item.id}')" aria-label="${escapeHtml(t('editFreeSavingTitle'))}" class="c-blue font-bold text-xs" style="padding:4px 6px;">✎</button>
+                      <button type="button" onclick="triggerDeleteFreeSaving('${item.id}')" aria-label="${escapeHtml(t('delete'))}" class="c-muted text-xs" style="padding:4px 6px;">✕</button>
+                    </div>
+                  </div>
+                  <div class="text-2xl font-extrabold c-green mt-1 mb-3">${formatMoney(bal)}</div>
+                  <div class="grid-2">
+                    <button type="button" onclick="openFreeSavingTransactionModal('${item.id}', 'add')" class="ios-btn btn btn-sm btn-blue">+ ${escapeHtml(t('addMoney'))}</button>
+                    <button type="button" onclick="openFreeSavingTransactionModal('${item.id}', 'withdraw')" class="ios-btn btn btn-sm btn-outline">− ${escapeHtml(t('withdrawMoney'))}</button>
+                  </div>
+                  ${fLog.length > 0 ? `
+                    <button type="button" onclick="toggleFreeSavingLog('${item.id}')" class="mt-3 text-xs font-bold c-blue">
+                      ${expanded ? escapeHtml(t('hideTransactions')) : `${escapeHtml(t('viewTransactions'))} (${fLog.length})`}
+                    </button>
+                    ${expanded ? `
+                      <div class="mt-2 divider-top pt-2" style="max-height:180px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+                        ${fLog.map(entry => `
+                          <div class="flex items-center justify-between gap-2 divider-top" style="padding:8px 0;">
+                            <div class="min-w-0">
+                              <div class="text-xs font-bold ${entry.type === 'add' ? 'c-green' : 'c-red'} truncate">
+                                ${entry.type === 'add' ? '+' : '-'}${formatMoney(entry.amount)}${entry.note ? ` · ${escapeHtml(entry.note)}` : ''}
+                              </div>
+                              <div class="text-10 c-muted" style="font-variant-numeric:tabular-nums;">${formatTimestamp(entry.createdAt)}</div>
+                            </div>
+                            <button type="button" onclick="deleteFreeSavingLogItem('${item.id}', '${entry.id}')" class="c-muted text-xs" style="padding:4px;">✕</button>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+      return `
+        ${renderSavingsBackBar()}
         <div class="card-lg">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('debtsTitle'))}</h2>
-              ${debts.length > 1 ? `
-                <div class="text-xs c-sec mt-1">${escapeHtml(t('debtTotalLabel'))}: <strong class="${totalDebts > 0 ? 'c-red' : 'c-green'}">${formatMoney(totalDebts)}</strong></div>
+              <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('freeSavingsTile'))}</h2>
+              ${items.length > 1 ? `
+                <div class="text-xs c-sec mt-1">${escapeHtml(t('debtTotalLabel'))}: <strong class="c-green">${formatMoney(totalFree)}</strong></div>
               ` : ''}
             </div>
-            <button type="button" onclick="openAddDebtModal()" class="ios-btn btn btn-xs btn-blue-soft shrink-0">+ ${escapeHtml(t('newDebtBtn'))}</button>
+            <button type="button" onclick="openAddFreeSavingModal()" class="ios-btn btn btn-xs btn-blue-soft shrink-0">+ ${escapeHtml(t('newFreeSavingBtn'))}</button>
           </div>
-          ${debtsItemsHtml}
+          ${itemsHtml}
         </div>
-
-        <!-- 3. Individual Savings Pots: Risparmi per [Nome] -->
-        ${potsCardsHtml}
       `;
+    }
+
+    function renderSavingsTab(project) {
+      if (state.savingsView === 'wallet') return renderWalletSubView(project);
+      if (state.savingsView === 'debts') return renderDebtsSubView(project);
+      if (state.savingsView === 'fixed') return renderFixedSavingsSubView(project);
+      if (state.savingsView === 'free') return renderFreeSavingsSubView(project);
+      return renderSavingsHub(project);
     }
 
     /**
@@ -3479,8 +3860,8 @@
       openModal(`
         <form id="pot-tx-form" class="p-6 stack-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(title)}</h3>
-            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+            <h3 class="text-lg font-bold truncate" style="margin:0; padding-right:8px;">${escapeHtml(title)}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg shrink-0" style="padding:4px;">✕</button>
           </div>
           <div class="text-sm c-sec">${escapeHtml(t('accumulated'))}: <strong class="c-purple">${formatMoney(pot.accumulated)}</strong></div>
           <div>
@@ -3495,15 +3876,244 @@
         e.preventDefault();
         const amount = parseAmount(document.getElementById('pot-tx-amount').value);
         if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        project.walletLog = project.walletLog || [];
+
         if (isAdd) {
           pot.accumulated = round2((pot.accumulated || 0) + amount);
+          project.walletLog.unshift({
+            id: uid(),
+            type: 'add',
+            amount,
+            note: `${t('fixedSavingsTile')} · ${pot.name}`,
+            auto: true,
+            createdAt: new Date().toISOString()
+          });
         } else {
-          pot.accumulated = round2(Math.max(0, (pot.accumulated || 0) - amount));
+          const currentBal = round2(pot.accumulated || 0);
+          if (currentBal <= 0) {
+            showToast(t('toastNothingToWithdraw'), 'info');
+            return;
+          }
+          const applied = round2(Math.min(currentBal, amount));
+          pot.accumulated = round2(currentBal - applied);
+          project.walletLog.unshift({
+            id: uid(),
+            type: 'withdraw',
+            amount: applied,
+            note: `${t('fixedSavingsTile')} · ${pot.name}`,
+            auto: true,
+            createdAt: new Date().toISOString()
+          });
           if (pot.expired && pot.accumulated <= 0) {
             project.fixedSavings = project.fixedSavings.filter(p => p.id !== potId);
           }
         }
         saveState(); closeModal(); showToast(t('toastSaved'), 'success'); render();
+      });
+    }
+
+    function toggleFreeSavingLog(itemId) {
+      state.expandedFreeIds = state.expandedFreeIds || {};
+      state.expandedFreeIds[itemId] = !state.expandedFreeIds[itemId];
+      render();
+    }
+
+    function openAddFreeSavingModal() {
+      openModal(`
+        <form id="new-free-form" class="p-6 stack-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(t('newFreeSavingTitle'))}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('freeSavingNameLabel'))} *</label>
+            <input type="text" id="nf-name" required autofocus placeholder="${escapeHtml(t('freeSavingNamePlaceholder'))}" class="input" />
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency})</label>
+            <input type="text" inputmode="decimal" id="nf-amount" placeholder="0,00" class="input font-extrabold text-xl" />
+          </div>
+          <button type="submit" class="ios-btn btn btn-blue w-full">${escapeHtml(t('save'))}</button>
+        </form>
+      `);
+
+      document.getElementById('new-free-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('nf-name').value.trim();
+        const rawAmt = document.getElementById('nf-amount').value.trim();
+        const amount = rawAmt === '' ? 0 : parseAmount(rawAmt);
+        if (!name) { showToast(t('toastFreeNameRequired'), 'error'); return; }
+        if (isNaN(amount) || amount < 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+
+        const project = getActiveProject();
+        project.freeSavingsItems = project.freeSavingsItems || [];
+        project.walletLog = project.walletLog || [];
+
+        const now = new Date().toISOString();
+        const initialLog = [];
+        if (amount > 0) {
+          const logId = uid();
+          initialLog.push({ id: logId, type: 'add', amount, note: '', createdAt: now });
+          project.walletLog.unshift({
+            id: uid(),
+            refLogId: logId,
+            type: 'add',
+            amount,
+            note: `${t('freeSavingsTile')} · ${name}`,
+            auto: true,
+            createdAt: now
+          });
+        }
+
+        project.freeSavingsItems.push({ id: uid(), name, amount, log: initialLog });
+        saveState(); closeModal(); showToast(t('toastSaved'), 'success'); render();
+      });
+    }
+
+    function openEditFreeSavingNameModal(itemId) {
+      const project = getActiveProject();
+      const item = (project.freeSavingsItems || []).find(i => i.id === itemId);
+      if (!item) return;
+
+      openModal(`
+        <form id="edit-free-name-form" class="p-6 stack-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(t('editFreeSavingTitle'))}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('freeSavingNameLabel'))} *</label>
+            <input type="text" id="efn-name" required autofocus value="${escapeHtml(item.name)}" class="input" />
+          </div>
+          <button type="submit" class="ios-btn btn btn-blue w-full">${escapeHtml(t('save'))}</button>
+        </form>
+      `);
+
+      document.getElementById('edit-free-name-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('efn-name').value.trim();
+        if (!name) { showToast(t('toastFreeNameRequired'), 'error'); return; }
+        item.name = name;
+        saveState(); closeModal(); showToast(t('toastSaved'), 'success'); render();
+      });
+    }
+
+    function triggerDeleteFreeSaving(itemId) {
+      const project = getActiveProject();
+      const item = (project.freeSavingsItems || []).find(i => i.id === itemId);
+      if (!item) return;
+      openConfirmDialog({
+        title: t('confirmDeleteFreeTitle'),
+        body: t('confirmDeleteFreeBody'),
+        confirmText: t('delete'),
+        destructive: true,
+        onConfirm: () => {
+          const bal = round2(item.amount || 0);
+          project.freeSavingsItems = (project.freeSavingsItems || []).filter(i => i.id !== itemId);
+          if (bal > 0) {
+            project.walletLog = project.walletLog || [];
+            project.walletLog.unshift({
+              id: uid(),
+              type: 'withdraw',
+              amount: bal,
+              note: `${t('freeSavingsTile')} · ${item.name} (${t('deletedTag')})`,
+              auto: true,
+              createdAt: new Date().toISOString()
+            });
+          }
+          saveState(); render();
+        }
+      });
+    }
+
+    function openFreeSavingTransactionModal(itemId, mode) {
+      const project = getActiveProject();
+      const item = (project.freeSavingsItems || []).find(i => i.id === itemId);
+      if (!item) return;
+      const isAdd = mode === 'add';
+
+      openModal(`
+        <form id="free-tx-form" class="p-6 stack-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold truncate" style="margin:0; padding-right:8px;">${escapeHtml(isAdd ? t('addMoney') : t('withdrawMoney'))} · ${escapeHtml(item.name)}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg shrink-0" style="padding:4px;">✕</button>
+          </div>
+          <div class="text-sm c-sec">${escapeHtml(t('accumulated'))}: <strong class="c-green">${formatMoney(item.amount)}</strong></div>
+          <div>
+            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency}) *</label>
+            <input type="text" inputmode="decimal" id="ftx-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('noteLabel'))}</label>
+            <input type="text" id="ftx-note" placeholder="..." class="input" />
+          </div>
+          <button type="submit" class="ios-btn btn w-full ${isAdd ? 'btn-blue' : 'btn-red'}">${escapeHtml(t('save'))}</button>
+        </form>
+      `);
+
+      document.getElementById('free-tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseAmount(document.getElementById('ftx-amount').value);
+        if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        const note = document.getElementById('ftx-note').value.trim();
+        item.log = item.log || [];
+        project.walletLog = project.walletLog || [];
+        const now = new Date().toISOString();
+        const logId = uid();
+
+        if (isAdd) {
+          item.amount = round2((item.amount || 0) + amount);
+          item.log.unshift({ id: logId, type: 'add', amount, note, createdAt: now });
+          project.walletLog.unshift({
+            id: uid(),
+            refLogId: logId,
+            type: 'add',
+            amount,
+            note: note ? `${t('freeSavingsTile')} · ${item.name} (${note})` : `${t('freeSavingsTile')} · ${item.name}`,
+            auto: true,
+            createdAt: now
+          });
+        } else {
+          const currentBal = round2(item.amount || 0);
+          if (currentBal <= 0) {
+            showToast(t('toastNothingToWithdraw'), 'info');
+            return;
+          }
+          const applied = round2(Math.min(currentBal, amount));
+          item.amount = round2(currentBal - applied);
+          item.log.unshift({ id: logId, type: 'withdraw', amount: applied, note, createdAt: now });
+          project.walletLog.unshift({
+            id: uid(),
+            refLogId: logId,
+            type: 'withdraw',
+            amount: applied,
+            note: note ? `${t('freeSavingsTile')} · ${item.name} (${note})` : `${t('freeSavingsTile')} · ${item.name}`,
+            auto: true,
+            createdAt: now
+          });
+        }
+        saveState(); closeModal(); render();
+      });
+    }
+
+    function deleteFreeSavingLogItem(itemId, logId) {
+      const project = getActiveProject();
+      const item = (project.freeSavingsItems || []).find(i => i.id === itemId);
+      if (!item) return;
+      const entry = (item.log || []).find(e => e.id === logId);
+      if (!entry) return;
+
+      openConfirmDialog({
+        title: t('confirmDeleteTxTitle'),
+        body: t('confirmDeleteTxBody'),
+        confirmText: t('delete'),
+        destructive: true,
+        onConfirm: () => {
+          item.amount = round2(Math.max(0, (item.amount || 0) + (entry.type === 'add' ? -entry.amount : entry.amount)));
+          item.log = (item.log || []).filter(e => e.id !== logId);
+          project.walletLog = (project.walletLog || []).filter(w => w.refLogId !== logId);
+          saveState(); render();
+        }
       });
     }
 
@@ -3543,7 +4153,7 @@
         : '';
 
       return `
-        <div class="${isFullPage ? 'safe-top safe-bottom p-4' : 'p-6'}">
+        <div class="${isFullPage ? 'page-form-wrap' : 'p-6'}">
           <div class="flex items-center justify-between mb-5">
             <h2 class="text-xl font-extrabold" style="margin:0;">${escapeHtml(isEdit ? t('editProject') : t('createProject'))}</h2>
             ${!isFullPage ? `<button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>` : ''}
@@ -3974,6 +4584,7 @@
             walletBalance: initialWallet,
             walletLog: [],
             debts: formDebts,
+            freeSavingsItems: [],
             resetDay,
             currentCycleStart: todayStr,
             nextResetDate: computeNextResetDate(todayStr, resetDay),
@@ -3983,6 +4594,18 @@
             transactions: [],
             history: []
           };
+          (newProj.fixedSavings || []).forEach(pot => {
+            if (round2(pot.accumulated || 0) > 0) {
+              newProj.walletLog.unshift({
+                id: uid(),
+                type: 'add',
+                amount: round2(pot.accumulated),
+                note: `${t('fixedSavingsTile')} · ${pot.name}`,
+                auto: true,
+                createdAt: new Date().toISOString()
+              });
+            }
+          });
           state.projects.push(newProj);
           state.activeProjectId = newProj.id;
         }
@@ -4100,11 +4723,14 @@
             fixedExpanded: false,
             expandedHistoryIds: {},
       expandedDebtIds: {},
+      expandedFreeIds: {},
+      savingsView: null,
             historyChartMode: 'monthly',
             historyChartMetric: 'expenses',
             historyChartYear: 'all',
             selectedChartKey: null,
             notifMenuOpen: false,
+            savingsView: null,
             notifications: [],
             notificationLog: {}
           };
@@ -4117,6 +4743,7 @@
     function switchProject(projectId) {
       state.activeProjectId = projectId;
       state.selectedChartKey = null;
+      state.savingsView = null;
       saveState(); closeModal(); checkAutomaticRollovers(); render();
     }
 
