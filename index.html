@@ -1,0 +1,3533 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MyBudget" />
+  <meta name="theme-color" content="#F2F2F7" id="theme-color-meta" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>MyBudget</title>
+
+  <style>
+    /* =========================================================================
+       100% OFFLINE NATIVE CSS (ZERO EXTERNAL CDN DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+
+      --bg: #F2F2F7;
+      --bg-header: rgba(242, 242, 247, 0.88);
+      --card: #FFFFFF;
+      --card-nav: rgba(255, 255, 255, 0.92);
+      --elevated: #F2F2F7;
+      --subtle-bg: #F9FAFB;
+      --border: rgba(0, 0, 0, 0.08);
+      --divider: rgba(0, 0, 0, 0.06);
+
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+
+      --blue: #007AFF;
+      --blue-soft: rgba(0, 122, 255, 0.12);
+      --green: #34C759;
+      --green-text: #059669;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --red: #FF3B30;
+      --red-soft: rgba(255, 59, 48, 0.12);
+      --orange: #FF9500;
+      --purple: #AF52DE;
+      --amber-bg: #FFFBEB;
+      --amber-border: rgba(245, 158, 11, 0.45);
+      --amber-text: #B45309;
+      --amber-badge: #FEF3C7;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    html.dark {
+      --bg: #000000;
+      --bg-header: rgba(0, 0, 0, 0.85);
+      --card: #1C1C1E;
+      --card-nav: rgba(28, 28, 30, 0.92);
+      --elevated: #2C2C2E;
+      --subtle-bg: #141416;
+      --border: rgba(255, 255, 255, 0.10);
+      --divider: rgba(255, 255, 255, 0.08);
+
+      --text: #FFFFFF;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6E6E73;
+
+      --green-text: #34D399;
+      --amber-bg: rgba(120, 53, 15, 0.35);
+      --amber-border: rgba(217, 119, 6, 0.5);
+      --amber-text: #FCD34D;
+      --amber-badge: rgba(180, 83, 9, 0.45);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 16px !important;
+      color: var(--text);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    ::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
+
+    .safe-top { padding-top: calc(var(--sat) + 12px); }
+    .safe-bottom { padding-bottom: calc(var(--sab) + 8px); }
+    .pb-nav { padding-bottom: calc(var(--sab) + 88px); }
+
+    #app {
+      max-width: 512px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .anim-slide-up { animation: slideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-fade-in { animation: fadeIn 0.2s ease forwards; }
+
+    .ios-btn { transition: transform 0.12s ease, opacity 0.12s ease; }
+    .ios-btn:active { transform: scale(0.97); opacity: 0.85; }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      top: calc(var(--sat) + 12px);
+      left: 16px;
+      right: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: opacity 0.25s ease;
+    }
+    .toast-info { background: #1C1C1E; color: #FFFFFF; }
+    html.dark .toast-info { background: #F2F2F7; color: #111827; }
+    .toast-success { background: #059669; color: #FFFFFF; }
+    .toast-warning { background: #D97706; color: #FFFFFF; }
+    .toast-error { background: #DC2626; color: #FFFFFF; }
+
+    /* Modal */
+    #modal-root { position: fixed; inset: 0; z-index: 100; }
+    #modal-root.hidden { display: none; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 512px;
+      background: var(--card);
+      border-radius: 24px 24px 0 0;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
+    }
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+
+    /* Header & Bottom Nav */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .header-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--card-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+    }
+    .bottom-nav-inner {
+      max-width: 512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding-top: 8px;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+      gap: 2px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .nav-item.active { color: var(--blue); }
+
+    /* Main Content & Cards */
+    .main-content {
+      padding: 12px 16px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-lg {
+      background: var(--card);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .card-pad { padding: 14px 16px; }
+    .sub-box {
+      background: var(--elevated);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .form-section-box {
+      background: var(--subtle-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    /* Typography & Layout helpers */
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-all { word-break: break-all; }
+    .select-text { user-select: text; -webkit-user-select: text; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 > * { min-width: 0; }
+    .gap-1 { gap: 4px; }
+    .gap-1-5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+
+    .stack-2 > * + * { margin-top: 8px; }
+    .stack-3 > * + * { margin-top: 12px; }
+    .stack-4 > * + * { margin-top: 16px; }
+    .stack-5 > * + * { margin-top: 20px; }
+
+    .p-4 { padding: 16px; }
+    .p-6 { padding: 24px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-5 { margin-bottom: 20px; }
+    .pl-4 { padding-left: 16px; }
+    .pt-2 { padding-top: 8px; }
+    .pt-3 { padding-top: 12px; }
+
+    .text-xs { font-size: 12px; }
+    .text-11 { font-size: 11px; }
+    .text-10 { font-size: 10px; }
+    .text-sm { font-size: 14px; }
+    .text-15 { font-size: 15px; }
+    .text-base { font-size: 16px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 20px; }
+    .text-2xl { font-size: 24px; }
+    .text-3xl { font-size: 30px; }
+    .text-4xl { font-size: 36px; }
+
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .uppercase { text-transform: uppercase; letter-spacing: 0.05em; }
+    .leading-relaxed { line-height: 1.5; }
+    .line-through { text-decoration: line-through; }
+
+    .c-text { color: var(--text); }
+    .c-sec { color: var(--text-secondary); }
+    .c-muted { color: var(--text-muted); }
+    .c-blue { color: var(--blue); }
+    .c-green { color: var(--green-text); }
+    .c-red { color: var(--red); }
+    .c-purple { color: var(--purple); }
+    .c-amber { color: var(--amber-text); }
+
+    .divider-top { border-top: 1px solid var(--divider); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+    }
+    .btn-sm { padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+    .btn-xs { padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+    .btn-blue { background: var(--blue); color: #FFFFFF; }
+    .btn-red { background: var(--red); color: #FFFFFF; }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-purple { background: var(--purple); color: #FFFFFF; }
+    .btn-muted { background: var(--elevated); color: var(--text); }
+    .btn-blue-soft { background: var(--blue-soft); color: var(--blue); }
+    .btn-red-soft { background: var(--red-soft); color: var(--red); }
+    .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+    .btn-menu {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--elevated);
+    }
+
+    /* Inputs */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      outline: none;
+      color: var(--text);
+    }
+    .input-card {
+      background: var(--card);
+    }
+    .input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px var(--blue-soft);
+    }
+    .input-sm {
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 14px !important;
+    }
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+    .date-row-label {
+      width: 72px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .input-date {
+      display: block;
+      flex: 1 1 0%;
+      width: 100%;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      padding: 8px 12px;
+      border-radius: 12px;
+      min-height: 42px;
+      line-height: 1.3;
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: var(--card);
+      overflow: hidden;
+    }
+
+    /* Badges & Dots */
+    .dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; display: inline-block; }
+    .dot-red { background: var(--red); }
+    .dot-purple { background: var(--purple); }
+    .dot-gray { background: var(--text-muted); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-gray { background: var(--elevated); color: var(--text-secondary); }
+    .badge-green { background: var(--green-soft); color: var(--green-text); }
+    .badge-amber { background: var(--amber-badge); color: var(--amber-text); }
+
+    /* Expiry Banner */
+    .expiry-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Radio destination pills */
+    .radio-pill input { display: none; }
+    .radio-pill-box {
+      padding: 12px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .radio-pill input:checked + .radio-pill-box {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    /* Onboarding */
+    .onboarding-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 24px;
+    }
+    .logo-box {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px auto;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #007AFF, #5856D6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 122, 255, 0.3);
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 800;
+    }
+    .lang-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--card);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Movements row */
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-top: 1px solid var(--divider);
+      cursor: pointer;
+    }
+    .tx-row:active { background: var(--elevated); }
+
+    /* Segmented control & Chips */
+    .segmented {
+      display: inline-flex;
+      background: var(--elevated);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--elevated);
+      color: var(--text-secondary);
+    }
+    .chip.active { background: var(--blue); color: #FFFFFF; }
+
+    /* Histogram */
+    .chart-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .chart-row { display: flex; align-items: flex-end; gap: 12px; min-width: max-content; padding: 14px 4px 0 4px; height: 170px; }
+    .chart-row-net { display: flex; align-items: center; gap: 12px; min-width: max-content; padding: 0 4px; height: 185px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; width: 48px; flex-shrink: 0; }
+    .bar-stack {
+      width: 32px;
+      border-radius: 10px 10px 2px 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .bar-selected { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .bar-current { border: 2px dashed var(--blue); }
+    .net-half-top { width: 100%; height: 64px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+    .net-half-bot { width: 100%; height: 64px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
+    .net-axis { width: 100%; height: 1px; background: var(--border); }
+
+
+    /* iOS Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background: #D1D5DB;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+    }
+    html.dark .ios-slider {
+      background: #3A3A3C;
+    }
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 2px;
+      top: 2px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+    .ios-switch input:checked + .ios-slider {
+      background: var(--green);
+    }
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(20px);
+    }
+
+    .chevron { transition: transform 0.2s ease; }
+    .chevron.open { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+
+  <div id="toast-container"></div>
+  <div id="app"></div>
+  <div id="modal-root" class="hidden"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. SERVICE WORKER REGISTRATION (100% OFFLINE SUPPORT)
+     * ============================================================================
+     */
+    let swStatus = 'checking';
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then(() => { swStatus = 'ready'; })
+          .catch(() => { swStatus = 'unavailable'; });
+      });
+    } else {
+      swStatus = 'local';
+    }
+
+    /**
+     * ============================================================================
+     * 2. INTERNATIONALIZATION (i18n) DICTIONARY
+     * ============================================================================
+     */
+    const I18N = {
+      it: {
+        appTitle: 'MyBudget',
+        tabBudget: 'Progetto',
+        tabSavings: 'Risparmi',
+        tabHistory: 'Storico',
+        startingAmount: 'Somma di partenza',
+        fixedExpenses: 'Spese fisse',
+        fixedOutflows: 'Da pagare',
+        fixedSavings: 'Da mettere da parte',
+        availableBalance: 'Somma disponibile',
+        addExpense: 'Spesa',
+        addIncome: 'Entrata',
+        movementsTitle: 'Movimenti del mese',
+        noMovements: 'Nessun movimento questo mese',
+        noMovementsSub: 'Tocca "- Spesa" o "+ Entrata" per iniziare.',
+        daysLeft: 'gg al rinnovo',
+        dayLeft: 'g al rinnovo',
+        todayReset: 'Rinnovo oggi',
+        accumulated: 'Accumulati',
+        perMonth: '/mese',
+        addFixed: 'Aggiungi',
+        noFixedItems: 'Nessuna spesa fissa impostata',
+        dateFromOpt: 'Dal (opz.)',
+        dateToOpt: 'Al (opz.)',
+        dateRangeInvalid: 'La data di fine non può essere precedente a quella di inizio',
+        validFrom: 'Dal',
+        validUntil: 'Fino al',
+        scheduledBadge: 'Programmata',
+        completedBadge: 'Completato',
+        expiringBannerTitle: 'In scadenza entro 2 giorni',
+        expiresToday: 'Scade oggi',
+        expiresTomorrow: 'Scade domani',
+        expiresIn2Days: 'Scade tra 2 giorni',
+        expiredRemovedToast: 'Spesa scaduta rimossa: {name}',
+        expiredSavingToast: 'Piano accumulo completato: {name}',
+        dismiss: 'Chiudi',
+        createProject: 'Nuovo Progetto',
+        editProject: 'Modifica Progetto',
+        projectName: 'Nome del progetto',
+        projectNamePlaceholder: 'Es. Budget Personale',
+        monthlyBudgetLabel: 'Somma di partenza mensile',
+        resetDayLabel: 'Giorno di rinnovo mensile (1–31)',
+        resetDayHint: 'Ogni mese in questo giorno il ciclo si chiude e riparte da capo.',
+        fixedOutflowsSection: 'Spese fisse da pagare (mensili)',
+        fixedOutflowsHint: 'Si sottraggono ogni mese. Le date di validità sono facoltative: scaduta la data finale, la spesa sparisce.',
+        fixedSavingsSection: 'Da mettere da parte (accumulo mensile)',
+        fixedSavingsHint: 'Si accumulano ogni mese. Con data finale, l\'addebito si ferma alla scadenza mantenendo i soldi accumulati.',
+        itemNamePlaceholder: 'Descrizione (es. Affitto)',
+        potNamePlaceholder: 'Obiettivo (es. Palestra)',
+        amountPlaceholder: 'Importo',
+        saveProject: 'Salva Progetto',
+        createProjectBtn: 'Crea Progetto',
+        cancel: 'Annulla',
+        save: 'Salva',
+        delete: 'Elimina',
+        confirm: 'Conferma',
+        updateItem: 'Aggiorna',
+        newExpenseTitle: 'Aggiungi Spesa',
+        newIncomeTitle: 'Aggiungi Entrata',
+        editMovementTitle: 'Modifica Movimento',
+        amountLabel: 'Importo',
+        noteLabel: 'Descrizione (facoltativa)',
+        notePlaceholderExpense: 'Es. Cornetto, Caffè...',
+        notePlaceholderIncome: 'Es. Rimborso, Bonus...',
+        destinationLabel: 'Dove vuoi aggiungere questi soldi?',
+        destBudget: 'Budget del mese',
+        destFreeSavings: 'Risparmi liberi',
+        monthlySavingsTitle: 'Risparmi del mese',
+        monthlySavingsSub: 'Aggiornati in automatico alla chiusura di ogni mese (+ avanzo o - debito).',
+        autoBadge: 'Automatico',
+        freeSavingsTitle: 'Risparmi liberi',
+        freeSavingsSub: 'Salvadanaio manuale per somme aggiunte o prelevate liberamente.',
+        addMoney: 'Aggiungi',
+        withdrawMoney: 'Preleva',
+        freeSavingsLog: 'Movimenti risparmi liberi',
+        noFreeSavingsLog: 'Nessun movimento nei risparmi liberi',
+        fixedPotsTitle: 'Accantonamenti fissi',
+        fixedPotsSub: 'Crescono automaticamente ogni mese alla chiusura del ciclo.',
+        noFixedPots: 'Nessun accantonamento fisso configurato',
+        useWithdraw: 'Preleva / Usa',
+        withdrawPotTitle: 'Preleva da accantonamento',
+        historyTitle: 'Storico Mesi Chiusi',
+        chartTitle: 'Andamento Spese',
+        chartMonthly: 'Mensile',
+        chartYearly: 'Annuale',
+        chartAllYears: 'Tutti gli anni',
+        metricExpenses: 'Spese totali',
+        metricVariable: 'Variabili',
+        metricNet: 'Netto (+/-)',
+        currentMonthTag: 'In corso',
+        legendFixed: 'Fisse',
+        legendVariable: 'Variabili',
+        legendSurplus: 'Avanzo',
+        legendDeficit: 'Deficit',
+        chartNoData: 'Nessun dato da visualizzare per questo filtro.',
+        noHistory: 'Nessun mese archiviato',
+        noHistorySub: 'Quando un ciclo mensile si chiude, il riepilogo apparirà qui.',
+        netResult: 'Risultato finale',
+        transferredToSavings: 'Trasferito ai Risparmi del mese',
+        deductedFromSavings: 'Sottratto dai Risparmi del mese',
+        variableExpenses: 'Spese variabili',
+        extraIncome: 'Entrate extra',
+        viewTransactions: 'Vedi movimenti',
+        hideTransactions: 'Nascondi movimenti',
+        settingsTitle: 'Impostazioni',
+        projectsSection: 'Progetti',
+        switchProject: 'Cambia progetto',
+        newProjectAction: 'Crea nuovo progetto',
+        closeMonthManual: 'Chiudi mese manualmente',
+        deleteProject: 'Elimina progetto attuale',
+        preferencesSection: 'Preferenze',
+        languageLabel: 'Lingua',
+        currencyLabel: 'Valuta',
+        themeLabel: 'Tema',
+        themeLight: 'Chiaro',
+        themeDark: 'Scuro',
+        notifOnboardTitle: 'Consenti di ricevere le notifiche',
+        notifOnboardBody: 'MyBudget funziona completamente offline e tutti i tuoi dati restano salvati solo sul tuo dispositivo. La connessione internet è necessaria esclusivamente per ricevere eventuali notifiche di scadenza degli eventi che scegli di attivare.',
+        notifOnboardHint: 'Potrai disattivare o riattivare le notifiche in qualsiasi momento dalle Impostazioni.',
+        notifOnboardAllow: 'Consenti notifiche',
+        notifOnboardSkip: 'Non ora',
+        enableNotifItem: 'Attiva notifica (2 gg prima)',
+        notifDisabledToast: 'Notifiche disattivate',
+        resetAppBtn: 'Reinizializza MyBudget',
+        confirmResetAppTitle: 'Reinizializzare MyBudget?',
+        confirmResetAppBody: 'Tutti i progetti, i movimenti, i risparmi e le preferenze verranno cancellati e l\'app ripartirà da zero.',
+        notifLabel: 'Notifiche scadenze',
+        notifActive: 'Attive ✓',
+        notifEnable: 'Attiva',
+        notifBlocked: 'Bloccate (Impostazioni iPhone)',
+        notifUnsupported: 'Solo da schermata Home',
+        notifEnabledToast: 'Notifiche automatiche attivate',
+        notifDeniedToast: 'Permesso notifiche negato su iPhone',
+        notifBodySingle: '"{name}" ({project}) scade il {date}.',
+        autoAlertActive: 'Avviso automatico 2 gg prima',
+        offlineLabel: 'Modalità offline',
+        offlineReady: 'Attiva ✓',
+        offlineLocal: 'Locale',
+        confirmCloseMonthTitle: 'Chiudere il mese ora?',
+        confirmCloseMonthBody: 'Il saldo residuo attuale verrà trasferito nei Risparmi del mese, gli accantonamenti fissi attivi aumenteranno e inizierà un nuovo ciclo.',
+        confirmDeleteProjectTitle: 'Eliminare il progetto?',
+        confirmDeleteProjectBody: 'Tutti i dati, risparmi e storico di questo progetto verranno rimossi definitivamente.',
+        confirmDeleteTxTitle: 'Eliminare questo movimento?',
+        confirmDeleteTxBody: 'Il saldo verrà ricalcolato automaticamente.',
+        toastMonthClosed: 'Mese chiuso: {amount} nei Risparmi del mese',
+        toastSaved: 'Salvato',
+        toastInvalidAmount: 'Inserisci un importo valido maggiore di 0',
+        toastNameRequired: 'Inserisci il nome del progetto',
+        monthsShort: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic']
+      },
+      en: {
+        appTitle: 'MyBudget',
+        tabBudget: 'Project',
+        tabSavings: 'Savings',
+        tabHistory: 'History',
+        startingAmount: 'Starting amount',
+        fixedExpenses: 'Fixed expenses',
+        fixedOutflows: 'To pay',
+        fixedSavings: 'Set aside',
+        availableBalance: 'Available balance',
+        addExpense: 'Expense',
+        addIncome: 'Income',
+        movementsTitle: 'Monthly movements',
+        noMovements: 'No movements this month',
+        noMovementsSub: 'Tap "- Expense" or "+ Income" to get started.',
+        daysLeft: 'days left',
+        dayLeft: 'day left',
+        todayReset: 'Resets today',
+        accumulated: 'Saved',
+        perMonth: '/mo',
+        addFixed: 'Add',
+        noFixedItems: 'No fixed expenses set',
+        dateFromOpt: 'From (opt.)',
+        dateToOpt: 'Until (opt.)',
+        dateRangeInvalid: 'End date cannot be earlier than start date',
+        validFrom: 'From',
+        validUntil: 'Until',
+        scheduledBadge: 'Scheduled',
+        completedBadge: 'Completed',
+        expiringBannerTitle: 'Expiring within 2 days',
+        expiresToday: 'Expires today',
+        expiresTomorrow: 'Expires tomorrow',
+        expiresIn2Days: 'Expires in 2 days',
+        expiredRemovedToast: 'Expired expense removed: {name}',
+        expiredSavingToast: 'Savings plan completed: {name}',
+        dismiss: 'Dismiss',
+        createProject: 'New Project',
+        editProject: 'Edit Project',
+        projectName: 'Project name',
+        projectNamePlaceholder: 'e.g. Personal Budget',
+        monthlyBudgetLabel: 'Monthly starting amount',
+        resetDayLabel: 'Monthly reset day (1–31)',
+        resetDayHint: 'Every month on this day the cycle closes and starts fresh.',
+        fixedOutflowsSection: 'Fixed outflows (monthly)',
+        fixedOutflowsHint: 'Subtracted each month. Validity dates are optional: once expired, the item is removed automatically.',
+        fixedSavingsSection: 'Fixed savings pots (monthly)',
+        fixedSavingsHint: 'Accumulated monthly. With an end date, deductions stop while keeping accumulated savings.',
+        itemNamePlaceholder: 'Name (e.g. Rent)',
+        potNamePlaceholder: 'Goal (e.g. Gym)',
+        amountPlaceholder: 'Amount',
+        saveProject: 'Save Project',
+        createProjectBtn: 'Create Project',
+        cancel: 'Cancel',
+        save: 'Save',
+        delete: 'Delete',
+        confirm: 'Confirm',
+        updateItem: 'Update',
+        newExpenseTitle: 'Add Expense',
+        newIncomeTitle: 'Add Extra Income',
+        editMovementTitle: 'Edit Movement',
+        amountLabel: 'Amount',
+        noteLabel: 'Description (optional)',
+        notePlaceholderExpense: 'e.g. Coffee, Lunch...',
+        notePlaceholderIncome: 'e.g. Refund, Bonus...',
+        destinationLabel: 'Where should this money go?',
+        destBudget: 'Monthly budget',
+        destFreeSavings: 'Free savings',
+        monthlySavingsTitle: 'Monthly Savings',
+        monthlySavingsSub: 'Updated automatically at the end of each cycle (+ leftover or - debt).',
+        autoBadge: 'Automatic',
+        freeSavingsTitle: 'Free Savings',
+        freeSavingsSub: 'Manual pot for money added or withdrawn anytime.',
+        addMoney: 'Add',
+        withdrawMoney: 'Withdraw',
+        freeSavingsLog: 'Free savings log',
+        noFreeSavingsLog: 'No movements in free savings',
+        fixedPotsTitle: 'Fixed Savings Pots',
+        fixedPotsSub: 'Automatically grow every month when the cycle resets.',
+        noFixedPots: 'No fixed savings pots configured',
+        useWithdraw: 'Withdraw / Use',
+        withdrawPotTitle: 'Withdraw from pot',
+        historyTitle: 'Closed Months History',
+        chartTitle: 'Spending Trend',
+        chartMonthly: 'Monthly',
+        chartYearly: 'Yearly',
+        chartAllYears: 'All years',
+        metricExpenses: 'Total spent',
+        metricVariable: 'Variable',
+        metricNet: 'Net (+/-)',
+        currentMonthTag: 'Current',
+        legendFixed: 'Fixed',
+        legendVariable: 'Variable',
+        legendSurplus: 'Surplus',
+        legendDeficit: 'Deficit',
+        chartNoData: 'No data to display for this filter.',
+        noHistory: 'No archived months yet',
+        noHistorySub: 'When a monthly cycle closes, its summary will appear here.',
+        netResult: 'Final result',
+        transferredToSavings: 'Added to Monthly Savings',
+        deductedFromSavings: 'Deducted from Monthly Savings',
+        variableExpenses: 'Variable expenses',
+        extraIncome: 'Extra income',
+        viewTransactions: 'View movements',
+        hideTransactions: 'Hide movements',
+        settingsTitle: 'Settings',
+        projectsSection: 'Projects',
+        switchProject: 'Switch project',
+        newProjectAction: 'Create new project',
+        closeMonthManual: 'Close month manually',
+        deleteProject: 'Delete current project',
+        preferencesSection: 'Preferences',
+        languageLabel: 'Language',
+        currencyLabel: 'Currency',
+        themeLabel: 'Theme',
+        themeLight: 'Light',
+        themeDark: 'Dark',
+        notifOnboardTitle: 'Allow notifications',
+        notifOnboardBody: 'MyBudget works completely offline and all your data stays stored only on your device. An internet connection is only needed to receive expiry notifications for the events you choose to enable.',
+        notifOnboardHint: 'You can enable or disable notifications anytime in Settings.',
+        notifOnboardAllow: 'Allow notifications',
+        notifOnboardSkip: 'Not now',
+        enableNotifItem: 'Enable alert (2 days before)',
+        notifDisabledToast: 'Notifications disabled',
+        resetAppBtn: 'Reset MyBudget',
+        confirmResetAppTitle: 'Reset MyBudget?',
+        confirmResetAppBody: 'All projects, movements, savings, and preferences will be erased and the app will start fresh.',
+        notifLabel: 'Expiry alerts',
+        notifActive: 'Active ✓',
+        notifEnable: 'Enable',
+        notifBlocked: 'Blocked (iPhone Settings)',
+        notifUnsupported: 'Home Screen app only',
+        notifEnabledToast: 'Automatic notifications enabled',
+        notifDeniedToast: 'Notification permission denied',
+        notifBodySingle: '"{name}" ({project}) expires on {date}.',
+        autoAlertActive: 'Auto alert 2 days before',
+        offlineLabel: 'Offline mode',
+        offlineReady: 'Active ✓',
+        offlineLocal: 'Local',
+        confirmCloseMonthTitle: 'Close month now?',
+        confirmCloseMonthBody: 'Your remaining balance will be transferred to Monthly Savings, active fixed pots will increment, and a new cycle will begin.',
+        confirmDeleteProjectTitle: 'Delete project?',
+        confirmDeleteProjectBody: 'All data, savings, and history for this project will be permanently deleted.',
+        confirmDeleteTxTitle: 'Delete this movement?',
+        confirmDeleteTxBody: 'Your balance will be recalculated automatically.',
+        toastMonthClosed: 'Month closed: {amount} to Monthly Savings',
+        toastSaved: 'Saved',
+        toastInvalidAmount: 'Enter a valid amount greater than 0',
+        toastNameRequired: 'Enter a project name',
+        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      },
+      es: {
+        appTitle: 'MyBudget',
+        tabBudget: 'Proyecto',
+        tabSavings: 'Ahorros',
+        tabHistory: 'Historial',
+        startingAmount: 'Importe inicial',
+        fixedExpenses: 'Gastos fijos',
+        fixedOutflows: 'A pagar',
+        fixedSavings: 'Apartar',
+        availableBalance: 'Saldo disponible',
+        addExpense: 'Gasto',
+        addIncome: 'Ingreso',
+        movementsTitle: 'Movimientos del mes',
+        noMovements: 'Sin movimientos este mes',
+        noMovementsSub: 'Toca "- Gasto" o "+ Ingreso" para empezar.',
+        daysLeft: 'días restantes',
+        dayLeft: 'día restante',
+        todayReset: 'Reinicio hoy',
+        accumulated: 'Acumulado',
+        perMonth: '/mes',
+        addFixed: 'Añadir',
+        noFixedItems: 'Sin gastos fijos',
+        dateFromOpt: 'Desde (opc.)',
+        dateToOpt: 'Hasta (opc.)',
+        dateRangeInvalid: 'La fecha final no puede ser anterior a la inicial',
+        validFrom: 'Desde',
+        validUntil: 'Hasta',
+        scheduledBadge: 'Programado',
+        completedBadge: 'Completado',
+        expiringBannerTitle: 'Caduca en 2 días o menos',
+        expiresToday: 'Caduca hoy',
+        expiresTomorrow: 'Caduca mañana',
+        expiresIn2Days: 'Caduca en 2 días',
+        expiredRemovedToast: 'Gasto caducado eliminado: {name}',
+        expiredSavingToast: 'Plan de ahorro completado: {name}',
+        dismiss: 'Cerrar',
+        createProject: 'Nuevo Proyecto',
+        editProject: 'Editar Proyecto',
+        projectName: 'Nombre del proyecto',
+        projectNamePlaceholder: 'Ej. Presupuesto Personal',
+        monthlyBudgetLabel: 'Importe inicial mensual',
+        resetDayLabel: 'Día de reinicio mensual (1–31)',
+        resetDayHint: 'Cada mes en este día el ciclo se cierra y vuelve a empezar.',
+        fixedOutflowsSection: 'Gastos fijos a pagar (mensuales)',
+        fixedOutflowsHint: 'Se restan cada mes. Las fechas son opcionales: al caducar, el gasto desaparece.',
+        fixedSavingsSection: 'Ahorro fijo (acumulación mensual)',
+        fixedSavingsHint: 'Se acumulan cada mes. Con fecha final, se detiene el cargo manteniendo lo ahorrado.',
+        itemNamePlaceholder: 'Nombre (ej. Alquiler)',
+        potNamePlaceholder: 'Objetivo (ej. Gimnasio)',
+        amountPlaceholder: 'Importe',
+        saveProject: 'Guardar Proyecto',
+        createProjectBtn: 'Crear Proyecto',
+        cancel: 'Cancelar',
+        save: 'Guardar',
+        delete: 'Eliminar',
+        confirm: 'Confirmar',
+        updateItem: 'Actualizar',
+        newExpenseTitle: 'Añadir Gasto',
+        newIncomeTitle: 'Añadir Ingreso Extra',
+        editMovementTitle: 'Editar Movimiento',
+        amountLabel: 'Importe',
+        noteLabel: 'Descripción (opcional)',
+        notePlaceholderExpense: 'Ej. Café, Comida...',
+        notePlaceholderIncome: 'Ej. Reembolso, Bonus...',
+        destinationLabel: '¿Dónde añadir este dinero?',
+        destBudget: 'Presupuesto del mes',
+        destFreeSavings: 'Ahorros libres',
+        monthlySavingsTitle: 'Ahorros del mes',
+        monthlySavingsSub: 'Actualizados automáticamente al cerrar cada mes (+ sobrante o - deuda).',
+        autoBadge: 'Automático',
+        freeSavingsTitle: 'Ahorros libres',
+        freeSavingsSub: 'Hucha manual para añadir o retirar dinero en cualquier momento.',
+        addMoney: 'Añadir',
+        withdrawMoney: 'Retirar',
+        freeSavingsLog: 'Movimientos de ahorros libres',
+        noFreeSavingsLog: 'Sin movimientos en ahorros libres',
+        fixedPotsTitle: 'Huchas fijas',
+        fixedPotsSub: 'Crecen automáticamente cada mes al cerrar el ciclo.',
+        noFixedPots: 'Sin huchas fijas configuradas',
+        useWithdraw: 'Retirar / Usar',
+        withdrawPotTitle: 'Retirar de hucha',
+        historyTitle: 'Historial de Meses',
+        chartTitle: 'Evolución de Gastos',
+        chartMonthly: 'Mensual',
+        chartYearly: 'Anual',
+        chartAllYears: 'Todos los años',
+        metricExpenses: 'Gasto total',
+        metricVariable: 'Variables',
+        metricNet: 'Neto (+/-)',
+        currentMonthTag: 'En curso',
+        legendFixed: 'Fijos',
+        legendVariable: 'Variables',
+        legendSurplus: 'Sobrante',
+        legendDeficit: 'Déficit',
+        chartNoData: 'No hay datos para este filtro.',
+        noHistory: 'Sin meses archivados',
+        noHistorySub: 'Cuando se cierre un ciclo mensual, el resumen aparecerá aquí.',
+        netResult: 'Resultado final',
+        transferredToSavings: 'Añadido a Ahorros del mes',
+        deductedFromSavings: 'Restado de Ahorros del mes',
+        variableExpenses: 'Gastos variables',
+        extraIncome: 'Ingresos extra',
+        viewTransactions: 'Ver movimientos',
+        hideTransactions: 'Ocultar movimientos',
+        settingsTitle: 'Ajustes',
+        projectsSection: 'Proyectos',
+        switchProject: 'Cambiar proyecto',
+        newProjectAction: 'Crear nuevo proyecto',
+        closeMonthManual: 'Cerrar mes manualmente',
+        deleteProject: 'Eliminar proyecto actual',
+        preferencesSection: 'Preferencias',
+        languageLabel: 'Idioma',
+        currencyLabel: 'Moneda',
+        themeLabel: 'Tema',
+        themeLight: 'Claro',
+        themeDark: 'Oscuro',
+        notifOnboardTitle: 'Permitir notificaciones',
+        notifOnboardBody: 'MyBudget funciona completamente sin conexión y todos tus datos se guardan solo en tu dispositivo. La conexión a internet solo es necesaria para recibir avisos de caducidad de los eventos que actives.',
+        notifOnboardHint: 'Puedes activar o desactivar las notificaciones en cualquier momento desde Ajustes.',
+        notifOnboardAllow: 'Permitir notificaciones',
+        notifOnboardSkip: 'Ahora no',
+        enableNotifItem: 'Activar aviso (2 días antes)',
+        notifDisabledToast: 'Notificaciones desactivadas',
+        resetAppBtn: 'Reinicializar MyBudget',
+        confirmResetAppTitle: '¿Reinicializar MyBudget?',
+        confirmResetAppBody: 'Se borrarán todos los proyectos, movimientos, ahorros y preferencias y la app empezará de cero.',
+        notifLabel: 'Avisos de caducidad',
+        notifActive: 'Activos ✓',
+        notifEnable: 'Activar',
+        notifBlocked: 'Bloqueados (Ajustes iPhone)',
+        notifUnsupported: 'Solo desde pantalla de inicio',
+        notifEnabledToast: 'Notificaciones automáticas activadas',
+        notifDeniedToast: 'Permiso de notificaciones denegado',
+        notifBodySingle: '"{name}" ({project}) caduca el {date}.',
+        autoAlertActive: 'Aviso automático 2 días antes',
+        offlineLabel: 'Modo sin conexión',
+        offlineReady: 'Activo ✓',
+        offlineLocal: 'Local',
+        confirmCloseMonthTitle: '¿Cerrar el mes ahora?',
+        confirmCloseMonthBody: 'El saldo restante se transferirá a Ahorros del mes y comenzará un nuevo ciclo.',
+        confirmDeleteProjectTitle: '¿Eliminar proyecto?',
+        confirmDeleteProjectBody: 'Todos los datos de este proyecto se eliminarán permanentemente.',
+        confirmDeleteTxTitle: '¿Eliminar este movimiento?',
+        confirmDeleteTxBody: 'El saldo se recalculará automáticamente.',
+        toastMonthClosed: 'Mes cerrado: {amount} a Ahorros del mes',
+        toastSaved: 'Guardado',
+        toastInvalidAmount: 'Introduce un importe válido mayor que 0',
+        toastNameRequired: 'Introduce el nombre del proyecto',
+        monthsShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+      },
+      fr: {
+        appTitle: 'MyBudget',
+        tabBudget: 'Projet',
+        tabSavings: 'Épargne',
+        tabHistory: 'Historique',
+        startingAmount: 'Montant de départ',
+        fixedExpenses: 'Charges fixes',
+        fixedOutflows: 'À payer',
+        fixedSavings: 'À mettre de côté',
+        availableBalance: 'Solde disponible',
+        addExpense: 'Dépense',
+        addIncome: 'Revenu',
+        movementsTitle: 'Mouvements du mois',
+        noMovements: 'Aucun mouvement ce mois-ci',
+        noMovementsSub: 'Appuyez sur "- Dépense" ou "+ Revenu" pour commencer.',
+        daysLeft: 'j restants',
+        dayLeft: 'j restant',
+        todayReset: 'Renouvellement aujourd\'hui',
+        accumulated: 'Cumulé',
+        perMonth: '/mois',
+        addFixed: 'Ajouter',
+        noFixedItems: 'Aucune charge fixe',
+        dateFromOpt: 'Du (opt.)',
+        dateToOpt: 'Au (opt.)',
+        dateRangeInvalid: 'La date de fin ne peut pas précéder la date de début',
+        validFrom: 'Du',
+        validUntil: 'Jusqu\'au',
+        scheduledBadge: 'Planifié',
+        completedBadge: 'Terminé',
+        expiringBannerTitle: 'Expire dans 2 jours ou moins',
+        expiresToday: 'Expire aujourd\'hui',
+        expiresTomorrow: 'Expire demain',
+        expiresIn2Days: 'Expire dans 2 jours',
+        expiredRemovedToast: 'Charge expirée supprimée : {name}',
+        expiredSavingToast: 'Épargne fixe terminée : {name}',
+        dismiss: 'Fermer',
+        createProject: 'Nouveau Projet',
+        editProject: 'Modifier le Projet',
+        projectName: 'Nom du projet',
+        projectNamePlaceholder: 'Ex. Budget Personnel',
+        monthlyBudgetLabel: 'Montant mensuel de départ',
+        resetDayLabel: 'Jour de renouvellement (1–31)',
+        resetDayHint: 'Chaque mois à cette date, le cycle se clôture et redémarre.',
+        fixedOutflowsSection: 'Charges fixes à payer (mensuelles)',
+        fixedOutflowsHint: 'Déduites chaque mois. Les dates sont facultatives : après échéance, la charge disparaît.',
+        fixedSavingsSection: 'Épargne fixe (cumul mensuel)',
+        fixedSavingsHint: 'Cumulée chaque mois. Avec une date de fin, le prélèvement s\'arrête en gardant le cumul.',
+        itemNamePlaceholder: 'Nom (ex. Loyer)',
+        potNamePlaceholder: 'Objectif (ex. Sport)',
+        amountPlaceholder: 'Montant',
+        saveProject: 'Enregistrer',
+        createProjectBtn: 'Créer le Projet',
+        cancel: 'Annuler',
+        save: 'Enregistrer',
+        delete: 'Supprimer',
+        confirm: 'Confirmer',
+        updateItem: 'Mettre à jour',
+        newExpenseTitle: 'Ajouter une Dépense',
+        newIncomeTitle: 'Ajouter un Revenu Extra',
+        editMovementTitle: 'Modifier le Mouvement',
+        amountLabel: 'Montant',
+        noteLabel: 'Description (facultative)',
+        notePlaceholderExpense: 'Ex. Café, Repas...',
+        notePlaceholderIncome: 'Ex. Remboursement, Bonus...',
+        destinationLabel: 'Où ajouter cet argent ?',
+        destBudget: 'Budget du mois',
+        destFreeSavings: 'Épargne libre',
+        monthlySavingsTitle: 'Épargne du mois',
+        monthlySavingsSub: 'Mise à jour automatique à la fin de chaque mois (+ reste ou - dette).',
+        autoBadge: 'Automatique',
+        freeSavingsTitle: 'Épargne libre',
+        freeSavingsSub: 'Cagnotte manuelle pour ajouter ou retirer librement.',
+        addMoney: 'Ajouter',
+        withdrawMoney: 'Retirer',
+        freeSavingsLog: 'Historique épargne libre',
+        noFreeSavingsLog: 'Aucun mouvement',
+        fixedPotsTitle: 'Cagnottes fixes',
+        fixedPotsSub: 'Augmentent automatiquement chaque mois.',
+        noFixedPots: 'Aucune cagnotte fixe configurée',
+        useWithdraw: 'Retirer / Utiliser',
+        withdrawPotTitle: 'Retirer de la cagnotte',
+        historyTitle: 'Historique des Mois',
+        chartTitle: 'Évolution des Dépenses',
+        chartMonthly: 'Mensuel',
+        chartYearly: 'Annuel',
+        chartAllYears: 'Toutes les années',
+        metricExpenses: 'Total dépensé',
+        metricVariable: 'Variables',
+        metricNet: 'Net (+/-)',
+        currentMonthTag: 'En cours',
+        legendFixed: 'Fixes',
+        legendVariable: 'Variables',
+        legendSurplus: 'Excédent',
+        legendDeficit: 'Déficit',
+        chartNoData: 'Aucune donnée pour ce filtre.',
+        noHistory: 'Aucun mois archivé',
+        noHistorySub: 'À la clôture d\'un cycle, le résumé apparaîtra ici.',
+        netResult: 'Résultat final',
+        transferredToSavings: 'Ajouté à l\'Épargne du mois',
+        deductedFromSavings: 'Déduit de l\'Épargne du mois',
+        variableExpenses: 'Dépenses variables',
+        extraIncome: 'Revenus extra',
+        viewTransactions: 'Voir mouvements',
+        hideTransactions: 'Masquer mouvements',
+        settingsTitle: 'Réglages',
+        projectsSection: 'Projets',
+        switchProject: 'Changer de projet',
+        newProjectAction: 'Créer un nouveau projet',
+        closeMonthManual: 'Clôturer le mois manuellement',
+        deleteProject: 'Supprimer le projet actuel',
+        preferencesSection: 'Préférences',
+        languageLabel: 'Langue',
+        currencyLabel: 'Devise',
+        themeLabel: 'Thème',
+        themeLight: 'Clair',
+        themeDark: 'Sombre',
+        notifOnboardTitle: 'Autoriser les notifications',
+        notifOnboardBody: 'MyBudget fonctionne entièrement hors ligne et toutes vos données restent sur votre appareil. Une connexion internet n\'est nécessaire que pour recevoir les alertes d\'échéance des événements que vous activez.',
+        notifOnboardHint: 'Vous pouvez activer ou désactiver les notifications à tout moment dans Réglages.',
+        notifOnboardAllow: 'Autoriser les notifications',
+        notifOnboardSkip: 'Pas maintenant',
+        enableNotifItem: 'Activer l\'alerte (2 j avant)',
+        notifDisabledToast: 'Notifications désactivées',
+        resetAppBtn: 'Réinitialiser MyBudget',
+        confirmResetAppTitle: 'Réinitialiser MyBudget ?',
+        confirmResetAppBody: 'Tous les projets, mouvements, épargnes et préférences seront effacés.',
+        notifLabel: 'Alertes d\'échéance',
+        notifActive: 'Actives ✓',
+        notifEnable: 'Activer',
+        notifBlocked: 'Bloquées (Réglages iPhone)',
+        notifUnsupported: 'App écran d\'accueil uniquement',
+        notifEnabledToast: 'Notifications automatiques activées',
+        notifDeniedToast: 'Autorisation refusée',
+        notifBodySingle: '"{name}" ({project}) expire le {date}.',
+        autoAlertActive: 'Alerte auto 2 j avant',
+        offlineLabel: 'Mode hors ligne',
+        offlineReady: 'Actif ✓',
+        offlineLocal: 'Local',
+        confirmCloseMonthTitle: 'Clôturer le mois maintenant ?',
+        confirmCloseMonthBody: 'Le solde restant sera transféré vers l\'Épargne du mois et un nouveau cycle commencera.',
+        confirmDeleteProjectTitle: 'Supprimer le projet ?',
+        confirmDeleteProjectBody: 'Toutes les données de ce projet seront supprimées définitivement.',
+        confirmDeleteTxTitle: 'Supprimer ce mouvement ?',
+        confirmDeleteTxBody: 'Le solde sera recalculé automatiquement.',
+        toastMonthClosed: 'Mois clôturé : {amount} vers Épargne du mois',
+        toastSaved: 'Enregistré',
+        toastInvalidAmount: 'Entrez un montant valide supérieur à 0',
+        toastNameRequired: 'Entrez un nom de projet',
+        monthsShort: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc']
+      },
+      de: {
+        appTitle: 'MyBudget',
+        tabBudget: 'Projekt',
+        tabSavings: 'Ersparnisse',
+        tabHistory: 'Verlauf',
+        startingAmount: 'Startbetrag',
+        fixedExpenses: 'Fixkosten',
+        fixedOutflows: 'Zu zahlen',
+        fixedSavings: 'Zurücklegen',
+        availableBalance: 'Verfügbares Guthaben',
+        addExpense: 'Ausgabe',
+        addIncome: 'Einnahme',
+        movementsTitle: 'Bewegungen im Monat',
+        noMovements: 'Keine Bewegungen in diesem Monat',
+        noMovementsSub: 'Tippe auf "- Ausgabe" oder "+ Einnahme", um zu starten.',
+        daysLeft: 'Tage übrig',
+        dayLeft: 'Tag übrig',
+        todayReset: 'Reset heute',
+        accumulated: 'Gespart',
+        perMonth: '/Monat',
+        addFixed: 'Hinzufügen',
+        noFixedItems: 'Keine Fixkosten festgelegt',
+        dateFromOpt: 'Von (opt.)',
+        dateToOpt: 'Bis (opt.)',
+        dateRangeInvalid: 'Enddatum darf nicht vor dem Startdatum liegen',
+        validFrom: 'Ab',
+        validUntil: 'Bis',
+        scheduledBadge: 'Geplant',
+        completedBadge: 'Abgeschlossen',
+        expiringBannerTitle: 'Läuft in 2 Tagen ab',
+        expiresToday: 'Läuft heute ab',
+        expiresTomorrow: 'Läuft morgen ab',
+        expiresIn2Days: 'Läuft in 2 Tagen ab',
+        expiredRemovedToast: 'Abgelaufene Ausgabe entfernt: {name}',
+        expiredSavingToast: 'Sparplan abgeschlossen: {name}',
+        dismiss: 'Schließen',
+        createProject: 'Neues Projekt',
+        editProject: 'Projekt bearbeiten',
+        projectName: 'Projektname',
+        projectNamePlaceholder: 'z.B. Persönliches Budget',
+        monthlyBudgetLabel: 'Monatlicher Startbetrag',
+        resetDayLabel: 'Monatlicher Reset-Tag (1–31)',
+        resetDayHint: 'Jeden Monat an diesem Tag schließt der Zyklus und startet neu.',
+        fixedOutflowsSection: 'Fixe Ausgaben (monatlich)',
+        fixedOutflowsHint: 'Werden monatlich abgezogen. Zeitraum optional: nach Ablauf wird der Posten entfernt.',
+        fixedSavingsSection: 'Fixe Spartöpfe (monatlich)',
+        fixedSavingsHint: 'Wachsen monatlich. Mit Enddatum stoppt der Abzug, das Gesparte bleibt erhalten.',
+        itemNamePlaceholder: 'Name (z.B. Miete)',
+        potNamePlaceholder: 'Ziel (z.B. Fitness)',
+        amountPlaceholder: 'Betrag',
+        saveProject: 'Speichern',
+        createProjectBtn: 'Projekt erstellen',
+        cancel: 'Abbrechen',
+        save: 'Speichern',
+        delete: 'Löschen',
+        confirm: 'Bestätigen',
+        updateItem: 'Aktualisieren',
+        newExpenseTitle: 'Ausgabe hinzufügen',
+        newIncomeTitle: 'Extra-Einnahme hinzufügen',
+        editMovementTitle: 'Bewegung bearbeiten',
+        amountLabel: 'Betrag',
+        noteLabel: 'Beschreibung (optional)',
+        notePlaceholderExpense: 'z.B. Kaffee, Mittagessen...',
+        notePlaceholderIncome: 'z.B. Rückerstattung, Bonus...',
+        destinationLabel: 'Wohin soll dieses Geld?',
+        destBudget: 'Monatsbudget',
+        destFreeSavings: 'Freie Ersparnisse',
+        monthlySavingsTitle: 'Monatsersparnisse',
+        monthlySavingsSub: 'Automatisch am Monatsende aktualisiert (+ Rest oder - Minus).',
+        autoBadge: 'Automatisch',
+        freeSavingsTitle: 'Freie Ersparnisse',
+        freeSavingsSub: 'Manueller Topf für jederzeitige Ein- oder Auszahlungen.',
+        addMoney: 'Einzahlen',
+        withdrawMoney: 'Abheben',
+        freeSavingsLog: 'Verlauf freie Ersparnisse',
+        noFreeSavingsLog: 'Keine Bewegungen',
+        fixedPotsTitle: 'Fixe Spartöpfe',
+        fixedPotsSub: 'Wachsen jeden Monat automatisch beim Zykluswechsel.',
+        noFixedPots: 'Keine fixen Spartöpfe eingerichtet',
+        useWithdraw: 'Abheben / Nutzen',
+        withdrawPotTitle: 'Aus Spartopf abheben',
+        historyTitle: 'Abgeschlossene Monate',
+        chartTitle: 'Ausgabenverlauf',
+        chartMonthly: 'Monatlich',
+        chartYearly: 'Jährlich',
+        chartAllYears: 'Alle Jahre',
+        metricExpenses: 'Gesamtausgaben',
+        metricVariable: 'Variabel',
+        metricNet: 'Netto (+/-)',
+        currentMonthTag: 'Aktuell',
+        legendFixed: 'Fix',
+        legendVariable: 'Variabel',
+        legendSurplus: 'Überschuss',
+        legendDeficit: 'Defizit',
+        chartNoData: 'Keine Daten für diesen Filter.',
+        noHistory: 'Noch keine archivierten Monate',
+        noHistorySub: 'Nach Abschluss eines Monats erscheint hier die Übersicht.',
+        netResult: 'Endergebnis',
+        transferredToSavings: 'Zu Monatsersparnissen hinzugefügt',
+        deductedFromSavings: 'Von Monatsersparnissen abgezogen',
+        variableExpenses: 'Variable Ausgaben',
+        extraIncome: 'Extra-Einnahmen',
+        viewTransactions: 'Bewegungen anzeigen',
+        hideTransactions: 'Bewegungen ausblenden',
+        settingsTitle: 'Einstellungen',
+        projectsSection: 'Projekte',
+        switchProject: 'Projekt wechseln',
+        newProjectAction: 'Neues Projekt erstellen',
+        closeMonthManual: 'Monat manuell abschließen',
+        deleteProject: 'Aktuelles Projekt löschen',
+        preferencesSection: 'Präferenzen',
+        languageLabel: 'Sprache',
+        currencyLabel: 'Währung',
+        themeLabel: 'Design',
+        themeLight: 'Hell',
+        themeDark: 'Dunkel',
+        notifOnboardTitle: 'Benachrichtigungen erlauben',
+        notifOnboardBody: 'MyBudget funktioniert vollständig offline und alle deine Daten bleiben nur auf deinem Gerät. Eine Internetverbindung wird nur für Ablauf-Hinweise von dir aktivierter Einträge benötigt.',
+        notifOnboardHint: 'Du kannst Benachrichtigungen jederzeit in den Einstellungen deaktivieren.',
+        notifOnboardAllow: 'Benachrichtigungen erlauben',
+        notifOnboardSkip: 'Nicht jetzt',
+        enableNotifItem: 'Hinweis aktivieren (2 Tage vorher)',
+        notifDisabledToast: 'Benachrichtigungen deaktiviert',
+        resetAppBtn: 'MyBudget zurücksetzen',
+        confirmResetAppTitle: 'MyBudget zurücksetzen?',
+        confirmResetAppBody: 'Alle Projekte, Bewegungen, Ersparnisse und Einstellungen werden gelöscht.',
+        notifLabel: 'Ablauf-Hinweise',
+        notifActive: 'Aktiv ✓',
+        notifEnable: 'Aktivieren',
+        notifBlocked: 'Blockiert (iPhone-Einstellungen)',
+        notifUnsupported: 'Nur als Home-Screen-App',
+        notifEnabledToast: 'Automatische Hinweise aktiviert',
+        notifDeniedToast: 'Benachrichtigungen abgelehnt',
+        notifBodySingle: '"{name}" ({project}) läuft am {date} ab.',
+        autoAlertActive: 'Auto-Hinweis 2 Tage vorher',
+        offlineLabel: 'Offline-Modus',
+        offlineReady: 'Aktiv ✓',
+        offlineLocal: 'Lokal',
+        confirmCloseMonthTitle: 'Monat jetzt abschließen?',
+        confirmCloseMonthBody: 'Das Restguthaben wird in die Monatsersparnisse übertragen und ein neuer Zyklus startet.',
+        confirmDeleteProjectTitle: 'Projekt löschen?',
+        confirmDeleteProjectBody: 'Alle Daten dieses Projekts werden dauerhaft gelöscht.',
+        confirmDeleteTxTitle: 'Bewegung löschen?',
+        confirmDeleteTxBody: 'Das Guthaben wird automatisch neu berechnet.',
+        toastMonthClosed: 'Monat abgeschlossen: {amount} in Monatsersparnisse',
+        toastSaved: 'Gespeichert',
+        toastInvalidAmount: 'Bitte einen gültigen Betrag > 0 eingeben',
+        toastNameRequired: 'Bitte Projektnamen eingeben',
+        monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 3. STATE MANAGEMENT & PERSISTENCE (localStorage)
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'mybudget_pwa_v1';
+
+    let state = {
+      lang: null,
+      currency: '€',
+      theme: 'light',
+      activeTab: 'budget',
+      activeProjectId: null,
+      projects: [],
+      fixedExpanded: false,
+      expandedHistoryIds: {},
+      historyChartMode: 'monthly',
+      historyChartMetric: 'expenses',
+      historyChartYear: 'all',
+      selectedChartKey: null,
+      dismissedExpiryDate: null,
+      notifiedExpiries: {},
+      notifOnboardingDone: false,
+      notificationsEnabled: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (parsed.projects && parsed.projects.length > 0 && typeof parsed.notifOnboardingDone === 'undefined') {
+            state.notifOnboardingDone = true;
+          }
+        } else {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            state.theme = 'dark';
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
+          currency: state.currency,
+          theme: state.theme,
+          activeProjectId: state.activeProjectId,
+          projects: state.projects,
+          dismissedExpiryDate: state.dismissedExpiryDate,
+          notifiedExpiries: state.notifiedExpiries || {},
+          notifOnboardingDone: !!state.notifOnboardingDone,
+          notificationsEnabled: state.notificationsEnabled !== false
+        }));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const meta = document.getElementById('theme-color-meta');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        if (meta) meta.setAttribute('content', '#000000');
+      } else {
+        html.classList.remove('dark');
+        if (meta) meta.setAttribute('content', '#F2F2F7');
+      }
+    }
+
+    function t(key) {
+      const lang = state.lang || 'en';
+      return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    }
+
+    /**
+     * ============================================================================
+     * 4. MATH, CURRENCY & DATE UTILITIES
+     * ============================================================================
+     */
+    function round2(num) {
+      return Math.round((Number(num) + Number.EPSILON) * 100) / 100;
+    }
+
+    function parseAmount(input) {
+      if (typeof input === 'number') return isFinite(input) ? round2(input) : NaN;
+      if (typeof input !== 'string') return NaN;
+      const cleaned = input.trim().replace(/\s+/g, '').replace(',', '.');
+      if (!cleaned) return NaN;
+      const num = Number(cleaned);
+      return isFinite(num) ? round2(num) : NaN;
+    }
+
+    function formatMoney(amount, showSign = false) {
+      const val = round2(amount || 0);
+      const absVal = Math.abs(val);
+      const formatted = absVal.toLocaleString(state.lang === 'en' ? 'en-US' : 'it-IT', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      const sign = val < 0 ? '-' : (showSign && val > 0 ? '+' : '');
+      if (state.currency === '$' || state.currency === '£') {
+        return `${sign}${state.currency}${formatted}`;
+      }
+      return `${sign}${formatted} ${state.currency}`;
+    }
+
+    function formatCompactMoney(amount, showSign = false) {
+      const val = round2(amount || 0);
+      const absVal = Math.abs(val);
+      const sign = val < 0 ? '-' : (showSign && val > 0 ? '+' : '');
+      let numStr = absVal >= 1000
+        ? (absVal / 1000).toFixed(1).replace('.0', '') + 'k'
+        : Math.round(absVal).toString();
+      return state.currency === '$' || state.currency === '£'
+        ? `${sign}${state.currency}${numStr}`
+        : `${sign}${numStr}${state.currency}`;
+    }
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function daysInMonth(year, monthIndex0) {
+      return new Date(year, monthIndex0 + 1, 0).getDate();
+    }
+
+    function computeNextResetDate(fromDateStr, resetDay) {
+      const [y, m, d] = fromDateStr.split('-').map(Number);
+      const month0 = m - 1;
+      const targetThisMonth = Math.min(resetDay, daysInMonth(y, month0));
+      if (d < targetThisMonth) {
+        return `${y}-${pad2(m)}-${pad2(targetThisMonth)}`;
+      }
+      const nextMonthDate = new Date(y, month0 + 1, 1);
+      const ny = nextMonthDate.getFullYear();
+      const nm0 = nextMonthDate.getMonth();
+      const targetNextMonth = Math.min(resetDay, daysInMonth(ny, nm0));
+      return `${ny}-${pad2(nm0 + 1)}-${pad2(targetNextMonth)}`;
+    }
+
+    function addDaysStr(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+    }
+
+    function diffDays(fromStr, toStr) {
+      const [y1, m1, d1] = fromStr.split('-').map(Number);
+      const [y2, m2, d2] = toStr.split('-').map(Number);
+      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+    }
+
+    function formatShortDate(dateStr, includeYear = false) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const months = t('monthsShort');
+      return includeYear ? `${d} ${months[m - 1]} ${y}` : `${d} ${months[m - 1]}`;
+    }
+
+    function formatDateRangeLabel(item) {
+      if (!item.startDate && !item.endDate) return '';
+      if (item.startDate && item.endDate) {
+        return `${formatShortDate(item.startDate, true)} – ${formatShortDate(item.endDate, true)}`;
+      }
+      if (item.startDate) return `${t('validFrom')} ${formatShortDate(item.startDate, true)}`;
+      return `${t('validUntil')} ${formatShortDate(item.endDate, true)}`;
+    }
+
+    function formatTimestamp(isoStr) {
+      const d = new Date(isoStr);
+      const months = t('monthsShort');
+      return `${d.getDate()} ${months[d.getMonth()]} · ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * ============================================================================
+     * 5. VALIDITY, EXPIRATION, CALENDAR REMINDER (.ics) & ROLLOVER ENGINE
+     * ============================================================================
+     */
+    function isItemScheduled(item, refDateStr = getTodayStr()) {
+      return !!(item.startDate && refDateStr < item.startDate);
+    }
+
+    function isItemActiveOn(item, refDateStr = getTodayStr()) {
+      if (item.expired) return false;
+      if (item.startDate && refDateStr < item.startDate) return false;
+      if (item.endDate && refDateStr > item.endDate) return false;
+      return true;
+    }
+
+    function isItemActiveInRange(item, rangeStart, rangeEnd) {
+      if (item.expired) return false;
+      if (item.startDate && item.startDate > rangeEnd) return false;
+      if (item.endDate && item.endDate < rangeStart) return false;
+      return true;
+    }
+
+    function getDaysToExpiry(item, refDateStr = getTodayStr()) {
+      if (!item.endDate || item.expired) return null;
+      return diffDays(refDateStr, item.endDate);
+    }
+
+    function getExpiringItems(project) {
+      if (state.notificationsEnabled === false) return [];
+      const todayStr = getTodayStr();
+      const result = [];
+      (project.fixedOutflows || []).forEach(item => {
+        if (item.notify === false) return;
+        const d = getDaysToExpiry(item, todayStr);
+        if (d !== null && d >= 0 && d <= 2) result.push({ ...item, kind: 'outflow', daysLeft: d });
+      });
+      (project.fixedSavings || []).forEach(item => {
+        if (item.notify === false) return;
+        const d = getDaysToExpiry(item, todayStr);
+        if (d !== null && d >= 0 && d <= 2) result.push({ ...item, kind: 'saving', daysLeft: d });
+      });
+      return result.sort((a, b) => a.daysLeft - b.daysLeft);
+    }
+
+    function getExpiryBadgeText(daysLeft) {
+      if (daysLeft === 0) return t('expiresToday');
+      if (daysLeft === 1) return t('expiresTomorrow');
+      return t('expiresIn2Days');
+    }
+
+    function cleanupExpiredFixedItems() {
+      const todayStr = getTodayStr();
+      let changed = false;
+
+      state.projects.forEach(project => {
+        const keptOut = [];
+        (project.fixedOutflows || []).forEach(item => {
+          if (item.endDate && todayStr > item.endDate) {
+            changed = true;
+            if (project.id === state.activeProjectId) {
+              showToast(t('expiredRemovedToast').replace('{name}', item.name), 'info');
+            }
+          } else {
+            keptOut.push(item);
+          }
+        });
+        project.fixedOutflows = keptOut;
+
+        const keptSav = [];
+        (project.fixedSavings || []).forEach(item => {
+          if (item.endDate && todayStr > item.endDate) {
+            if (round2(item.accumulated || 0) <= 0) {
+              changed = true;
+            } else if (!item.expired) {
+              item.expired = true;
+              changed = true;
+              if (project.id === state.activeProjectId) {
+                showToast(t('expiredSavingToast').replace('{name}', item.name), 'success');
+              }
+              keptSav.push(item);
+            } else {
+              keptSav.push(item);
+            }
+          } else {
+            keptSav.push(item);
+          }
+        });
+        project.fixedSavings = keptSav;
+      });
+
+      if (changed) saveState();
+    }
+
+    function canUseSystemNotifications() {
+      return typeof window !== 'undefined' && 'Notification' in window;
+    }
+
+    function requestAutoNotificationPermission(silent = false) {
+      if (!canUseSystemNotifications()) return;
+      if (Notification.permission === 'default') {
+        try {
+          Notification.requestPermission().then((perm) => {
+            if (!silent) {
+              if (perm === 'granted') showToast(t('notifEnabledToast'), 'success');
+              else if (perm === 'denied') showToast(t('notifDeniedToast'), 'warning');
+            }
+            if (perm === 'granted') syncAutomaticExpiryNotifications();
+            if (!silent && !document.getElementById('modal-root').classList.contains('hidden')) {
+              openSettingsMenu();
+            }
+          }).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    function getAllExpiringItemsAcrossProjects() {
+      const list = [];
+      (state.projects || []).forEach(project => {
+        const items = getExpiringItems(project);
+        items.forEach(item => {
+          list.push({
+            projectId: project.id,
+            projectName: project.name,
+            ...item
+          });
+        });
+      });
+      return list;
+    }
+
+    function sendSystemNotification(title, body, tag) {
+      if (!canUseSystemNotifications() || Notification.permission !== 'granted') return;
+      const options = {
+        body,
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        tag
+      };
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready
+          .then(reg => {
+            if (reg && reg.showNotification) {
+              return reg.showNotification(title, options);
+            }
+          })
+          .catch(() => {
+            try { new Notification(title, options); } catch (e) {}
+          });
+      } else {
+        try { new Notification(title, options); } catch (e) {}
+      }
+    }
+
+    function syncAutomaticExpiryNotifications() {
+      if (state.notificationsEnabled === false) {
+        try {
+          if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
+        } catch (e) {}
+        return;
+      }
+      const todayStr = getTodayStr();
+      const allExpiring = getAllExpiringItemsAcrossProjects();
+
+      // 1. Automatically update Home Screen App Icon Badge (iOS 16.4+ Home Screen Web Apps)
+      try {
+        if ('setAppBadge' in navigator) {
+          if (allExpiring.length > 0) {
+            navigator.setAppBadge(allExpiring.length).catch(() => {});
+          } else if ('clearAppBadge' in navigator) {
+            navigator.clearAppBadge().catch(() => {});
+          }
+        }
+      } catch (e) {}
+
+      // 2. Automatically fire native iOS notification once per day for each item expiring within 2 days
+      if (!canUseSystemNotifications() || Notification.permission !== 'granted') return;
+
+      state.notifiedExpiries = state.notifiedExpiries || {};
+      let updated = false;
+
+      // Clean old notification records (> 7 days old)
+      Object.keys(state.notifiedExpiries).forEach(k => {
+        const datePart = k.slice(-10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(datePart) && diffDays(datePart, todayStr) > 7) {
+          delete state.notifiedExpiries[k];
+          updated = true;
+        }
+      });
+
+      allExpiring.forEach(entry => {
+        const dedupeKey = `${entry.projectId}_${entry.id}_${todayStr}`;
+        if (!state.notifiedExpiries[dedupeKey]) {
+          state.notifiedExpiries[dedupeKey] = true;
+          updated = true;
+          const title = `MyBudget · ${getExpiryBadgeText(entry.daysLeft)}`;
+          const body = t('notifBodySingle')
+            .replace('{name}', entry.name)
+            .replace('{project}', entry.projectName)
+            .replace('{date}', formatShortDate(entry.endDate, true));
+          sendSystemNotification(title, body, `mybudget-exp-${entry.id}-${todayStr}`);
+        }
+      });
+
+      if (updated) saveState();
+    }
+
+    function getActiveProject() {
+      if (!state.projects.length) return null;
+      let proj = state.projects.find(p => p.id === state.activeProjectId);
+      if (!proj) {
+        proj = state.projects[0];
+        state.activeProjectId = proj.id;
+      }
+      return proj;
+    }
+
+    function calculateProjectMetrics(project, refDateStr = getTodayStr(), rangeBounds = null) {
+      const activeOutflows = (project.fixedOutflows || []).filter(item =>
+        rangeBounds ? isItemActiveInRange(item, rangeBounds.start, rangeBounds.end) : isItemActiveOn(item, refDateStr)
+      );
+      const activeSavings = (project.fixedSavings || []).filter(item =>
+        rangeBounds ? isItemActiveInRange(item, rangeBounds.start, rangeBounds.end) : isItemActiveOn(item, refDateStr)
+      );
+
+      const totalFixedOutflows = round2(activeOutflows.reduce((acc, item) => acc + round2(item.amount), 0));
+      const totalFixedSavings = round2(activeSavings.reduce((acc, item) => acc + round2(item.amount), 0));
+      const totalVariableExpenses = round2(
+        (project.transactions || []).filter(tx => tx.type === 'expense').reduce((acc, tx) => acc + round2(tx.amount), 0)
+      );
+      const totalExtraIncome = round2(
+        (project.transactions || []).filter(tx => tx.type === 'income').reduce((acc, tx) => acc + round2(tx.amount), 0)
+      );
+
+      const availableBalance = round2(
+        round2(project.startingAmount) - totalFixedOutflows - totalFixedSavings - totalVariableExpenses + totalExtraIncome
+      );
+
+      return {
+        totalFixedOutflows,
+        totalFixedSavings,
+        totalFixedAll: round2(totalFixedOutflows + totalFixedSavings),
+        totalVariableExpenses,
+        totalExtraIncome,
+        availableBalance
+      };
+    }
+
+    function closeSingleCycle(project, isManual = false) {
+      const endDateStr = isManual ? getTodayStr() : addDaysStr(project.nextResetDate, -1);
+      const safeEnd = endDateStr >= project.currentCycleStart ? endDateStr : project.currentCycleStart;
+      const metrics = calculateProjectMetrics(project, project.currentCycleStart, {
+        start: project.currentCycleStart,
+        end: safeEnd
+      });
+
+      project.monthlySavings = round2((project.monthlySavings || 0) + metrics.availableBalance);
+      project.history = project.history || [];
+      project.history.unshift({
+        id: uid(),
+        cycleStart: project.currentCycleStart,
+        cycleEnd: safeEnd,
+        closedAt: new Date().toISOString(),
+        startingAmount: round2(project.startingAmount),
+        totalFixedOutflows: metrics.totalFixedOutflows,
+        totalFixedSavings: metrics.totalFixedSavings,
+        totalVariableExpenses: metrics.totalVariableExpenses,
+        totalExtraIncome: metrics.totalExtraIncome,
+        netResult: metrics.availableBalance,
+        transactions: JSON.parse(JSON.stringify(project.transactions || []))
+      });
+
+      project.transactions = [];
+
+      if (isManual) {
+        const todayStr = getTodayStr();
+        project.currentCycleStart = todayStr;
+        project.nextResetDate = computeNextResetDate(todayStr, project.resetDay);
+      } else {
+        project.currentCycleStart = project.nextResetDate;
+        project.nextResetDate = computeNextResetDate(project.currentCycleStart, project.resetDay);
+      }
+
+      const nextCycleEnd = addDaysStr(project.nextResetDate, -1);
+      (project.fixedSavings || []).forEach(pot => {
+        if (!pot.expired && isItemActiveInRange(pot, project.currentCycleStart, nextCycleEnd)) {
+          pot.accumulated = round2((pot.accumulated || 0) + round2(pot.amount));
+        }
+      });
+
+      return metrics.availableBalance;
+    }
+
+    function checkAutomaticRollovers() {
+      const todayStr = getTodayStr();
+      let anyClosed = false;
+      const notifications = [];
+
+      state.projects.forEach(project => {
+        let safetyCounter = 0;
+        while (project.nextResetDate && todayStr >= project.nextResetDate && safetyCounter < 36) {
+          const net = closeSingleCycle(project, false);
+          anyClosed = true;
+          safetyCounter++;
+          if (project.id === state.activeProjectId) notifications.push(net);
+        }
+      });
+
+      if (anyClosed) {
+        saveState();
+        if (notifications.length > 0) {
+          const lastNet = notifications[notifications.length - 1];
+          const msg = t('toastMonthClosed').replace('{amount}', formatMoney(lastNet, true));
+          showToast(msg, lastNet >= 0 ? 'success' : 'warning');
+        }
+      }
+
+      cleanupExpiredFixedItems();
+      syncAutomaticExpiryNotifications();
+    }
+
+    /**
+     * ============================================================================
+     * 7. TOAST & MODAL HELPERS
+     * ============================================================================
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const el = document.createElement('div');
+      el.className = `toast toast-${type} anim-fade-in`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function openModal(htmlContent) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop anim-fade-in" id="modal-backdrop">
+          <div class="modal-sheet anim-slide-up safe-bottom" onclick="event.stopPropagation()">
+            ${htmlContent}
+          </div>
+        </div>
+      `;
+      root.classList.remove('hidden');
+      document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.innerHTML = '';
+    }
+
+    function openConfirmDialog({ title, body, confirmText, destructive = false, onConfirm }) {
+      openModal(`
+        <div class="p-6">
+          <h3 class="text-lg font-bold mb-2">${escapeHtml(title)}</h3>
+          <p class="text-sm c-sec leading-relaxed mb-5">${escapeHtml(body)}</p>
+          <div class="grid-2">
+            <button type="button" onclick="closeModal()" class="ios-btn btn btn-muted">${escapeHtml(t('cancel'))}</button>
+            <button type="button" id="confirm-dialog-btn" class="ios-btn btn ${destructive ? 'btn-red' : 'btn-blue'}">${escapeHtml(confirmText || t('confirm'))}</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('confirm-dialog-btn').addEventListener('click', () => {
+        closeModal();
+        onConfirm();
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 8. RENDERING ENGINE
+     * ============================================================================
+     */
+    function render() {
+      const app = document.getElementById('app');
+
+      if (!state.lang) {
+        app.innerHTML = renderLanguageOnboarding();
+        return;
+      }
+
+      if (!state.notifOnboardingDone) {
+        app.innerHTML = renderNotificationOnboarding();
+        return;
+      }
+
+      if (!state.projects.length) {
+        app.innerHTML = renderProjectFormScreen(null, true);
+        bindProjectFormEvents(null, true);
+        return;
+      }
+
+      const project = getActiveProject();
+      let tabContent = '';
+      if (state.activeTab === 'budget') {
+        tabContent = renderBudgetTab(project);
+      } else if (state.activeTab === 'savings') {
+        tabContent = renderSavingsTab(project);
+      } else {
+        tabContent = renderHistoryTab(project);
+      }
+
+      app.innerHTML = `
+        ${renderHeader(project)}
+        <main class="main-content pb-nav">
+          ${tabContent}
+        </main>
+        ${renderBottomNav()}
+      `;
+    }
+
+    function renderLanguageOnboarding() {
+      const langs = [
+        { code: 'it', label: 'Italiano', flag: '🇮🇹' },
+        { code: 'en', label: 'English', flag: '🇬🇧' },
+        { code: 'es', label: 'Español', flag: '🇪🇸' },
+        { code: 'fr', label: 'Français', flag: '🇫🇷' },
+        { code: 'de', label: 'Deutsch', flag: '🇩🇪' }
+      ];
+
+      return `
+        <div class="onboarding-wrap safe-top safe-bottom">
+          <div class="text-center mb-5">
+            <div class="logo-box" style="overflow:hidden;padding:0;"><img src="./icon-192.png" alt="MyBudget" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+            <h1 class="text-2xl font-extrabold" style="margin:0;">Welcome to MyBudget</h1>
+            <p class="c-sec text-base mt-2">Select your language</p>
+          </div>
+          <div class="stack-3">
+            ${langs.map(l => `
+              <button onclick="selectInitialLanguage('${l.code}')" class="ios-btn lang-btn">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">${l.flag}</span>
+                  <span class="text-base font-bold">${l.label}</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="c-muted">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNotificationOnboarding() {
+      return `
+        <div class="onboarding-wrap safe-top safe-bottom">
+          <div class="card-lg text-center stack-4">
+            <div class="logo-box" style="overflow:hidden;padding:0;"><img src="./icon-192.png" alt="MyBudget" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+            <h1 class="text-xl font-extrabold" style="margin:0;">🔔 ${escapeHtml(t('notifOnboardTitle'))}</h1>
+            <p class="text-sm c-sec leading-relaxed" style="margin:0;">${escapeHtml(t('notifOnboardBody'))}</p>
+            <div class="sub-box text-xs c-sec leading-relaxed">${escapeHtml(t('notifOnboardHint'))}</div>
+            <div class="stack-2 pt-2">
+              <button onclick="completeNotificationOnboarding(true)" class="ios-btn btn btn-blue w-full">
+                ${escapeHtml(t('notifOnboardAllow'))}
+              </button>
+              <button onclick="completeNotificationOnboarding(false)" class="ios-btn btn btn-muted w-full">
+                ${escapeHtml(t('notifOnboardSkip'))}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function completeNotificationOnboarding(allow) {
+      state.notifOnboardingDone = true;
+      state.notificationsEnabled = !!allow;
+      saveState();
+      if (allow) requestAutoNotificationPermission(true);
+      render();
+    }
+
+    function selectInitialLanguage(langCode) {
+      state.lang = langCode;
+      saveState();
+      render();
+    }
+
+    function renderHeader(project) {
+      const todayStr = getTodayStr();
+      const endDateStr = addDaysStr(project.nextResetDate, -1);
+      const daysRemaining = diffDays(todayStr, project.nextResetDate);
+      const cycleLabel = `${formatShortDate(project.currentCycleStart)} – ${formatShortDate(endDateStr >= project.currentCycleStart ? endDateStr : project.currentCycleStart)}`;
+      const daysText = daysRemaining <= 0
+        ? t('todayReset')
+        : `${daysRemaining} ${daysRemaining === 1 ? t('dayLeft') : t('daysLeft')}`;
+
+      return `
+        <header class="app-header safe-top">
+          <div class="header-row">
+            <div class="min-w-0">
+              <h1 class="header-title">${escapeHtml(project.name)}</h1>
+              <div class="header-sub">
+                <span>${cycleLabel}</span>
+                <span>•</span>
+                <span class="font-semibold c-blue">${daysText}</span>
+              </div>
+            </div>
+            <button onclick="openSettingsMenu()" aria-label="Menu" class="ios-btn menu-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderBottomNav() {
+      const tabs = [
+        {
+          id: 'budget',
+          label: t('tabBudget'),
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>`
+        },
+        {
+          id: 'savings',
+          label: t('tabSavings'),
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>`
+        },
+        {
+          id: 'history',
+          label: t('tabHistory'),
+          icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>`
+        }
+      ];
+
+      return `
+        <nav class="bottom-nav safe-bottom">
+          <div class="bottom-nav-inner">
+            ${tabs.map(tab => `
+              <button onclick="switchTab('${tab.id}')" class="nav-item ${state.activeTab === tab.id ? 'active' : ''}">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">${tab.icon}</svg>
+                <span>${escapeHtml(tab.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </nav>
+      `;
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /**
+     * ----------------------------------------------------------------------------
+     * 8A. TAB 1: BUDGET / PROGETTO
+     * ----------------------------------------------------------------------------
+     */
+    function dismissExpiryBanner() {
+      state.dismissedExpiryDate = getTodayStr();
+      saveState();
+      render();
+    }
+
+    function renderBudgetTab(project) {
+      const todayStr = getTodayStr();
+      const m = calculateProjectMetrics(project, todayStr);
+      const balanceColor = m.availableBalance < 0 ? 'c-red' : 'c-green';
+
+      const expiring = getExpiringItems(project);
+      const showExpiryBanner = expiring.length > 0 && state.dismissedExpiryDate !== todayStr;
+      const expiryBannerHtml = showExpiryBanner ? `
+        <div class="expiry-banner">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🔔</span>
+              <span class="text-xs font-bold uppercase c-amber">${escapeHtml(t('expiringBannerTitle'))}</span>
+            </div>
+            <button onclick="dismissExpiryBanner()" class="text-xs font-bold c-amber">${escapeHtml(t('dismiss'))}</button>
+          </div>
+          <div class="stack-2">
+            ${expiring.map(item => `
+              <div class="flex items-center justify-between text-xs gap-2">
+                <span class="font-bold truncate">${escapeHtml(item.name)}</span>
+                <span class="shrink-0 font-bold c-amber">${escapeHtml(getExpiryBadgeText(item.daysLeft))} (${formatShortDate(item.endDate)})</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const outflowsHtml = (project.fixedOutflows || []).map(item => {
+        const scheduled = isItemScheduled(item, todayStr);
+        const daysExp = getDaysToExpiry(item, todayStr);
+        const rangeTxt = formatDateRangeLabel(item);
+        return `
+          <div class="divider-top" style="padding:10px 0;">
+            <div class="flex items-center justify-between gap-2 text-sm">
+              <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                <span class="dot ${scheduled ? 'dot-gray' : 'dot-red'}"></span>
+                <span class="${scheduled ? 'c-muted' : ''} truncate">${escapeHtml(item.name)}</span>
+                ${scheduled ? `<span class="badge badge-gray">${escapeHtml(t('scheduledBadge'))}</span>` : ''}
+                ${daysExp !== null && daysExp >= 0 && daysExp <= 2 ? `<span class="badge badge-amber">${escapeHtml(getExpiryBadgeText(daysExp))}</span>` : ''}
+              </div>
+              <span class="font-bold shrink-0 ${scheduled ? 'c-muted line-through' : ''}">-${formatMoney(item.amount)}</span>
+            </div>
+            ${rangeTxt ? `
+              <div class="flex items-center justify-between pl-4 mt-1 gap-2">
+                <span class="text-11 c-muted">${escapeHtml(rangeTxt)}</span>
+                ${item.endDate && item.notify !== false && state.notificationsEnabled !== false ? `<span class="text-10 font-semibold c-blue shrink-0">🔔 ${escapeHtml(t('autoAlertActive'))}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const activeFixedSavingsList = (project.fixedSavings || []).filter(item => !item.expired);
+      const savingsHtml = activeFixedSavingsList.map(item => {
+        const scheduled = isItemScheduled(item, todayStr);
+        const daysExp = getDaysToExpiry(item, todayStr);
+        const rangeTxt = formatDateRangeLabel(item);
+        return `
+          <div class="divider-top" style="padding:10px 0;">
+            <div class="flex items-center justify-between gap-2 text-sm">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="dot ${scheduled ? 'dot-gray' : 'dot-purple'}"></span>
+                  <span class="${scheduled ? 'c-muted' : ''} truncate">${escapeHtml(item.name)}</span>
+                  ${scheduled ? `<span class="badge badge-gray">${escapeHtml(t('scheduledBadge'))}</span>` : ''}
+                  ${daysExp !== null && daysExp >= 0 && daysExp <= 2 ? `<span class="badge badge-amber">${escapeHtml(getExpiryBadgeText(daysExp))}</span>` : ''}
+                </div>
+                <div class="text-xs c-purple font-semibold pl-4 mt-1">${escapeHtml(t('accumulated'))}: ${formatMoney(item.accumulated)}</div>
+              </div>
+              <span class="font-bold shrink-0 ${scheduled ? 'c-muted line-through' : ''}">-${formatMoney(item.amount)}</span>
+            </div>
+            ${rangeTxt ? `
+              <div class="flex items-center justify-between pl-4 mt-1 gap-2">
+                <span class="text-11 c-muted">${escapeHtml(rangeTxt)}</span>
+                ${item.endDate && item.notify !== false && state.notificationsEnabled !== false ? `<span class="text-10 font-semibold c-blue shrink-0">🔔 ${escapeHtml(t('autoAlertActive'))}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const hasFixed = (project.fixedOutflows || []).length > 0 || activeFixedSavingsList.length > 0;
+      const transactions = project.transactions || [];
+      const movementsHtml = transactions.length === 0
+        ? `
+          <div class="text-center" style="padding:32px 16px;">
+            <p class="text-sm font-semibold c-sec" style="margin:0;">${escapeHtml(t('noMovements'))}</p>
+            <p class="text-xs c-muted mt-1" style="margin-bottom:0;">${escapeHtml(t('noMovementsSub'))}</p>
+          </div>
+        `
+        : transactions.map(tx => {
+            const isExp = tx.type === 'expense';
+            const signAmount = isExp ? `-${formatMoney(tx.amount)}` : `+${formatMoney(tx.amount)}`;
+            const labelText = tx.note ? `${signAmount} · ${escapeHtml(tx.note)}` : signAmount;
+            return `
+              <div onclick="openEditTransactionModal('${tx.id}')" class="tx-row">
+                <div class="min-w-0" style="padding-right:12px;">
+                  <div class="text-15 font-bold ${isExp ? 'c-red' : 'c-green'} truncate">${labelText}</div>
+                  <div class="text-xs c-muted mt-1">${formatTimestamp(tx.createdAt)}</div>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="c-muted shrink-0">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        ${expiryBannerHtml}
+
+        <!-- 1. Starting Amount -->
+        <div class="card card-pad flex items-center justify-between">
+          <span class="text-sm font-medium c-sec">${escapeHtml(t('startingAmount'))}</span>
+          <span class="text-base font-extrabold">${formatMoney(project.startingAmount)}</span>
+        </div>
+
+        <!-- 2. Fixed Expenses -->
+        <div class="card">
+          <button onclick="toggleFixedExpanded()" class="w-full card-pad flex items-center justify-between text-left">
+            <div>
+              <div class="text-sm font-bold flex items-center gap-2">
+                <span>${escapeHtml(t('fixedExpenses'))}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="c-muted chevron ${state.fixedExpanded ? 'open' : ''}">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+              <div class="text-xs c-muted mt-1">
+                ${escapeHtml(t('fixedOutflows'))}: ${formatMoney(m.totalFixedOutflows)} · ${escapeHtml(t('fixedSavings'))}: ${formatMoney(m.totalFixedSavings)}
+              </div>
+            </div>
+            <span class="text-base font-extrabold c-red">-${formatMoney(m.totalFixedAll)}</span>
+          </button>
+
+          ${state.fixedExpanded ? `
+            <div style="padding:0 16px 14px 16px;">
+              ${!hasFixed ? `<p class="text-xs c-muted divider-top pt-2">${escapeHtml(t('noFixedItems'))}</p>` : ''}
+              ${outflowsHtml}
+              ${savingsHtml}
+              <button onclick="openEditProjectModal()" class="ios-btn btn btn-sm btn-muted c-blue w-full mt-3">
+                + ${escapeHtml(t('addFixed'))} / ${escapeHtml(t('editProject'))}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- 3. Available Balance Hero Card -->
+        <div class="card-lg text-center">
+          <div class="text-xs font-bold uppercase c-muted">${escapeHtml(t('availableBalance'))}</div>
+          <div class="text-4xl font-extrabold ${balanceColor}" style="margin:8px 0 20px 0; letter-spacing:-0.03em;">
+            ${formatMoney(m.availableBalance)}
+          </div>
+          <div class="grid-2">
+            <button onclick="openAddTransactionModal('expense')" class="ios-btn btn btn-red">
+              <span class="text-xl" style="line-height:1;">−</span>
+              <span>${escapeHtml(t('addExpense'))}</span>
+            </button>
+            <button onclick="openAddTransactionModal('income')" class="ios-btn btn btn-green">
+              <span class="text-xl" style="line-height:1;">+</span>
+              <span>${escapeHtml(t('addIncome'))}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Movements -->
+        <div class="card">
+          <div class="card-pad flex items-center justify-between">
+            <h2 class="text-sm font-bold" style="margin:0;">${escapeHtml(t('movementsTitle'))}</h2>
+            <span class="text-xs font-bold c-muted">${transactions.length}</span>
+          </div>
+          <div>${movementsHtml}</div>
+        </div>
+      `;
+    }
+
+    function toggleFixedExpanded() {
+      state.fixedExpanded = !state.fixedExpanded;
+      render();
+    }
+
+    /**
+     * ----------------------------------------------------------------------------
+     * 8B. TAB 2: SAVINGS / RISPARMI
+     * ----------------------------------------------------------------------------
+     */
+    function renderSavingsTab(project) {
+      const todayStr = getTodayStr();
+      const monthlySav = round2(project.monthlySavings || 0);
+      const freeSav = round2(project.freeSavings || 0);
+      const freeLog = project.freeSavingsLog || [];
+      const fixedPots = project.fixedSavings || [];
+
+      return `
+        <!-- 1. Monthly Savings -->
+        <div class="card-lg">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('monthlySavingsTitle'))}</h2>
+            <span class="badge badge-blue">${escapeHtml(t('autoBadge'))}</span>
+          </div>
+          <p class="text-xs c-sec leading-relaxed mb-3" style="margin-top:4px;">${escapeHtml(t('monthlySavingsSub'))}</p>
+          <div class="text-3xl font-extrabold ${monthlySav < 0 ? 'c-red' : 'c-green'}">${formatMoney(monthlySav)}</div>
+        </div>
+
+        <!-- 2. Free Savings -->
+        <div class="card-lg">
+          <h2 class="text-base font-bold mb-1" style="margin:0;">${escapeHtml(t('freeSavingsTitle'))}</h2>
+          <p class="text-xs c-sec leading-relaxed mb-3" style="margin-top:4px;">${escapeHtml(t('freeSavingsSub'))}</p>
+          <div class="text-3xl font-extrabold mb-4">${formatMoney(freeSav)}</div>
+          <div class="grid-2 mb-4">
+            <button onclick="openFreeSavingsModal('add')" class="ios-btn btn btn-sm btn-blue">+ ${escapeHtml(t('addMoney'))}</button>
+            <button onclick="openFreeSavingsModal('withdraw')" class="ios-btn btn btn-sm btn-muted">− ${escapeHtml(t('withdrawMoney'))}</button>
+          </div>
+          <div class="divider-top pt-3">
+            <div class="text-11 font-bold uppercase c-muted mb-2">${escapeHtml(t('freeSavingsLog'))}</div>
+            ${freeLog.length === 0 ? `<p class="text-xs c-muted">${escapeHtml(t('noFreeSavingsLog'))}</p>` : `
+              <div style="max-height:220px; overflow-y:auto;">
+                ${freeLog.map(item => `
+                  <div class="flex items-center justify-between gap-2 divider-top" style="padding:10px 0;">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold ${item.type === 'add' ? 'c-green' : 'c-red'} truncate">
+                        ${item.type === 'add' ? '+' : '-'}${formatMoney(item.amount)}${item.note ? ` · ${escapeHtml(item.note)}` : ''}
+                      </div>
+                      <div class="text-11 c-muted">${formatTimestamp(item.createdAt)}</div>
+                    </div>
+                    <button onclick="deleteFreeSavingsItem('${item.id}')" class="c-muted" style="padding:6px;">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+
+        <!-- 3. Fixed Pots -->
+        <div class="card-lg">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('fixedPotsTitle'))}</h2>
+            <button onclick="openEditProjectModal()" class="text-xs font-bold c-blue">+ ${escapeHtml(t('addFixed'))}</button>
+          </div>
+          <p class="text-xs c-sec leading-relaxed mb-4" style="margin-top:4px;">${escapeHtml(t('fixedPotsSub'))}</p>
+
+          ${fixedPots.length === 0 ? `<p class="text-xs c-muted">${escapeHtml(t('noFixedPots'))}</p>` : `
+            <div class="stack-3">
+              ${fixedPots.map(pot => {
+                const rangeTxt = formatDateRangeLabel(pot);
+                const daysExp = getDaysToExpiry(pot, todayStr);
+                return `
+                  <div class="sub-box flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1-5 flex-wrap">
+                        <span class="text-sm font-bold truncate">${escapeHtml(pot.name)}</span>
+                        ${pot.expired ? `<span class="badge badge-green">${escapeHtml(t('completedBadge'))}</span>` : ''}
+                        ${daysExp !== null && daysExp >= 0 && daysExp <= 2 ? `<span class="badge badge-amber">${escapeHtml(getExpiryBadgeText(daysExp))}</span>` : ''}
+                      </div>
+                      <div class="text-xs c-sec mt-1">${pot.expired ? escapeHtml(t('completedBadge')) : `+${formatMoney(pot.amount)}${escapeHtml(t('perMonth'))}`}</div>
+                      ${rangeTxt ? `<div class="text-11 c-muted mt-1">${escapeHtml(rangeTxt)}</div>` : ''}
+                      <div class="text-lg font-extrabold c-purple mt-1">${formatMoney(pot.accumulated)}</div>
+                      ${pot.endDate && !pot.expired && pot.notify !== false && state.notificationsEnabled !== false ? `
+                        <div class="mt-1 text-10 font-semibold c-blue">🔔 ${escapeHtml(t('autoAlertActive'))}</div>
+                      ` : ''}
+                    </div>
+                    <button onclick="openWithdrawPotModal('${pot.id}')" class="ios-btn btn btn-xs btn-outline shrink-0">
+                      ${escapeHtml(t('useWithdraw'))}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /**
+     * ----------------------------------------------------------------------------
+     * 8C. TAB 3: HISTORY & INTERACTIVE SPENDING HISTOGRAM
+     * ----------------------------------------------------------------------------
+     */
+    function buildHistoryChartSeries(project) {
+      const months = t('monthsShort');
+      const currentMetrics = calculateProjectMetrics(project);
+      const currentYear = (project.currentCycleStart || getTodayStr()).slice(0, 4);
+      const currentMonthIdx = Math.max(0, parseInt((project.currentCycleStart || getTodayStr()).slice(5, 7), 10) - 1);
+
+      const closedChrono = [...(project.history || [])].reverse().map((h, i) => {
+        const y = (h.cycleStart || getTodayStr()).slice(0, 4);
+        const mIdx = Math.max(0, parseInt((h.cycleStart || getTodayStr()).slice(5, 7), 10) - 1);
+        return {
+          key: h.id || `h-${i}`,
+          year: y,
+          label: `${months[mIdx]} ${y.slice(2)}`,
+          fullLabel: `${formatShortDate(h.cycleStart, true)} – ${formatShortDate(h.cycleEnd, true)}`,
+          fixed: round2(h.totalFixedOutflows || 0),
+          variable: round2(h.totalVariableExpenses || 0),
+          totalExpenses: round2((h.totalFixedOutflows || 0) + (h.totalVariableExpenses || 0)),
+          net: round2(h.netResult || 0),
+          isCurrent: false
+        };
+      });
+
+      const currentPoint = {
+        key: 'current-cycle',
+        year: currentYear,
+        label: `${months[currentMonthIdx]}*`,
+        fullLabel: `${formatShortDate(project.currentCycleStart, true)} (${t('currentMonthTag')})`,
+        fixed: currentMetrics.totalFixedOutflows,
+        variable: currentMetrics.totalVariableExpenses,
+        totalExpenses: round2(currentMetrics.totalFixedOutflows + currentMetrics.totalVariableExpenses),
+        net: currentMetrics.availableBalance,
+        isCurrent: true
+      };
+
+      const allPoints = [...closedChrono, currentPoint];
+      const availableYears = Array.from(new Set(allPoints.map(p => p.year))).sort();
+
+      if (state.historyChartMode === 'yearly') {
+        const byYear = {};
+        allPoints.forEach(p => {
+          if (!byYear[p.year]) {
+            byYear[p.year] = {
+              key: `year-${p.year}`,
+              year: p.year,
+              label: p.year,
+              fullLabel: p.year,
+              fixed: 0,
+              variable: 0,
+              totalExpenses: 0,
+              net: 0,
+              isCurrent: false
+            };
+          }
+          byYear[p.year].fixed = round2(byYear[p.year].fixed + p.fixed);
+          byYear[p.year].variable = round2(byYear[p.year].variable + p.variable);
+          byYear[p.year].totalExpenses = round2(byYear[p.year].totalExpenses + p.totalExpenses);
+          byYear[p.year].net = round2(byYear[p.year].net + p.net);
+          if (p.isCurrent) byYear[p.year].isCurrent = true;
+        });
+        return { availableYears, points: availableYears.map(y => byYear[y]) };
+      }
+
+      const filtered = state.historyChartYear === 'all'
+        ? allPoints
+        : allPoints.filter(p => p.year === state.historyChartYear);
+
+      return { availableYears, points: filtered };
+    }
+
+    function renderHistoryHistogram(project) {
+      const { availableYears, points } = buildHistoryChartSeries(project);
+      if (state.historyChartYear !== 'all' && !availableYears.includes(state.historyChartYear)) {
+        state.historyChartYear = 'all';
+      }
+
+      const metric = state.historyChartMetric;
+      const selectedPoint = points.find(p => p.key === state.selectedChartKey) || points[points.length - 1] || null;
+
+      let chartBarsHtml = '';
+      if (!points.length) {
+        chartBarsHtml = `<p class="text-xs c-muted text-center" style="padding:32px 0;">${escapeHtml(t('chartNoData'))}</p>`;
+      } else if (metric === 'net') {
+        const maxAbs = Math.max(1, ...points.map(p => Math.abs(p.net)));
+        chartBarsHtml = `
+          <div class="chart-scroll">
+            <div class="chart-row-net">
+              ${points.map(p => {
+                const isPos = p.net >= 0;
+                const pxH = Math.max(8, Math.round((Math.abs(p.net) / maxAbs) * 46));
+                const isSel = selectedPoint && selectedPoint.key === p.key;
+                return `
+                  <button type="button" onclick="selectChartBar('${p.key}')" class="bar-col">
+                    <div class="net-half-top">
+                      ${isPos ? `
+                        <span class="text-10 font-bold c-green mb-1">${formatCompactMoney(p.net, true)}</span>
+                        <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:8px 8px 0 0; background:${p.isCurrent ? 'rgba(52,199,89,0.45)' : '#34C759'}; ${p.isCurrent ? 'border:2px dashed #34C759;' : ''}"></div>
+                      ` : ''}
+                    </div>
+                    <div class="net-axis"></div>
+                    <div class="net-half-bot">
+                      ${!isPos ? `
+                        <div class="${isSel ? 'bar-selected' : ''}" style="width:28px; height:${pxH}px; border-radius:0 0 8px 8px; background:${p.isCurrent ? 'rgba(255,59,48,0.45)' : '#FF3B30'}; ${p.isCurrent ? 'border:2px dashed #FF3B30;' : ''}"></div>
+                        <span class="text-10 font-bold c-red mt-1">${formatCompactMoney(p.net)}</span>
+                      ` : ''}
+                    </div>
+                    <span class="text-10 font-bold mt-1 truncate w-full text-center ${isSel ? 'c-blue' : 'c-sec'}">${escapeHtml(p.label)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const getVal = p => (metric === 'variable' ? p.variable : p.totalExpenses);
+        const maxVal = Math.max(1, ...points.map(getVal));
+        const maxPx = 110;
+
+        chartBarsHtml = `
+          <div class="chart-scroll">
+            <div class="chart-row">
+              ${points.map(p => {
+                const val = getVal(p);
+                const totalH = val > 0 ? Math.max(8, Math.round((val / maxVal) * maxPx)) : 4;
+                const isSel = selectedPoint && selectedPoint.key === p.key;
+
+                let barInner = '';
+                if (metric === 'variable') {
+                  barInner = `<div class="bar-stack ${p.isCurrent ? 'bar-current' : ''} ${isSel ? 'bar-selected' : ''}" style="height:${totalH}px; background:${p.isCurrent ? 'rgba(0,122,255,0.38)' : '#007AFF'};"></div>`;
+                } else {
+                  const fixedH = val > 0 ? Math.round((p.fixed / val) * totalH) : 0;
+                  const varH = Math.max(0, totalH - fixedH);
+                  barInner = `
+                    <div class="bar-stack ${p.isCurrent ? 'bar-current' : ''} ${isSel ? 'bar-selected' : ''}" style="height:${totalH}px;">
+                      ${varH > 0 ? `<div style="width:100%; height:${varH}px; background:${p.isCurrent ? 'rgba(255,149,0,0.6)' : '#FF9500'};"></div>` : ''}
+                      ${fixedH > 0 ? `<div style="width:100%; height:${fixedH}px; background:${p.isCurrent ? 'rgba(255,59,48,0.6)' : '#FF3B30'};"></div>` : ''}
+                      ${val === 0 ? `<div style="width:100%; height:100%; background:var(--elevated);"></div>` : ''}
+                    </div>
+                  `;
+                }
+
+                return `
+                  <button type="button" onclick="selectChartBar('${p.key}')" class="bar-col">
+                    <span class="text-10 font-bold c-sec mb-1">${formatCompactMoney(val)}</span>
+                    ${barInner}
+                    <span class="text-10 font-bold mt-1 truncate w-full text-center ${isSel ? 'c-blue' : 'c-sec'}">${escapeHtml(p.label)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const legendHtml = metric === 'expenses'
+        ? `
+          <div class="flex items-center gap-3 text-11 c-sec mt-2">
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#FF3B30;display:inline-block;"></span>${escapeHtml(t('legendFixed'))}</span>
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#FF9500;display:inline-block;"></span>${escapeHtml(t('legendVariable'))}</span>
+            <span class="text-10 c-muted" style="margin-left:auto;">* = ${escapeHtml(t('currentMonthTag'))}</span>
+          </div>
+        `
+        : metric === 'net'
+        ? `
+          <div class="flex items-center gap-3 text-11 c-sec mt-2">
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#34C759;display:inline-block;"></span>${escapeHtml(t('legendSurplus'))}</span>
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#FF3B30;display:inline-block;"></span>${escapeHtml(t('legendDeficit'))}</span>
+            <span class="text-10 c-muted" style="margin-left:auto;">* = ${escapeHtml(t('currentMonthTag'))}</span>
+          </div>
+        `
+        : `
+          <div class="flex items-center justify-between text-11 c-sec mt-2">
+            <span class="flex items-center gap-1"><span style="width:10px;height:10px;border-radius:3px;background:#007AFF;display:inline-block;"></span>${escapeHtml(t('legendVariable'))}</span>
+            <span class="text-10 c-muted">* = ${escapeHtml(t('currentMonthTag'))}</span>
+          </div>
+        `;
+
+      const selectedDetailsHtml = selectedPoint ? `
+        <div class="mt-3 pt-3 divider-top flex items-center justify-between text-xs gap-2">
+          <div class="min-w-0">
+            <div class="font-bold truncate">${escapeHtml(selectedPoint.fullLabel)}</div>
+            <div class="text-11 c-sec mt-1">
+              ${escapeHtml(t('legendFixed'))}: ${formatMoney(selectedPoint.fixed)} · ${escapeHtml(t('legendVariable'))}: ${formatMoney(selectedPoint.variable)}
+            </div>
+          </div>
+          <div class="text-right shrink-0 font-extrabold text-sm ${metric === 'net' ? (selectedPoint.net >= 0 ? 'c-green' : 'c-red') : ''}">
+            ${metric === 'net' ? formatMoney(selectedPoint.net, true) : formatMoney(metric === 'variable' ? selectedPoint.variable : selectedPoint.totalExpenses)}
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="card-lg" style="padding:16px;">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('chartTitle'))}</h2>
+            <div class="segmented">
+              <button onclick="setChartMode('monthly')" class="seg-btn ${state.historyChartMode === 'monthly' ? 'active' : ''}">${escapeHtml(t('chartMonthly'))}</button>
+              <button onclick="setChartMode('yearly')" class="seg-btn ${state.historyChartMode === 'yearly' ? 'active' : ''}">${escapeHtml(t('chartYearly'))}</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+            <div class="flex gap-1-5 flex-wrap">
+              ${[
+                { id: 'expenses', label: t('metricExpenses') },
+                { id: 'variable', label: t('metricVariable') },
+                { id: 'net', label: t('metricNet') }
+              ].map(opt => `
+                <button onclick="setChartMetric('${opt.id}')" class="chip ${metric === opt.id ? 'active' : ''}">${escapeHtml(opt.label)}</button>
+              `).join('')}
+            </div>
+            ${state.historyChartMode === 'monthly' ? `
+              <select onchange="setChartYear(this.value)" style="padding:5px 10px; border-radius:10px; background:var(--elevated); border:1px solid var(--border); font-size:12px !important; font-weight:700;">
+                <option value="all" ${state.historyChartYear === 'all' ? 'selected' : ''}>${escapeHtml(t('chartAllYears'))}</option>
+                ${availableYears.map(y => `<option value="${y}" ${state.historyChartYear === y ? 'selected' : ''}>${y}</option>`).join('')}
+              </select>
+            ` : ''}
+          </div>
+
+          ${chartBarsHtml}
+          ${legendHtml}
+          ${selectedDetailsHtml}
+        </div>
+      `;
+    }
+
+    function setChartMode(mode) { state.historyChartMode = mode; state.selectedChartKey = null; render(); }
+    function setChartMetric(metric) { state.historyChartMetric = metric; render(); }
+    function setChartYear(year) { state.historyChartYear = year; state.selectedChartKey = null; render(); }
+    function selectChartBar(key) { state.selectedChartKey = key; render(); }
+
+    function renderHistoryTab(project) {
+      const history = project.history || [];
+      const chartHtml = renderHistoryHistogram(project);
+
+      if (history.length === 0) {
+        return `
+          ${chartHtml}
+          <div class="card-lg text-center">
+            <div class="sub-box flex items-center justify-center" style="width:48px;height:48px;margin:0 auto 12px auto;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="c-muted">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h2 class="text-base font-bold" style="margin:0;">${escapeHtml(t('noHistory'))}</h2>
+            <p class="text-xs c-sec mt-1" style="margin-bottom:0;">${escapeHtml(t('noHistorySub'))}</p>
+          </div>
+        `;
+      }
+
+      return `
+        ${chartHtml}
+        <div class="stack-3">
+          ${history.map(item => {
+            const isPos = item.netResult >= 0;
+            const expanded = !!state.expandedHistoryIds[item.id];
+            const txs = item.transactions || [];
+            return `
+              <div class="card card-pad">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <div class="text-sm font-bold">${formatShortDate(item.cycleStart, true)} – ${formatShortDate(item.cycleEnd, true)}</div>
+                    <div class="text-11 c-muted mt-1">${isPos ? escapeHtml(t('transferredToSavings')) : escapeHtml(t('deductedFromSavings'))}</div>
+                  </div>
+                  <div class="text-lg font-extrabold ${isPos ? 'c-green' : 'c-red'}">${formatMoney(item.netResult, true)}</div>
+                </div>
+
+                <div class="sub-box grid-2 text-xs">
+                  <div class="flex justify-between"><span class="c-sec">${escapeHtml(t('startingAmount'))}:</span><span class="font-bold">${formatMoney(item.startingAmount)}</span></div>
+                  <div class="flex justify-between"><span class="c-sec">${escapeHtml(t('fixedOutflows'))}:</span><span class="font-bold">-${formatMoney(item.totalFixedOutflows)}</span></div>
+                  <div class="flex justify-between"><span class="c-sec">${escapeHtml(t('fixedSavings'))}:</span><span class="font-bold">-${formatMoney(item.totalFixedSavings)}</span></div>
+                  <div class="flex justify-between"><span class="c-sec">${escapeHtml(t('variableExpenses'))}:</span><span class="font-bold">-${formatMoney(item.totalVariableExpenses)}</span></div>
+                  ${item.totalExtraIncome > 0 ? `
+                    <div class="flex justify-between divider-top pt-2" style="grid-column:1 / -1;">
+                      <span class="c-sec">${escapeHtml(t('extraIncome'))}:</span>
+                      <span class="font-bold c-green">+${formatMoney(item.totalExtraIncome)}</span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                ${txs.length > 0 ? `
+                  <button onclick="toggleHistoryDetails('${item.id}')" class="mt-3 text-xs font-bold c-blue">
+                    ${expanded ? escapeHtml(t('hideTransactions')) : `${escapeHtml(t('viewTransactions'))} (${txs.length})`}
+                  </button>
+                  ${expanded ? `
+                    <div class="mt-2 divider-top pt-2">
+                      ${txs.map(tx => `
+                        <div class="flex justify-between text-xs" style="padding:6px 0;">
+                          <span class="font-bold ${tx.type === 'expense' ? 'c-red' : 'c-green'}">
+                            ${tx.type === 'expense' ? '-' : '+'}${formatMoney(tx.amount)}${tx.note ? ` · ${escapeHtml(tx.note)}` : ''}
+                          </span>
+                          <span class="c-muted">${formatTimestamp(tx.createdAt)}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleHistoryDetails(id) {
+      state.expandedHistoryIds[id] = !state.expandedHistoryIds[id];
+      render();
+    }
+
+    /**
+     * ============================================================================
+     * 9. MODALS: OCCASIONAL TRANSACTIONS, FREE SAVINGS, POT WITHDRAWAL
+     * ============================================================================
+     */
+    function openAddTransactionModal(type) {
+      const isExp = type === 'expense';
+      openModal(`
+        <form id="tx-form" class="p-6 stack-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(isExp ? t('newExpenseTitle') : t('newIncomeTitle'))}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+          </div>
+
+          <div>
+            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency}) *</label>
+            <input type="text" inputmode="decimal" id="tx-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
+          </div>
+
+          <div>
+            <label class="field-label">${escapeHtml(t('noteLabel'))}</label>
+            <input type="text" id="tx-note" placeholder="${escapeHtml(isExp ? t('notePlaceholderExpense') : t('notePlaceholderIncome'))}" class="input" />
+          </div>
+
+          ${!isExp ? `
+            <div>
+              <label class="field-label">${escapeHtml(t('destinationLabel'))}</label>
+              <div class="grid-2">
+                <label class="radio-pill">
+                  <input type="radio" name="tx-dest" value="budget" checked />
+                  <div class="radio-pill-box">${escapeHtml(t('destBudget'))}</div>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="tx-dest" value="freeSavings" />
+                  <div class="radio-pill-box">${escapeHtml(t('destFreeSavings'))}</div>
+                </label>
+              </div>
+            </div>
+          ` : ''}
+
+          <button type="submit" class="ios-btn btn w-full ${isExp ? 'btn-red' : 'btn-green'}">${escapeHtml(t('save'))}</button>
+        </form>
+      `);
+
+      document.getElementById('tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseAmount(document.getElementById('tx-amount').value);
+        if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        const note = document.getElementById('tx-note').value.trim();
+        const project = getActiveProject();
+
+        if (!isExp) {
+          const dest = document.querySelector('input[name="tx-dest"]:checked').value;
+          if (dest === 'freeSavings') {
+            project.freeSavings = round2((project.freeSavings || 0) + amount);
+            project.freeSavingsLog = project.freeSavingsLog || [];
+            project.freeSavingsLog.unshift({ id: uid(), type: 'add', amount, note, createdAt: new Date().toISOString() });
+            saveState(); closeModal(); showToast(t('toastSaved'), 'success'); render(); return;
+          }
+        }
+
+        project.transactions = project.transactions || [];
+        project.transactions.unshift({ id: uid(), type, amount, note, createdAt: new Date().toISOString() });
+        saveState(); closeModal(); render();
+      });
+    }
+
+    function openEditTransactionModal(txId) {
+      const project = getActiveProject();
+      const tx = (project.transactions || []).find(item => item.id === txId);
+      if (!tx) return;
+
+      openModal(`
+        <form id="edit-tx-form" class="p-6 stack-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(t('editMovementTitle'))}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency})</label>
+            <input type="text" inputmode="decimal" id="edit-tx-amount" value="${String(tx.amount).replace('.', ',')}" required class="input font-extrabold text-xl" />
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('noteLabel'))}</label>
+            <input type="text" id="edit-tx-note" value="${escapeHtml(tx.note)}" class="input" />
+          </div>
+          <div class="grid-2 pt-2">
+            <button type="button" id="delete-tx-btn" class="ios-btn btn btn-red-soft">${escapeHtml(t('delete'))}</button>
+            <button type="submit" class="ios-btn btn btn-blue">${escapeHtml(t('save'))}</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('edit-tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseAmount(document.getElementById('edit-tx-amount').value);
+        if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        tx.amount = amount;
+        tx.note = document.getElementById('edit-tx-note').value.trim();
+        saveState(); closeModal(); render();
+      });
+
+      document.getElementById('delete-tx-btn').addEventListener('click', () => {
+        openConfirmDialog({
+          title: t('confirmDeleteTxTitle'),
+          body: t('confirmDeleteTxBody'),
+          confirmText: t('delete'),
+          destructive: true,
+          onConfirm: () => {
+            project.transactions = project.transactions.filter(item => item.id !== txId);
+            saveState(); render();
+          }
+        });
+      });
+    }
+
+    function openFreeSavingsModal(type) {
+      const isAdd = type === 'add';
+      openModal(`
+        <form id="free-sav-form" class="p-6 stack-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(isAdd ? t('addMoney') : t('withdrawMoney'))} · ${escapeHtml(t('freeSavingsTitle'))}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency}) *</label>
+            <input type="text" inputmode="decimal" id="fs-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
+          </div>
+          <div>
+            <label class="field-label">${escapeHtml(t('noteLabel'))}</label>
+            <input type="text" id="fs-note" placeholder="..." class="input" />
+          </div>
+          <button type="submit" class="ios-btn btn w-full ${isAdd ? 'btn-blue' : 'btn-red'}">${escapeHtml(t('save'))}</button>
+        </form>
+      `);
+
+      document.getElementById('free-sav-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseAmount(document.getElementById('fs-amount').value);
+        if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        const note = document.getElementById('fs-note').value.trim();
+        const project = getActiveProject();
+        project.freeSavings = round2((project.freeSavings || 0) + (isAdd ? amount : -amount));
+        project.freeSavingsLog = project.freeSavingsLog || [];
+        project.freeSavingsLog.unshift({ id: uid(), type, amount, note, createdAt: new Date().toISOString() });
+        saveState(); closeModal(); render();
+      });
+    }
+
+    function deleteFreeSavingsItem(id) {
+      const project = getActiveProject();
+      const item = (project.freeSavingsLog || []).find(i => i.id === id);
+      if (!item) return;
+      openConfirmDialog({
+        title: t('confirmDeleteTxTitle'),
+        body: t('confirmDeleteTxBody'),
+        confirmText: t('delete'),
+        destructive: true,
+        onConfirm: () => {
+          project.freeSavings = round2((project.freeSavings || 0) + (item.type === 'add' ? -item.amount : item.amount));
+          project.freeSavingsLog = project.freeSavingsLog.filter(i => i.id !== id);
+          saveState(); render();
+        }
+      });
+    }
+
+    function openWithdrawPotModal(potId) {
+      const project = getActiveProject();
+      const pot = (project.fixedSavings || []).find(p => p.id === potId);
+      if (!pot) return;
+
+      openModal(`
+        <form id="pot-withdraw-form" class="p-6 stack-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(t('withdrawPotTitle'))}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+          </div>
+          <div class="text-sm c-sec">${escapeHtml(pot.name)} · <strong class="c-purple">${formatMoney(pot.accumulated)}</strong></div>
+          <div>
+            <label class="field-label">${escapeHtml(t('amountLabel'))} (${state.currency})</label>
+            <input type="text" inputmode="decimal" id="pot-w-amount" required autofocus placeholder="0,00" class="input font-extrabold text-xl" />
+          </div>
+          <button type="submit" class="ios-btn btn btn-purple w-full">${escapeHtml(t('withdrawMoney'))}</button>
+        </form>
+      `);
+
+      document.getElementById('pot-withdraw-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseAmount(document.getElementById('pot-w-amount').value);
+        if (isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        pot.accumulated = round2(Math.max(0, (pot.accumulated || 0) - amount));
+        if (pot.expired && pot.accumulated <= 0) {
+          project.fixedSavings = project.fixedSavings.filter(p => p.id !== potId);
+        }
+        saveState(); closeModal(); showToast(t('toastSaved'), 'success'); render();
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 10. PROJECT CREATION & EDITING FLOW (WITH OPTIONAL VALIDITY DATES)
+     * ============================================================================
+     */
+    let formOutflows = [];
+    let formSavings = [];
+    let editingOutflowIdx = null;
+    let editingSavingIdx = null;
+
+    function renderProjectFormScreen(existingProject, isFullPage = false) {
+      const isEdit = !!existingProject;
+      formOutflows = isEdit ? JSON.parse(JSON.stringify(existingProject.fixedOutflows || [])) : [];
+      formSavings = isEdit ? JSON.parse(JSON.stringify(existingProject.fixedSavings || [])) : [];
+      editingOutflowIdx = null;
+      editingSavingIdx = null;
+
+      const dayOptions = Array.from({ length: 31 }, (_, i) => {
+        const day = i + 1;
+        const selected = (isEdit ? existingProject.resetDay : 1) === day ? 'selected' : '';
+        return `<option value="${day}" ${selected}>${day}</option>`;
+      }).join('');
+
+      return `
+        <div class="${isFullPage ? 'safe-top safe-bottom p-4' : 'p-6'}">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-xl font-extrabold" style="margin:0;">${escapeHtml(isEdit ? t('editProject') : t('createProject'))}</h2>
+            ${!isFullPage ? `<button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>` : ''}
+          </div>
+
+          <form id="project-form" class="stack-5">
+            <div>
+              <label class="field-label">${escapeHtml(t('projectName'))} *</label>
+              <input type="text" id="pf-name" required value="${isEdit ? escapeHtml(existingProject.name) : ''}" placeholder="${escapeHtml(t('projectNamePlaceholder'))}" class="input input-card" />
+            </div>
+
+            <div>
+              <label class="field-label">${escapeHtml(t('monthlyBudgetLabel'))} (${state.currency}) *</label>
+              <input type="text" inputmode="decimal" id="pf-amount" required value="${isEdit ? String(existingProject.startingAmount).replace('.', ',') : ''}" placeholder="0,00" class="input input-card font-extrabold" />
+            </div>
+
+            <div>
+              <label class="field-label">${escapeHtml(t('resetDayLabel'))}</label>
+              <select id="pf-reset-day" class="input input-card">${dayOptions}</select>
+              <p class="text-11 c-muted mt-1">${escapeHtml(t('resetDayHint'))}</p>
+            </div>
+
+            <!-- Fixed Outflows -->
+            <div class="form-section-box">
+              <div class="text-sm font-bold mb-1">${escapeHtml(t('fixedOutflowsSection'))}</div>
+              <p class="text-11 c-sec mb-3" style="margin-top:0;">${escapeHtml(t('fixedOutflowsHint'))}</p>
+              <div id="pf-outflows-list" class="stack-2 mb-3"></div>
+              <div class="stack-2">
+                <div class="flex gap-2">
+                  <input type="text" id="new-outflow-name" placeholder="${escapeHtml(t('itemNamePlaceholder'))}" class="input input-card input-sm flex-1 min-w-0" />
+                  <input type="text" inputmode="decimal" id="new-outflow-amt" placeholder="${escapeHtml(t('amountPlaceholder'))}" class="input input-card input-sm" style="width:96px;" />
+                </div>
+                <div class="date-row">
+                  <label for="new-outflow-start" class="date-row-label">${escapeHtml(t('dateFromOpt'))}</label>
+                  <input type="date" id="new-outflow-start" class="input input-card input-date" />
+                </div>
+                <div class="date-row">
+                  <label for="new-outflow-end" class="date-row-label">${escapeHtml(t('dateToOpt'))}</label>
+                  <input type="date" id="new-outflow-end" class="input input-card input-date" />
+                </div>
+                <div class="toggle-row">
+                  <span class="text-xs font-bold">🔔 ${escapeHtml(t('enableNotifItem'))}</span>
+                  <label class="ios-switch">
+                    <input type="checkbox" id="new-outflow-notify" />
+                    <span class="ios-slider"></span>
+                  </label>
+                </div>
+                <button type="button" id="btn-add-outflow" class="ios-btn btn btn-sm btn-red w-full">+ ${escapeHtml(t('addFixed'))}</button>
+              </div>
+            </div>
+
+            <!-- Fixed Savings Pots -->
+            <div class="form-section-box">
+              <div class="text-sm font-bold mb-1">${escapeHtml(t('fixedSavingsSection'))}</div>
+              <p class="text-11 c-sec mb-3" style="margin-top:0;">${escapeHtml(t('fixedSavingsHint'))}</p>
+              <div id="pf-savings-list" class="stack-2 mb-3"></div>
+              <div class="stack-2">
+                <div class="flex gap-2">
+                  <input type="text" id="new-saving-name" placeholder="${escapeHtml(t('potNamePlaceholder'))}" class="input input-card input-sm flex-1 min-w-0" />
+                  <input type="text" inputmode="decimal" id="new-saving-amt" placeholder="${escapeHtml(t('amountPlaceholder'))}" class="input input-card input-sm" style="width:96px;" />
+                </div>
+                <div class="date-row">
+                  <label for="new-saving-start" class="date-row-label">${escapeHtml(t('dateFromOpt'))}</label>
+                  <input type="date" id="new-saving-start" class="input input-card input-date" />
+                </div>
+                <div class="date-row">
+                  <label for="new-saving-end" class="date-row-label">${escapeHtml(t('dateToOpt'))}</label>
+                  <input type="date" id="new-saving-end" class="input input-card input-date" />
+                </div>
+                <div class="toggle-row">
+                  <span class="text-xs font-bold">🔔 ${escapeHtml(t('enableNotifItem'))}</span>
+                  <label class="ios-switch">
+                    <input type="checkbox" id="new-saving-notify" />
+                    <span class="ios-slider"></span>
+                  </label>
+                </div>
+                <button type="button" id="btn-add-saving" class="ios-btn btn btn-sm btn-purple w-full">+ ${escapeHtml(t('addFixed'))}</button>
+              </div>
+            </div>
+
+            <button type="submit" class="ios-btn btn btn-blue w-full">${escapeHtml(isEdit ? t('saveProject') : t('createProjectBtn'))}</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderFormFixedLists() {
+      const outEl = document.getElementById('pf-outflows-list');
+      const savEl = document.getElementById('pf-savings-list');
+      const outBtn = document.getElementById('btn-add-outflow');
+      const savBtn = document.getElementById('btn-add-saving');
+
+      if (outBtn) outBtn.textContent = editingOutflowIdx !== null ? `✓ ${t('updateItem')}` : `+ ${t('addFixed')}`;
+      if (savBtn) savBtn.textContent = editingSavingIdx !== null ? `✓ ${t('updateItem')}` : `+ ${t('addFixed')}`;
+
+      if (outEl) {
+        outEl.innerHTML = formOutflows.map((item, idx) => {
+          const range = formatDateRangeLabel(item);
+          return `
+            <div class="card" style="padding:10px 12px; border-radius:12px; ${editingOutflowIdx === idx ? 'border-color:var(--blue);' : ''}">
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span class="truncate font-semibold">${escapeHtml(item.name)}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-bold c-red">-${formatMoney(item.amount)}</span>
+                  <button type="button" onclick="editFormOutflow(${idx})" class="c-blue font-bold text-xs" style="padding:2px 4px;">✎</button>
+                  <button type="button" onclick="removeFormOutflow(${idx})" class="c-muted" style="padding:2px 4px;">✕</button>
+                </div>
+              </div>
+              ${range ? `<div class="text-11 c-muted mt-1">📅 ${escapeHtml(range)}${item.endDate && item.notify !== false ? ' · 🔔' : ''}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (savEl) {
+        savEl.innerHTML = formSavings.map((item, idx) => {
+          const range = formatDateRangeLabel(item);
+          return `
+            <div class="card" style="padding:10px 12px; border-radius:12px; ${editingSavingIdx === idx ? 'border-color:var(--blue);' : ''}">
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <span class="truncate font-semibold">${escapeHtml(item.name)}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-bold c-purple">-${formatMoney(item.amount)}${escapeHtml(t('perMonth'))}</span>
+                  <button type="button" onclick="editFormSaving(${idx})" class="c-blue font-bold text-xs" style="padding:2px 4px;">✎</button>
+                  <button type="button" onclick="removeFormSaving(${idx})" class="c-muted" style="padding:2px 4px;">✕</button>
+                </div>
+              </div>
+              ${range ? `<div class="text-11 c-muted mt-1">📅 ${escapeHtml(range)}${item.endDate && item.notify !== false ? ' · 🔔' : ''}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function editFormOutflow(idx) {
+      const item = formOutflows[idx];
+      if (!item) return;
+      editingOutflowIdx = idx;
+      document.getElementById('new-outflow-name').value = item.name || '';
+      document.getElementById('new-outflow-amt').value = String(item.amount).replace('.', ',');
+      document.getElementById('new-outflow-start').value = item.startDate || '';
+      document.getElementById('new-outflow-end').value = item.endDate || '';
+      document.getElementById('new-outflow-notify').checked = !!(item.endDate && item.notify !== false);
+      renderFormFixedLists();
+    }
+
+    function editFormSaving(idx) {
+      const item = formSavings[idx];
+      if (!item) return;
+      editingSavingIdx = idx;
+      document.getElementById('new-saving-name').value = item.name || '';
+      document.getElementById('new-saving-amt').value = String(item.amount).replace('.', ',');
+      document.getElementById('new-saving-start').value = item.startDate || '';
+      document.getElementById('new-saving-end').value = item.endDate || '';
+      document.getElementById('new-saving-notify').checked = !!(item.endDate && item.notify !== false);
+      renderFormFixedLists();
+    }
+
+    function removeFormOutflow(idx) {
+      formOutflows.splice(idx, 1);
+      if (editingOutflowIdx === idx) editingOutflowIdx = null;
+      renderFormFixedLists();
+    }
+
+    function removeFormSaving(idx) {
+      formSavings.splice(idx, 1);
+      if (editingSavingIdx === idx) editingSavingIdx = null;
+      renderFormFixedLists();
+    }
+
+    function bindProjectFormEvents(existingProject, isFullPage) {
+      renderFormFixedLists();
+
+      document.getElementById('btn-add-outflow').addEventListener('click', () => {
+        const nameEl = document.getElementById('new-outflow-name');
+        const amtEl = document.getElementById('new-outflow-amt');
+        const startEl = document.getElementById('new-outflow-start');
+        const endEl = document.getElementById('new-outflow-end');
+        const notifyEl = document.getElementById('new-outflow-notify');
+
+        const name = nameEl.value.trim();
+        const amount = parseAmount(amtEl.value);
+        const startDate = startEl.value || null;
+        const endDate = endEl.value || null;
+        const notify = !!(endDate && notifyEl && notifyEl.checked);
+
+        if (!name || isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        if (startDate && endDate && endDate < startDate) { showToast(t('dateRangeInvalid'), 'error'); return; }
+
+        if (editingOutflowIdx !== null && formOutflows[editingOutflowIdx]) {
+          formOutflows[editingOutflowIdx] = { ...formOutflows[editingOutflowIdx], name, amount, startDate, endDate, notify };
+          editingOutflowIdx = null;
+        } else {
+          formOutflows.push({ id: uid(), name, amount, startDate, endDate, notify });
+        }
+
+        if (notify && state.notificationsEnabled !== false) requestAutoNotificationPermission(true);
+        nameEl.value = ''; amtEl.value = ''; startEl.value = ''; endEl.value = '';
+        if (notifyEl) notifyEl.checked = false;
+        renderFormFixedLists();
+      });
+
+      document.getElementById('btn-add-saving').addEventListener('click', () => {
+        const nameEl = document.getElementById('new-saving-name');
+        const amtEl = document.getElementById('new-saving-amt');
+        const startEl = document.getElementById('new-saving-start');
+        const endEl = document.getElementById('new-saving-end');
+        const notifyEl = document.getElementById('new-saving-notify');
+
+        const name = nameEl.value.trim();
+        const amount = parseAmount(amtEl.value);
+        const startDate = startEl.value || null;
+        const endDate = endEl.value || null;
+        const notify = !!(endDate && notifyEl && notifyEl.checked);
+
+        if (!name || isNaN(amount) || amount <= 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+        if (startDate && endDate && endDate < startDate) { showToast(t('dateRangeInvalid'), 'error'); return; }
+
+        const todayStr = getTodayStr();
+        if (editingSavingIdx !== null && formSavings[editingSavingIdx]) {
+          const prev = formSavings[editingSavingIdx];
+          const reopened = !endDate || endDate >= todayStr;
+          formSavings[editingSavingIdx] = { ...prev, name, amount, startDate, endDate, notify, expired: reopened ? false : prev.expired };
+          editingSavingIdx = null;
+        } else {
+          const startsInFuture = !!(startDate && startDate > todayStr);
+          formSavings.push({ id: uid(), name, amount, startDate, endDate, notify, accumulated: startsInFuture ? 0 : amount, expired: false });
+        }
+
+        if (notify && state.notificationsEnabled !== false) requestAutoNotificationPermission(true);
+        nameEl.value = ''; amtEl.value = ''; startEl.value = ''; endEl.value = '';
+        if (notifyEl) notifyEl.checked = false;
+        renderFormFixedLists();
+      });
+
+      document.getElementById('project-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('pf-name').value.trim();
+        const startingAmount = parseAmount(document.getElementById('pf-amount').value);
+        const resetDay = parseInt(document.getElementById('pf-reset-day').value, 10) || 1;
+
+        if (!name) { showToast(t('toastNameRequired'), 'error'); return; }
+        if (isNaN(startingAmount) || startingAmount < 0) { showToast(t('toastInvalidAmount'), 'error'); return; }
+
+        const todayStr = getTodayStr();
+
+        if (existingProject) {
+          existingProject.name = name;
+          existingProject.startingAmount = startingAmount;
+          if (existingProject.resetDay !== resetDay) {
+            existingProject.resetDay = resetDay;
+            existingProject.nextResetDate = computeNextResetDate(todayStr, resetDay);
+          }
+          existingProject.fixedOutflows = formOutflows;
+          existingProject.fixedSavings = formSavings;
+        } else {
+          const newProj = {
+            id: uid(),
+            name,
+            startingAmount,
+            resetDay,
+            currentCycleStart: todayStr,
+            nextResetDate: computeNextResetDate(todayStr, resetDay),
+            fixedOutflows: formOutflows,
+            fixedSavings: formSavings,
+            transactions: [],
+            monthlySavings: 0,
+            freeSavings: 0,
+            freeSavingsLog: [],
+            history: []
+          };
+          state.projects.push(newProj);
+          state.activeProjectId = newProj.id;
+        }
+
+        cleanupExpiredFixedItems();
+        saveState();
+        syncAutomaticExpiryNotifications();
+        if (!isFullPage) closeModal();
+        showToast(t('toastSaved'), 'success');
+        render();
+      });
+    }
+
+    function openCreateProjectModal() {
+      openModal(renderProjectFormScreen(null, false));
+      bindProjectFormEvents(null, false);
+    }
+
+    function openEditProjectModal() {
+      const project = getActiveProject();
+      if (!project) return;
+      openModal(renderProjectFormScreen(project, false));
+      bindProjectFormEvents(project, false);
+    }
+
+    /**
+     * ============================================================================
+     * 11. SETTINGS MENU (PREFERENCES & OFFLINE STATUS)
+     * ============================================================================
+     */
+    function openSettingsMenu() {
+      const activeProj = getActiveProject();
+      const projectOptions = state.projects.map(p => `
+        <option value="${p.id}" ${p.id === activeProj.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>
+      `).join('');
+
+      const notifOn = state.notificationsEnabled !== false;
+
+      openModal(`
+        <div class="p-6 stack-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold" style="margin:0;">${escapeHtml(t('settingsTitle'))}</h3>
+            <button type="button" onclick="closeModal()" class="c-muted text-lg" style="padding:4px;">✕</button>
+          </div>
+
+          <div class="stack-2">
+            <div class="text-11 font-bold uppercase c-muted">${escapeHtml(t('projectsSection'))}</div>
+            ${state.projects.length > 1 ? `
+              <div>
+                <label class="field-label">${escapeHtml(t('switchProject'))}</label>
+                <select onchange="switchProject(this.value)" class="input font-semibold">${projectOptions}</select>
+              </div>
+            ` : ''}
+            <button onclick="closeModal(); openCreateProjectModal();" class="ios-btn btn btn-menu c-blue">+ ${escapeHtml(t('newProjectAction'))}</button>
+            <button onclick="closeModal(); openEditProjectModal();" class="ios-btn btn btn-menu">✎ ${escapeHtml(t('editProject'))}</button>
+            <button onclick="triggerManualMonthClose()" class="ios-btn btn btn-menu c-amber">↻ ${escapeHtml(t('closeMonthManual'))}</button>
+            <button onclick="triggerDeleteProject()" class="ios-btn btn btn-menu btn-red-soft">🗑 ${escapeHtml(t('deleteProject'))}</button>
+          </div>
+
+          <div class="stack-3 divider-top pt-3">
+            <div class="text-11 font-bold uppercase c-muted">${escapeHtml(t('preferencesSection'))}</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label">${escapeHtml(t('languageLabel'))}</label>
+                <select onchange="changeLanguage(this.value)" class="input input-sm">
+                  <option value="it" ${state.lang === 'it' ? 'selected' : ''}>Italiano</option>
+                  <option value="en" ${state.lang === 'en' ? 'selected' : ''}>English</option>
+                  <option value="es" ${state.lang === 'es' ? 'selected' : ''}>Español</option>
+                  <option value="fr" ${state.lang === 'fr' ? 'selected' : ''}>Français</option>
+                  <option value="de" ${state.lang === 'de' ? 'selected' : ''}>Deutsch</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">${escapeHtml(t('currencyLabel'))}</label>
+                <select onchange="changeCurrency(this.value)" class="input input-sm">
+                  <option value="€" ${state.currency === '€' ? 'selected' : ''}>€ (EUR)</option>
+                  <option value="$" ${state.currency === '$' ? 'selected' : ''}>$ (USD)</option>
+                  <option value="£" ${state.currency === '£' ? 'selected' : ''}>£ (GBP)</option>
+                  <option value="CHF" ${state.currency === 'CHF' ? 'selected' : ''}>CHF</option>
+                </select>
+              </div>
+            </div>
+            <div class="sub-box flex items-center justify-between">
+              <span class="text-sm font-semibold">${escapeHtml(t('themeLabel'))}</span>
+              <button onclick="toggleTheme()" class="btn btn-xs btn-outline c-blue">
+                ${state.theme === 'dark' ? escapeHtml(t('themeDark')) : escapeHtml(t('themeLight'))}
+              </button>
+            </div>
+            <div class="sub-box flex items-center justify-between">
+              <span class="text-sm font-semibold">🔔 ${escapeHtml(t('notifLabel'))}</span>
+              <label class="ios-switch">
+                <input type="checkbox" ${notifOn ? 'checked' : ''} onchange="toggleGlobalNotifications(this.checked)" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="divider-top pt-3">
+            <button onclick="triggerResetApp()" class="ios-btn btn btn-menu c-sec" style="justify-content:center;">
+              ${escapeHtml(t('resetAppBtn'))}
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function toggleGlobalNotifications(enabled) {
+      state.notificationsEnabled = !!enabled;
+      saveState();
+      if (enabled) {
+        requestAutoNotificationPermission(false);
+        syncAutomaticExpiryNotifications();
+        showToast(t('notifEnabledToast'), 'success');
+      } else {
+        try {
+          if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
+        } catch (e) {}
+        showToast(t('notifDisabledToast'), 'info');
+      }
+      render();
+    }
+
+    function triggerResetApp() {
+      openConfirmDialog({
+        title: t('confirmResetAppTitle'),
+        body: t('confirmResetAppBody'),
+        confirmText: t('confirm'),
+        destructive: true,
+        onConfirm: () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          try { if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {}); } catch (e) {}
+          state = {
+            lang: null,
+            currency: '€',
+            theme: state.theme,
+            activeTab: 'budget',
+            activeProjectId: null,
+            projects: [],
+            fixedExpanded: false,
+            expandedHistoryIds: {},
+            historyChartMode: 'monthly',
+            historyChartMetric: 'expenses',
+            historyChartYear: 'all',
+            selectedChartKey: null,
+            dismissedExpiryDate: null,
+            notifiedExpiries: {},
+            notifOnboardingDone: false,
+            notificationsEnabled: true
+          };
+          closeModal();
+          render();
+        }
+      });
+    }
+
+    function switchProject(projectId) {
+      state.activeProjectId = projectId;
+      state.selectedChartKey = null;
+      saveState(); closeModal(); checkAutomaticRollovers(); render();
+    }
+
+    function changeLanguage(langCode) {
+      state.lang = langCode;
+      saveState(); render(); openSettingsMenu();
+    }
+
+    function changeCurrency(curr) {
+      state.currency = curr;
+      saveState(); render();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(); saveState(); openSettingsMenu();
+    }
+
+    function triggerManualMonthClose() {
+      openConfirmDialog({
+        title: t('confirmCloseMonthTitle'),
+        body: t('confirmCloseMonthBody'),
+        confirmText: t('confirm'),
+        onConfirm: () => {
+          const project = getActiveProject();
+          const net = closeSingleCycle(project, true);
+          cleanupExpiredFixedItems();
+          saveState(); render();
+          showToast(t('toastMonthClosed').replace('{amount}', formatMoney(net, true)), net >= 0 ? 'success' : 'warning');
+        }
+      });
+    }
+
+    function triggerDeleteProject() {
+      openConfirmDialog({
+        title: t('confirmDeleteProjectTitle'),
+        body: t('confirmDeleteProjectBody'),
+        confirmText: t('delete'),
+        destructive: true,
+        onConfirm: () => {
+          state.projects = state.projects.filter(p => p.id !== state.activeProjectId);
+          state.activeProjectId = state.projects.length ? state.projects[0].id : null;
+          saveState(); render();
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 12. BOOTSTRAP & LIFECYCLE
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      checkAutomaticRollovers();
+      render();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.projects.length) {
+        checkAutomaticRollovers();
+        render();
+      }
+    });
+
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && state.projects.length) {
+        checkAutomaticRollovers();
+        render();
+      }
+    }, 30 * 60 * 1000);
+  </script>
+</body>
+</html>
